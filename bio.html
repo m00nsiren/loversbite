@@ -808,9 +808,15 @@
     .ctrl-btn.primary { background: linear-gradient(145deg, #751026, #30040e); border-color: var(--brass-light); padding: 0.32rem 0.92rem; }
 
     /* Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) */
-    .fainting-sofa {
-      width: 240px;
-      margin-top: 0.8rem;
+    .f/* Change whatever width/max-width is currently on the sofa SVG or wrapper */
+.fainting-sofa,
+.sofa-svg {
+  width: 340px;       /* was probably ~160px–200px; try 320px–380px to taste */
+  max-width: 85%;
+  height: auto;
+  display: block;
+  margin: 18px auto 0;
+}
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.95));
     }
 

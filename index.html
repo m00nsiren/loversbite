@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Leticia — Poetry &amp; Arcana</title>
+<title>La Vampira</title>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root {
 --espresso: #120906;
---walnut: #1e0f0a;
 --burgundy: #3f0b12;
 --oxblood: #561019;
 --bone: #e9dfd3;
@@ -48,6 +47,8 @@ color: var(--bone);
 text-decoration: none;
 }
 
+.brand:hover { color: #c89b6e; }
+
 .nav-links {
 display: flex;
 gap: 2.2rem;
@@ -64,9 +65,7 @@ transition: color 0.25s ease;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
-color: var(--bone);
-}
+.nav-links a.active { color: var(--bone); }
 
 main {
 flex: 1;
@@ -152,7 +151,6 @@ color: var(--bone);
 border-color: var(--bone);
 }
 
-/* Tortoiseshell framed preview card on the right */
 .preview-card {
 width: 100%;
 max-width: 310px;
@@ -162,7 +160,6 @@ padding: 13px;
 border-radius: 10px;
 text-decoration: none;
 display: block;
-/* Realistic mottled tortoiseshell */
 background-color: #160904;
 background-image:
 radial-gradient(ellipse 35% 28% at 18% 22%, rgba(168, 92, 30, 0.92), transparent 72%),
@@ -175,9 +172,7 @@ box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
 transition: transform 0.35s ease;
 }
 
-.preview-card:hover {
-transform: translateY(-6px);
-}
+.preview-card:hover { transform: translateY(-6px); }
 
 .preview-inner {
 width: 100%;
@@ -202,7 +197,6 @@ color: #c89b6e;
 text-transform: uppercase;
 }
 
-/* Subtle Milagro / Sacred Heart SVG */
 .milagro {
 width: 78px;
 height: 98px;
@@ -225,7 +219,6 @@ color: var(--muted);
 margin-top: 0.35rem;
 }
 
-/* Subtle papel picado hairline border above footer */
 .papel-trim {
 height: 16px;
 width: 100%;
@@ -259,27 +252,27 @@ footer { flex-direction: column; gap: 0.5rem; }
 <body>
 
 <nav>
-<a href="index.html" class="brand">Leticia</a>
+<a href="bio.html" class="brand">La Vampira</a>
 <div class="nav-links">
 <a href="index.html" class="active">Home</a>
-<a href="poetry.html">Poetry</a>
+<a href="poetry.html">The Deck</a>
 </div>
 </nav>
 
 <main>
 <div>
 <p class="eyebrow">Poetry · Visuals · Arcana</p>
-<h1>Versos en<br><em>sombra</em> &amp; bone.</h1>
+<h1>blood &amp;<br><em>devotion.</em></h1>
 <p class="bio">
 An archive of finished poems, dark folklore, and tarot-framed artwork. Tap through the deck to turn each card over.
 </p>
 <div class="actions">
-<a href="poetry.html" class="btn-primary">Enter the Poetry Deck</a>
-<a href="#" class="link-subtle">Substack</a>
+<a href="poetry.html" class="btn-primary">Enter the Deck</a>
+<a href="https://substack.com/@m00nsiren" target="_blank" rel="noopener noreferrer" class="link-subtle">Substack</a>
 </div>
 </div>
 
-<a href="poetry.html" class="preview-card" aria-label="Open Poetry Deck">
+<a href="poetry.html" class="preview-card" aria-label="Open The Deck">
 <div class="preview-inner">
 <div class="preview-numeral">Archive I</div>
 <svg class="milagro" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -291,7 +284,7 @@ An archive of finished poems, dark folklore, and tarot-framed artwork. Tap throu
 <circle cx="40" cy="46" r="3" fill="#c89b6e"/>
 </svg>
 <div>
-<div class="preview-title">The Poetry Deck</div>
+<div class="preview-title">The Deck</div>
 <div class="preview-sub">Tap to enter</div>
 </div>
 </div>
@@ -300,7 +293,7 @@ An archive of finished poems, dark folklore, and tarot-framed artwork. Tap throu
 
 <div class="papel-trim"></div>
 <footer>
-<span>&copy; 2026 Leticia</span>
+<span>&copy; 2026 LETICIA</span>
 <span>m00nsiren.github.io</span>
 </footer>
 

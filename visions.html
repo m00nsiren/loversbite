@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Visions — La Vampira</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+--espresso: #120906;
+--burgundy: #3f0b12;
+--oxblood: #561019;
+--bone: #e9dfd3;
+--muted: #9f8c7c;
+--amber: #c89b6e;
+--line: rgba(233, 223, 211, 0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background-color: var(--espresso);
+background-image:
+radial-gradient(ellipse at 20% 25%, rgba(63, 11, 18, 0.5) 0%, transparent 50%),
+radial-gradient(ellipse at 85% 80%, rgba(82, 42, 18, 0.28) 0%, transparent 50%);
+color: var(--bone);
+font-family: 'Cormorant Garamond', Georgia, serif;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.4rem 3rem;
+border-bottom: 1px solid var(--line);
+flex-wrap: wrap;
+gap: 1rem;
+}
+
+.brand {
+font-family: 'Bodoni Moda', serif;
+font-size: 0.95rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--amber);
+text-decoration: none;
+padding: 0.5rem 1.15rem;
+border: 1px solid rgba(200, 155, 110, 0.5);
+outline: 1px solid rgba(200, 155, 110, 0.18);
+outline-offset: -4px;
+background: rgba(63, 11, 18, 0.35);
+transition: all 0.25s ease;
+}
+
+.brand:hover {
+background: var(--oxblood);
+border-color: var(--amber);
+color: var(--bone);
+}
+
+.nav-links {
+display: flex;
+gap: 0.9rem;
+flex-wrap: wrap;
+}
+
+.nav-links a {
+font-family: 'Inter', sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--muted);
+text-decoration: none;
+padding: 0.48rem 0.95rem;
+border: 1px solid rgba(233, 223, 211, 0.22);
+outline: 1px solid rgba(200, 155, 110, 0.12);
+outline-offset: -3px;
+background: rgba(18, 9, 6, 0.65);
+transition: all 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+color: var(--bone);
+border-color: var(--amber);
+background: rgba(63, 11, 18, 0.55);
+}
+
+main {
+flex: 1;
+max-width: 960px;
+width: 100%;
+margin: 0 auto;
+padding: 4rem 2rem;
+}
+
+.header {
+text-align: center;
+margin-bottom: 3rem;
+}
+
+.eyebrow {
+font-family: 'Inter', sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.26em;
+text-transform: uppercase;
+color: var(--amber);
+margin-bottom: 0.9rem;
+}
+
+h1 {
+font-family: 'UnifrakturCook', cursive;
+font-weight: 700;
+font-size: clamp(2.8rem, 6vw, 4.4rem);
+letter-spacing: 0.02em;
+color: var(--bone);
+}
+
+.film-card {
+background: rgba(24, 10, 8, 0.75);
+border: 1px solid rgba(200, 155, 110, 0.38);
+outline: 1px solid rgba(200, 155, 110, 0.14);
+outline-offset: -10px;
+padding: 2.2rem;
+box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
+}
+
+.video-frame {
+position: relative;
+width: 100%;
+aspect-ratio: 16 / 9;
+background: #0a0403;
+border: 1px solid rgba(200, 155, 110, 0.28);
+overflow: hidden;
+margin-bottom: 2rem;
+}
+
+.video-frame iframe,
+.video-frame video {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border: 0;
+}
+
+.film-meta {
+text-align: center;
+max-width: 680px;
+margin: 0 auto;
+}
+
+.film-title {
+font-family: 'Bodoni Moda', serif;
+font-style: italic;
+font-size: 1.9rem;
+font-weight: 400;
+color: var(--bone);
+margin-bottom: 0.6rem;
+}
+
+.film-credits {
+font-family: 'Inter', sans-serif;
+font-size: 0.68rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--amber);
+margin-bottom: 1.2rem;
+}
+
+.film-description {
+font-size: 1.18rem;
+line-height: 1.7;
+color: var(--bone);
+}
+
+footer {
+padding: 1.6rem 3rem;
+border-top: 1px solid var(--line);
+display: flex;
+justify-content: space-between;
+font-family: 'Inter', sans-serif;
+font-size: 0.68rem;
+letter-spacing: 0.16em;
+color: var(--muted);
+text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+nav, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+footer { flex-direction: column; gap: 0.5rem; }
+main { padding: 3rem 1.2rem; }
+.film-card { padding: 1.4rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="bio.html" class="brand">La Vampira</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="poetry.html">The Deck</a>
+<a href="visions.html" class="active">Visions</a>
+<a href="shadows.html">Shadows</a>
+</div>
+</nav>
+
+<main>
+<div class="header">
+<p class="eyebrow">Film · Spoken Word · Score</p>
+<h1>Visions</h1>
+</div>
+
+<article class="film-card">
+<div class="video-frame">
+<!-- OPTION A: YouTube / Vimeo embed (replace the src URL with your video's embed link) -->
+<iframe
+src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+title="Short Film"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<!-- OPTION B: If you upload a small .mp4 straight to GitHub, delete the iframe above and uncomment this:
+<video controls playsinline preload="metadata">
+<source src="my-movie.mp4" type="video/mp4">
+</video>
+-->
+</div>
+
+<div class="film-meta">
+<h2 class="film-title">Your Film Title</h2>
+<p class="film-credits">Written, Spoken, Scored &amp; Produced by Leticia Karina</p>
+<p class="film-description">A short spoken-word film pairing original poetry with original music and production.</p>
+</div>
+</article>
+</main>
+
+<footer>
+<span>&copy; 2026 LETICIA</span>
+<span>m00nsiren.github.io</span>
+</footer>
+
+</body>
+</html>

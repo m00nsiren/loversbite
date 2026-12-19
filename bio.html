@@ -1,272 +1,2485 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Leticia Karina — La Vampira</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-<style>
-:root {
---espresso: #120906;
---burgundy: #3f0b12;
---oxblood: #561019;
---bone: #e9dfd3;
---muted: #9f8c7c;
---amber: #c89b6e;
---line: rgba(233, 223, 211, 0.14);
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leticia Karina — after-hours vanity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&family=Reenie+Beanie&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & TYPOGRAPHY
+       ========================================================================== */
+    :root {
+      --bg-void: #090204;
+      --bg-oxblood: #1f050b;
+      --brass-light: #e7c98a;
+      --brass-mid: #b38b46;
+      --brass-dark: #5e4116;
+      --ivory: #f4ebd8;
+      --parchment: #efe3cc;
+      --ink: #1e0d12;
+      --font-script: 'Pinyon Script', cursive;
+      --font-ink: 'Reenie Beanie', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-background-color: var(--espresso);
-background-image:
-radial-gradient(ellipse at 20% 25%, rgba(63, 11, 18, 0.5) 0%, transparent 50%),
-radial-gradient(ellipse at 85% 80%, rgba(82, 42, 18, 0.28) 0%, transparent 50%);
-color: var(--bone);
-font-family: 'Cormorant Garamond', Georgia, serif;
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-}
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath fill='%23e7c98a' d='M12 2a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z'/%3E%3C/svg%3E") 6 6, auto;
+    }
 
-nav {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 1.4rem 3rem;
-border-bottom: 1px solid var(--line);
-flex-wrap: wrap;
-gap: 1rem;
-}
+    /* ==========================================================================
+       2. FULL-VIEWPORT DAMASK WALLPAPER, VIGNETTE & BLACK LACE VALANCE
+       ========================================================================== */
+    .lair-room {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-oxblood);
+      background-image:
+        radial-gradient(ellipse at 50% 56%, rgba(158, 27, 53, 0.2), transparent 52%),
+        radial-gradient(circle at 18% 30%, rgba(122, 16, 38, 0.22), transparent 44%),
+        radial-gradient(circle at 82% 28%, rgba(74, 8, 22, 0.3), transparent 48%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%233d0914' stroke-width='1.5'%3E%3Cpath d='M60 4 C74 24 92 38 112 60 C92 82 74 96 60 116 C46 96 28 82 8 60 C28 38 46 24 60 4 Z'/%3E%3Cpath d='M60 18 C70 32 82 44 94 60 C82 76 70 88 60 102 C50 88 38 76 26 60 C38 44 50 32 60 18 Z' stroke='%23540d1d'/%3E%3Cpath d='M60 36 C67 45 73 52 78 60 C73 68 67 75 60 84 C53 75 47 68 42 60 C47 52 53 45 60 36 Z' fill='%232c050d' stroke='%23631224'/%3E%3Ccircle cx='60' cy='60' r='5' fill='%234a0a18'/%3E%3Cpath d='M0 0 C18 18 18 18 0 36 M120 0 C102 18 102 18 120 36 M0 120 C18 102 18 102 0 84 M120 120 C102 102 102 102 120 84' stroke='%23440a16'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: auto, auto, auto, 120px 120px;
+      padding: 64px 1.25rem 108px;
+      overflow: hidden;
+    }
 
-.brand {
-font-family: 'Bodoni Moda', serif;
-font-size: 0.95rem;
-letter-spacing: 0.22em;
-text-transform: uppercase;
-color: var(--amber);
-text-decoration: none;
-padding: 0.5rem 1.15rem;
-border: 1px solid rgba(200, 155, 110, 0.5);
-outline: 1px solid rgba(200, 155, 110, 0.18);
-outline-offset: -4px;
-background: rgba(63, 11, 18, 0.35);
-transition: all 0.25s ease;
-}
+    /* Intricate Scalloped Victorian Black Lace Valance along the top edge */
+    .lace-valance {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      z-index: 40;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='58' viewBox='0 0 120 58'%3E%3Cdefs%3E%3Cpattern id='mesh' width='8' height='8' patternUnits='userSpaceOnUse'%3E%3Cpath d='M0 4 L4 0 L8 4 L4 8 Z' fill='none' stroke='%23050102' stroke-width='0.8' opacity='0.85'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 0 H120 V28 Q105 56 90 28 Q75 56 60 28 Q45 56 30 28 Q15 56 0 28 Z' fill='%23080203' fill-opacity='0.88'/%3E%3Cpath d='M0 0 H120 V28 Q105 56 90 28 Q75 56 60 28 Q45 56 30 28 Q15 56 0 28 Z' fill='url(%23mesh)'/%3E%3Cpath d='M0 28 Q15 56 30 28 Q45 56 60 28 Q75 56 90 28 Q105 56 120 28' fill='none' stroke='%232e1018' stroke-width='1.5'/%3E%3Ccircle cx='15' cy='38' r='2.4' fill='%23050102' stroke='%23471622' stroke-width='0.8'/%3E%3Ccircle cx='45' cy='38' r='2.4' fill='%23050102' stroke='%23471622' stroke-width='0.8'/%3E%3Ccircle cx='75' cy='38' r='2.4' fill='%23050102' stroke='%23471622' stroke-width='0.8'/%3E%3Ccircle cx='105' cy='38' r='2.4' fill='%23050102' stroke='%23471622' stroke-width='0.8'/%3E%3Ccircle cx='30' cy='18' r='5' fill='none' stroke='%233d121d' stroke-width='1' stroke-dasharray='2 2'/%3E%3Ccircle cx='60' cy='18' r='5' fill='none' stroke='%233d121d' stroke-width='1' stroke-dasharray='2 2'/%3E%3Ccircle cx='90' cy='18' r='5' fill='none' stroke='%233d121d' stroke-width='1' stroke-dasharray='2 2'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 120px 58px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.9));
+    }
 
-.brand:hover {
-background: var(--oxblood);
-border-color: var(--amber);
-color: var(--bone);
-}
+    .room-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 42%, rgba(8, 1, 3, 0.78) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
 
-.nav-links {
-display: flex;
-gap: 0.9rem;
-flex-wrap: wrap;
-}
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
 
-.nav-links a {
-font-family: 'Inter', sans-serif;
-font-size: 0.7rem;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-color: var(--muted);
-text-decoration: none;
-padding: 0.48rem 0.95rem;
-border: 1px solid rgba(233, 223, 211, 0.22);
-outline: 1px solid rgba(200, 155, 110, 0.12);
-outline-offset: -3px;
-background: rgba(18, 9, 6, 0.65);
-transition: all 0.25s ease;
-}
+    .wainscoting {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 82px;
+      background:
+        repeating-linear-gradient(90deg, #1c0c09 0px, #1c0c09 116px, #0d0504 116px, #0d0504 124px),
+        linear-gradient(180deg, #2b120e 0%, #100605 100%);
+      border-top: 5px solid #4a241b;
+      box-shadow:
+        inset 0 2px 0 rgba(231, 201, 138, 0.28),
+        0 -8px 26px rgba(0, 0, 0, 0.78);
+      z-index: 4;
+      pointer-events: none;
+    }
 
-.nav-links a:hover,
-.nav-links a.active {
-color: var(--bone);
-border-color: var(--amber);
-background: rgba(63, 11, 18, 0.55);
-}
+    .wainscoting::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: linear-gradient(180deg, #120605, #050202);
+      border-top: 1px solid #3c1e16;
+    }
 
-main {
-flex: 1;
-max-width: 1060px;
-width: 100%;
-margin: 0 auto;
-padding: 4.5rem 3rem;
-display: grid;
-grid-template-columns: 0.85fr 1.15fr;
-gap: 4.5rem;
-align-items: center;
-}
+    /* ==========================================================================
+       3. TOP NAVIGATION & HOTSPOT UTILITIES
+       ========================================================================== */
+    .top-bar {
+      position: relative;
+      z-index: 15;
+      max-width: 1420px;
+      margin: 0 auto 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-.photo-frame {
-width: 100%;
-max-width: 340px;
-aspect-ratio: 3 / 4;
-margin: 0 auto;
-padding: 13px;
-border-radius: 10px;
-background-color: #160904;
-background-image:
-radial-gradient(ellipse 35% 28% at 18% 22%, rgba(168, 92, 30, 0.92), transparent 72%),
-radial-gradient(ellipse 40% 30% at 82% 14%, rgba(124, 54, 16, 0.88), transparent 70%),
-radial-gradient(ellipse 32% 40% at 68% 62%, rgba(182, 106, 36, 0.85), transparent 70%),
-radial-gradient(ellipse 45% 32% at 24% 78%, rgba(112, 46, 14, 0.9), transparent 72%),
-radial-gradient(ellipse 26% 24% at 48% 40%, rgba(28, 12, 6, 0.95), transparent 65%),
-radial-gradient(ellipse 36% 26% at 85% 88%, rgba(154, 78, 22, 0.86), transparent 70%);
-box-shadow: 0 28px 60px rgba(0, 0, 0, 0.82);
-}
+    .back-ribbon {
+      display: inline-block;
+      background: linear-gradient(180deg, #2d0710, #160307);
+      color: var(--ivory);
+      border: 1px solid var(--brass-mid);
+      font-family: var(--font-ink);
+      font-size: 1.4rem;
+      padding: 0.18rem 1rem;
+      text-decoration: none;
+      border-radius: 3px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
 
-.photo-inner {
-width: 100%;
-height: 100%;
-border-radius: 4px;
-border: 1px solid rgba(200, 155, 110, 0.42);
-background: #100605;
-overflow: hidden;
-display: flex;
-align-items: center;
-justify-content: center;
-}
+    .back-ribbon:hover {
+      transform: translateY(-2px);
+      border-color: var(--brass-light);
+    }
 
-.photo-inner img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-}
+    .room-hint {
+      font-family: var(--font-ink);
+      font-size: 1.32rem;
+      color: var(--brass-light);
+      background: rgba(13, 2, 5, 0.75);
+      border: 1px solid rgba(231, 201, 138, 0.35);
+      padding: 0.14rem 0.9rem;
+      border-radius: 999px;
+    }
 
-.eyebrow {
-font-family: 'Inter', sans-serif;
-font-size: 0.7rem;
-letter-spacing: 0.26em;
-text-transform: uppercase;
-color: var(--amber);
-margin-bottom: 1rem;
-}
+    .collage-wall {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+      min-height: calc(100vh - 190px);
+    }
 
-h1 {
-font-family: 'UnifrakturCook', cursive;
-font-weight: 700;
-font-size: clamp(3rem, 6vw, 4.6rem);
-letter-spacing: 0.02em;
-line-height: 1.05;
-color: var(--bone);
-margin-bottom: 1.5rem;
-}
+    .hotspot {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
 
-.bio-text p {
-font-size: 1.24rem;
-line-height: 1.72;
-color: var(--bone);
-margin-bottom: 1.15rem;
-}
+    .hotspot:hover {
+      filter: drop-shadow(0 0 18px rgba(231, 201, 138, 0.42));
+      z-index: 30;
+    }
 
-.bio-text .socials {
-color: var(--muted);
-font-style: italic;
-font-size: 1.12rem;
-}
+    .tooltip {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--font-ink);
+      font-size: 1.28rem;
+      line-height: 1;
+      padding: 0.2rem 0.7rem;
+      border: 1px solid var(--brass-mid);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
 
-.bio-text .socials a {
-color: var(--amber);
-text-decoration: none;
-border-bottom: 1px solid rgba(200, 155, 110, 0.35);
-}
+    .hotspot:hover .tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-.bio-text .socials a:hover {
-color: var(--bone);
-border-color: var(--bone);
-}
+    /* ==========================================================================
+       4. LEFT WALL: ORNATE GOTHIC OVAL PORTRAIT + BIO CARD WITH LACE TRIM
+       ========================================================================== */
+    .left-wall {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+    }
 
-.bio-links {
-margin-top: 2.2rem;
-display: flex;
-gap: 1.2rem;
-flex-wrap: wrap;
-}
+    .portrait-wrap {
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+    }
 
-.bio-links a {
-font-family: 'Inter', sans-serif;
-font-size: 0.7rem;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-color: var(--amber);
-text-decoration: none;
-padding: 0.5rem 1rem;
-border: 1px solid rgba(200, 155, 110, 0.35);
-transition: all 0.25s ease;
-}
+    .oval-frame {
+      width: 100%;
+      aspect-ratio: 3 / 3.85;
+      border-radius: 50%;
+      padding: 15px;
+      background: linear-gradient(145deg, #3f2a0e, #e7c98a 22%, #7c5922 48%, #e2bf79 76%, #34210a);
+      box-shadow:
+        0 20px 42px rgba(0, 0, 0, 0.85),
+        inset 0 2px 6px rgba(255, 245, 214, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.bio-links a:hover {
-color: var(--bone);
-border-color: var(--amber);
-background: rgba(63, 11, 18, 0.45);
-}
+    .oval-portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #261605;
+      background: radial-gradient(circle at 40% 30%, #3d0c18, #120307 80%);
+      position: relative;
+    }
 
-footer {
-padding: 1.6rem 3rem;
-border-top: 1px solid var(--line);
-display: flex;
-justify-content: space-between;
-font-family: 'Inter', sans-serif;
-font-size: 0.68rem;
-letter-spacing: 0.16em;
-color: var(--muted);
-text-transform: uppercase;
-}
+    .oval-portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) brightness(0.95);
+    }
 
-@media (max-width: 820px) {
-main {
-grid-template-columns: 1fr;
-gap: 2.8rem;
-padding: 3rem 1.5rem;
-}
-nav, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-footer { flex-direction: column; gap: 0.5rem; }
-}
-</style>
+    .velvet-plaque {
+      display: inline-block;
+      margin-top: -18px;
+      position: relative;
+      z-index: 6;
+      background: linear-gradient(180deg, #4b0d1d, #24040c);
+      border: 1.5px solid var(--brass-light);
+      padding: 0.25rem 1.4rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .velvet-plaque span {
+      font-family: var(--font-script);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--ivory);
+    }
+
+    .bio-card {
+      position: relative;
+      width: 100%;
+      max-width: 332px;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(90, 48, 36, 0.08) 24px),
+        var(--parchment);
+      color: var(--ink);
+      border: 1.5px solid var(--brass-mid);
+      border-radius: 4px;
+      padding: 1.05rem 1.15rem 1.55rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+    }
+
+    .bio-card h2 {
+      font-family: var(--font-script);
+      font-size: 2.15rem;
+      font-weight: 400;
+      color: #4f0d1c;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .bio-card p {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.48;
+      margin-bottom: 0.55rem;
+    }
+
+    .bio-socials {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4f0d1c;
+      margin-top: 0.35rem;
+    }
+
+    .bio-socials a {
+      color: #7a1026;
+      text-decoration: underline;
+      text-decoration-color: rgba(122, 16, 38, 0.45);
+    }
+
+    .bio-socials a:hover {
+      color: #2c050d;
+    }
+
+    .lace-trim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 18px;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 0 H36 V6 Q27 18 18 6 Q9 18 0 6 Z' fill='%230b0204'/%3E%3Ccircle cx='9' cy='8' r='1.6' fill='%23f4ebd8' opacity='0.25'/%3E%3Ccircle cx='27' cy='8' r='1.6' fill='%23f4ebd8' opacity='0.25'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 36px 18px;
+    }
+
+    /* ==========================================================================
+       5. CENTER STAGE: GOTHIC VANITY, LACE RUNNER, CANDELABRA, CAT & TURNTABLE
+       ========================================================================== */
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      padding-top: 0.25rem;
+    }
+
+    .lair-title {
+      text-align: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .lair-title h1 {
+      font-family: var(--font-script);
+      font-size: clamp(2.9rem, 4.9vw, 4.35rem);
+      font-weight: 400;
+      color: var(--ivory);
+      text-shadow: 0 0 20px rgba(158, 27, 53, 0.55), 0 4px 12px rgba(0, 0, 0, 0.9);
+      line-height: 0.94;
+    }
+
+    .lair-title span {
+      font-family: var(--font-ink);
+      font-size: 1.38rem;
+      color: var(--brass-light);
+    }
+
+    .vanity-scene {
+      position: relative;
+      width: 100%;
+      max-width: 590px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .vanity-mirror {
+      width: 280px;
+      height: 224px;
+      border-radius: 140px 140px 10px 10px;
+      padding: 12px;
+      background: linear-gradient(145deg, #3c280c, #e7c98a 24%, #7a5721 54%, #d6b268 80%, #2f1e08);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      position: relative;
+      z-index: 6;
+    }
+
+    .vanity-mirror-glass {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      border: 2px solid #241505;
+      background:
+        linear-gradient(125deg, rgba(244, 235, 216, 0.12) 0%, transparent 32%, transparent 64%, rgba(244, 235, 216, 0.06) 72%, transparent 100%),
+        linear-gradient(180deg, #240c14 0%, #0d0306 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .vanity-mirror-glass .mirror-brand {
+      font-family: var(--font-script);
+      font-size: 2.35rem;
+      color: var(--brass-light);
+      text-shadow: 0 0 14px rgba(231, 201, 138, 0.35);
+    }
+
+    .vanity-mirror-glass small {
+      font-family: var(--font-ink);
+      font-size: 1.2rem;
+      color: var(--ivory);
+      opacity: 0.85;
+    }
+
+    .vanity-surface-items {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0 0.85rem;
+      margin-bottom: -10px;
+      position: relative;
+      z-index: 14;
+    }
+
+    .candelabra-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.55rem;
+    }
+
+    .candelabra {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .candles-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .taper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flame {
+      width: 8px;
+      height: 15px;
+      border-radius: 50% 50% 42% 42%;
+      background: radial-gradient(circle at 50% 68%, #fff6d1 0%, #ffb742 52%, #cf381f 100%);
+      box-shadow: 0 0 14px rgba(255, 168, 56, 0.9);
+      animation: flameFlicker 1.4s infinite alternate ease-in-out;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-3deg); opacity: 0.92; }
+      100% { transform: scale(1.08, 0.94) rotate(3deg); opacity: 1; }
+    }
+
+    .crimson-wax {
+      width: 10px;
+      background: linear-gradient(90deg, #4b0915, #8a1428, #3d0610);
+      border-radius: 2px 2px 0 0;
+      position: relative;
+    }
+
+    .crimson-wax::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 2px;
+      width: 3px;
+      height: 10px;
+      background: #a81c35;
+      border-radius: 0 0 3px 3px;
+    }
+
+    .brass-arms {
+      width: 52px;
+      height: 10px;
+      border-bottom: 4px solid var(--brass-mid);
+      border-left: 3px solid var(--brass-mid);
+      border-right: 3px solid var(--brass-mid);
+      border-radius: 0 0 18px 18px;
+    }
+
+    .brass-stem {
+      width: 6px;
+      height: 22px;
+      background: linear-gradient(90deg, #5e4116, #e7c98a, #5e4116);
+    }
+
+    .brass-base {
+      width: 28px;
+      height: 6px;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(180deg, #e7c98a, #5e4116);
+    }
+
+    .vanity-props {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+
+    .perfume {
+      width: 22px;
+      height: 30px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(145deg, rgba(231, 201, 138, 0.35), rgba(122, 16, 38, 0.55));
+      border: 1.5px solid var(--brass-light);
+      position: relative;
+    }
+
+    .perfume::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 5px;
+      width: 9px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--brass-light);
+    }
+
+    .lipstick {
+      width: 11px;
+      height: 20px;
+      background: #140b0e;
+      border: 1px solid var(--brass-mid);
+      position: relative;
+    }
+
+    .lipstick::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 1px;
+      width: 7px;
+      height: 9px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #5a0a18, #a81c35);
+    }
+
+    /* Extra Layered Gothic-Glam Vanity Accessories */
+    .ring-dish {
+      width: 30px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 35%, #2b0710, #0d0205);
+      border: 1.5px solid var(--brass-light);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .moon-ring {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #e5e8ec;
+      transform: translateY(-4px) rotate(-18deg);
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.45);
+    }
+
+    .garnet-gem {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff4d6d, #6e0a1e);
+      transform: translateY(-3px);
+      box-shadow: 0 0 5px rgba(168, 28, 53, 0.8);
+    }
+
+    .compact-case {
+      position: relative;
+      width: 24px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2d0710, #120307);
+      border: 1.5px solid var(--brass-mid);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    .compact-case::before {
+      content: "";
+      position: absolute;
+      bottom: 8px;
+      left: 1px;
+      width: 20px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(244, 235, 216, 0.35), rgba(231, 201, 138, 0.12));
+      border: 1.5px solid var(--brass-light);
+      transform: perspective(60px) rotateX(28deg);
+    }
+
+    .compact-puff {
+      position: absolute;
+      top: 1px;
+      left: 6px;
+      width: 10px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #f4dce0, #c98a96);
+    }
+
+    .elixir-vial {
+      width: 9px;
+      height: 24px;
+      border-radius: 3px 3px 4px 4px;
+      background: linear-gradient(90deg, rgba(200, 212, 224, 0.25), rgba(244, 235, 216, 0.55) 45%, rgba(122, 16, 38, 0.55) 100%);
+      border: 1px solid #d5dbe0;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .elixir-vial::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 1.5px;
+      width: 4px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--brass-light);
+    }
+
+    .brass-comb {
+      width: 28px;
+      height: 12px;
+      border-radius: 6px 6px 2px 2px;
+      background: repeating-linear-gradient(90deg, var(--brass-light) 0px, var(--brass-light) 2px, transparent 2px, transparent 4px);
+      border-top: 3.5px solid var(--brass-mid);
+      transform: rotate(-10deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+    }
+
+    .pearls-strand {
+      position: absolute;
+      left: 34px;
+      bottom: -8px;
+      width: 150px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Vintage Gothic Vinyl Record Player / Turntable resting on the vanity lace runner */
+    .turntable {
+      width: 266px;
+      background: linear-gradient(145deg, #2e130d 0%, #170805 60%, #0d0402 100%);
+      border: 2px solid var(--brass-mid);
+      border-radius: 10px;
+      padding: 0.65rem 0.72rem 0.55rem;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(231, 201, 138, 0.38),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.7);
+      color: var(--ivory);
+      position: relative;
+    }
+
+    .tt-deck-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tt-platter-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tt-platter {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #382814 0%, #17110d 70%, #5c4320 100%);
+      border: 2px solid var(--brass-dark);
+      padding: 3px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #0d0a0c 0px, #0d0a0c 2px, #1d171a 3px, #0b080a 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: discSpin 3.6s linear infinite;
+      animation-play-state: paused;
+      box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.08);
+    }
+
+    .vinyl-disc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg, transparent 0deg, rgba(255, 240, 215, 0.14) 30deg, transparent 70deg, transparent 180deg, rgba(255, 240, 215, 0.1) 215deg, transparent 255deg);
+    }
+
+    .vinyl-disc::after {
+      content: "";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e7c98a 0 2.5px, #1e0a0e 3px 4px, #7a1026 4.5px 12px);
+      border: 1.5px solid var(--brass-light);
+      z-index: 2;
+    }
+
+    .vinyl-disc.is-playing {
+      animation-play-state: running;
+    }
+
+    .tt-tonearm {
+      position: absolute;
+      top: 2px;
+      right: -6px;
+      width: 44px;
+      height: 62px;
+      transform-origin: 34px 10px;
+      transform: rotate(-22deg);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .tt-tonearm.is-playing {
+      transform: rotate(10deg);
+    }
+
+    .tonearm-pivot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f0d79e, #78551f);
+      border: 1px solid #2c1c07;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+    }
+
+    .tonearm-rod {
+      position: absolute;
+      top: 10px;
+      right: 8px;
+      width: 2.5px;
+      height: 44px;
+      background: linear-gradient(90deg, #9aa2ad, #f4f6f8, #6b727c);
+      transform-origin: top center;
+      transform: rotate(14deg);
+      border-radius: 2px;
+    }
+
+    .tonearm-head {
+      position: absolute;
+      bottom: 6px;
+      left: 16px;
+      width: 8px;
+      height: 12px;
+      background: linear-gradient(180deg, #e7c98a, #5c3f14);
+      border: 1px solid #1a1004;
+      border-radius: 1px 1px 3px 3px;
+      transform: rotate(22deg);
+    }
+
+    @keyframes discSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tt-info-panel {
+      flex: 1;
+      min-width: 0;
+      background: rgba(12, 3, 6, 0.85);
+      border: 1px solid rgba(231, 201, 138, 0.35);
+      border-radius: 5px;
+      padding: 0.36rem 0.48rem;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .tt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .power-led {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #42121a;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .power-led.is-playing {
+      background: #ff9f43;
+      box-shadow: 0 0 8px #ff9f43, 0 0 12px rgba(255, 159, 67, 0.6);
+    }
+
+    .tt-title {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .tt-artist {
+      font-family: var(--font-ink);
+      font-size: 1.05rem;
+      line-height: 1;
+      color: var(--brass-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tt-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.38rem;
+      margin-top: 0.48rem;
+    }
+
+    .brass-btn {
+      background: linear-gradient(180deg, #4b0d1d, #24040c);
+      border: 1px solid var(--brass-mid);
+      color: var(--ivory);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.64rem;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .brass-btn:hover {
+      border-color: var(--brass-light);
+      background: linear-gradient(180deg, #69142a, #330612);
+    }
+
+    .brass-btn:active {
+      transform: translateY(1px);
+    }
+
+    .tt-toast {
+      font-family: var(--font-ink);
+      font-size: 0.98rem;
+      color: var(--brass-light);
+      text-align: center;
+      margin-top: 0.26rem;
+      min-height: 0.95rem;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    /* Sleek Black Cat perched beside the mirror */
+    .black-cat-spot {
+      position: absolute;
+      right: -12px;
+      bottom: 8px;
+      width: 96px;
+      text-align: center;
+      z-index: 18;
+    }
+
+    .cat-eye {
+      fill: #3d2e1b;
+      transition: fill 0.25s ease, filter 0.25s ease;
+    }
+
+    .black-cat-spot:hover .cat-eye {
+      fill: #ffbe42;
+      filter: drop-shadow(0 0 7px #ffbe42);
+    }
+
+    .cat-note {
+      font-family: var(--font-ink);
+      font-size: 1.05rem;
+      color: var(--brass-light);
+      background: rgba(13, 2, 5, 0.85);
+      padding: 0.05rem 0.45rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: -4px;
+    }
+
+    .vanity-top {
+      width: 100%;
+      height: 22px;
+      background: linear-gradient(180deg, #3a1a14, #1e0b08);
+      border: 2px solid #5f3126;
+      border-radius: 8px 8px 2px 2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+      position: relative;
+      z-index: 11;
+    }
+
+    .vanity-lace-runner {
+      width: 92%;
+      height: 22px;
+      margin: -4px auto -18px;
+      position: relative;
+      z-index: 13;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Cpath d='M0 0 H64 V10 Q48 22 32 10 Q16 22 0 10 Z' fill='%23f4ebd8' fill-opacity='0.82'/%3E%3Cpath d='M0 10 Q16 22 32 10 Q48 22 64 10' fill='none' stroke='%23d8c9ac' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%231e0b08' opacity='0.55'/%3E%3Ccircle cx='48' cy='10' r='2.5' fill='%231e0b08' opacity='0.55'/%3E%3Ccircle cx='32' cy='5' r='1.6' fill='%231e0b08' opacity='0.4'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 64px 22px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .vanity-body {
+      width: 92%;
+      height: 92px;
+      background: linear-gradient(180deg, #210e0b 0%, #0f0605 100%);
+      border-left: 8px solid #2e1410;
+      border-right: 8px solid #2e1410;
+      border-bottom: 6px solid #090303;
+      display: grid;
+      grid-template-columns: 1fr 142px 1fr;
+      align-items: start;
+      padding: 1.4rem 0.65rem 0;
+      position: relative;
+      z-index: 9;
+    }
+
+    .drawer {
+      height: 36px;
+      border: 1.5px solid #593026;
+      background: #170907;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .knob {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f3dca4, #876324);
+    }
+
+    .velvet-stool {
+      width: 120px;
+      margin: -22px auto 0;
+      position: relative;
+      z-index: 12;
+    }
+
+    .stool-cushion {
+      width: 100%;
+      height: 32px;
+      border-radius: 16px 16px 6px 6px;
+      background: radial-gradient(ellipse at 40% 25%, #8f1d38, #4d0a1a 72%, #24040b 100%);
+      border: 2px solid var(--brass-mid);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+    }
+
+    .stool-legs {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .stool-legs span {
+      width: 8px;
+      height: 44px;
+      background: linear-gradient(90deg, #4b3210, #d4b064, #3d280c);
+      border-radius: 0 0 3px 3px;
+    }
+
+    /* ==========================================================================
+       6. RIGHT WALL: BRASS MOVIE POSTER CAROUSEL, REALISTIC BOOKSHELF & TAROT
+       ========================================================================== */
+    .right-wall {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    .wall-heading {
+      font-family: var(--font-script);
+      font-size: 2.3rem;
+      color: var(--brass-light);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      margin-bottom: -0.75rem;
+    }
+
+    .carousel-wrap {
+      width: 100%;
+      max-width: 286px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .carousel-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .antique-arrow {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--brass-mid);
+      background: radial-gradient(circle at 35% 30%, #4a0e1d, #160307);
+      color: var(--brass-light);
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.78);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .antique-arrow:hover {
+      transform: scale(1.1);
+      border-color: var(--brass-light);
+    }
+
+    .ornate-poster-frame {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      background: linear-gradient(145deg, #4b3311, #e7c98a 24%, #825d22 50%, #e0be77 78%, #3c270b);
+      border-radius: 4px;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.86),
+        inset 0 2px 5px rgba(255, 245, 212, 0.55);
+    }
+
+    .poster-viewport {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #261806;
+      background: #120408;
+      touch-action: pan-y;
+    }
+
+    .poster-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 1.15rem 0.85rem;
+      opacity: 0;
+      transform: translateX(18px) scale(0.98);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    .poster-slide.is-active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .art-bones {
+      background: radial-gradient(circle at 50% 42%, rgba(168, 28, 52, 0.58), transparent 60%), linear-gradient(170deg, #3b0814, #140307 65%, #2b0710);
+    }
+    .art-babylon {
+      background: radial-gradient(circle at 50% 34%, rgba(231, 194, 100, 0.42), transparent 58%), linear-gradient(170deg, #47290b, #140904 66%, #2e1907);
+    }
+    .art-drama {
+      background: radial-gradient(circle at 50% 44%, rgba(132, 60, 148, 0.45), transparent 60%), linear-gradient(170deg, #2a1033, #0e0412 66%, #210d29);
+    }
+    .art-dogs {
+      background: radial-gradient(circle at 50% 38%, rgba(104, 152, 204, 0.42), transparent 60%), linear-gradient(170deg, #17283d, #070d14 66%, #111e2e);
+    }
+
+    .poster-kicker {
+      font-family: var(--font-ink);
+      font-size: 1.1rem;
+      color: var(--brass-light);
+    }
+
+    .poster-emblem {
+      font-size: 2.3rem;
+      color: var(--brass-light);
+      text-shadow: 0 0 14px rgba(231, 201, 138, 0.45);
+      margin-bottom: 0.4rem;
+    }
+
+    .poster-title-art {
+      font-family: var(--font-script);
+      font-size: 2.25rem;
+      line-height: 0.96;
+      color: var(--ivory);
+    }
+
+    .poster-tagline {
+      font-style: italic;
+      font-size: 0.88rem;
+      color: rgba(244, 235, 216, 0.85);
+      margin-top: 0.35rem;
+    }
+
+    .poster-footer {
+      width: 100%;
+      border-top: 1px solid rgba(231, 201, 138, 0.32);
+      padding-top: 0.35rem;
+      font-family: var(--font-ink);
+      font-size: 1.05rem;
+      color: var(--brass-light);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.48rem;
+    }
+
+    .dot-btn {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--brass-light);
+      background: rgba(13, 2, 5, 0.7);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot-btn.is-active {
+      background: var(--brass-light);
+      transform: scale(1.22);
+      box-shadow: 0 0 8px rgba(231, 201, 138, 0.65);
+    }
+
+    /* Carved Dark Walnut Floating Bookshelf with Vintage Leather-Bound Tomes */
+    .shelf-and-tarot {
+      width: 100%;
+      max-width: 312px;
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    .poetry-shelf-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .shelf-label {
+      font-family: var(--font-script);
+      font-size: 1.95rem;
+      font-weight: 400;
+      color: var(--brass-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .books-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 12px;
+      height: 132px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .leather-book {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 3px 4px 2px 2px;
+      padding: 10px 0;
+      cursor: pointer;
+      transform-origin: bottom center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, box-shadow 0.25s ease;
+      box-shadow:
+        inset 3px 0 6px rgba(255, 240, 210, 0.14),
+        inset -4px 0 8px rgba(0, 0, 0, 0.72),
+        0 6px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .leather-book::before,
+    .leather-book::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-top: 1px solid rgba(231, 201, 138, 0.68);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+      background: linear-gradient(90deg, rgba(0,0,0,0.45), rgba(231, 201, 138, 0.32), rgba(0,0,0,0.55));
+    }
+
+    .leather-book::before {
+      top: 16px;
+    }
+
+    .leather-book::after {
+      bottom: 16px;
+    }
+
+    /* Extra subtle inner raised rib */
+    .book-rib {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-top: 1px solid rgba(231, 201, 138, 0.55);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+    }
+
+    .book-rib-top { top: 26px; }
+    .book-rib-bot { bottom: 26px; }
+
+    .book-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      user-select: none;
+      margin: auto 0;
+    }
+
+    .book-flourish {
+      font-size: 0.62rem;
+      color: var(--brass-light);
+      opacity: 0.85;
+      line-height: 1;
+    }
+
+    /* Distinct Realistic Proportions & Leather Textures */
+    .book-dickinson {
+      width: 28px;
+      height: 122px;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.18) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #2b0610 0%, #5c1225 32%, #4a0e1d 60%, #1d040a 100%);
+      border-top: 2px solid #6e1a2f;
+      transform: rotate(-5deg) translateX(-2px);
+    }
+
+    .book-davila {
+      width: 38px;
+      height: 108px;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 4px),
+        linear-gradient(90deg, #1b0a1f 0%, #3d1845 34%, #2d1233 64%, #110614 100%);
+      border-top: 2px solid #4d2257;
+      transform: rotate(0deg);
+    }
+
+    .book-poe {
+      width: 33px;
+      height: 100px;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.2) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, #0b1a14 0%, #1d3c2f 32%, #132a21 64%, #07120d 100%);
+      border-top: 2px solid #2b5443;
+      transform: rotate(6deg) translateX(2px);
+    }
+
+    .leather-book:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.04);
+      filter: drop-shadow(0 0 12px rgba(231, 201, 138, 0.45));
+      z-index: 10;
+    }
+
+    .walnut-ledge {
+      position: relative;
+      height: 14px;
+      border-radius: 3px 3px 5px 5px;
+      background: linear-gradient(180deg, #4b2419 0%, #2a120c 48%, #140705 100%);
+      border-top: 1px solid rgba(231, 201, 138, 0.3);
+      box-shadow:
+        0 10px 18px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 220, 185, 0.1);
+      z-index: 3;
+    }
+
+    .shelf-brackets {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 22px;
+      height: 18px;
+      margin-top: -1px;
+    }
+
+    .brass-bracket {
+      width: 14px;
+      height: 18px;
+      border-left: 3px solid var(--brass-mid);
+      border-top: 2px solid var(--brass-mid);
+      border-radius: 0 0 12px 0;
+      transform: skewX(-18deg);
+      box-shadow: -2px 4px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .brass-bracket.right {
+      border-left: none;
+      border-right: 3px solid var(--brass-mid);
+      border-radius: 0 0 0 12px;
+      transform: skewX(18deg);
+    }
+
+    .tarot-spot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      padding-bottom: 18px;
+    }
+
+    .tarot-fan {
+      position: relative;
+      width: 66px;
+      height: 58px;
+    }
+
+    .tarot-fan span {
+      position: absolute;
+      bottom: 0;
+      left: 18px;
+      width: 32px;
+      height: 50px;
+      border-radius: 4px;
+      border: 1px solid var(--brass-light);
+      background:
+        repeating-linear-gradient(45deg, rgba(231, 201, 138, 0.2) 0 3px, transparent 3px 6px),
+        #2d0611;
+      transform-origin: bottom center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.68);
+    }
+
+    .tarot-fan span:nth-child(1) { transform: rotate(-22deg); }
+    .tarot-fan span:nth-child(2) { transform: rotate(-2deg); }
+    .tarot-fan span:nth-child(3) { transform: rotate(18deg); }
+
+    .tarot-label {
+      font-family: var(--font-ink);
+      font-size: 1.05rem;
+      color: var(--brass-light);
+    }
+
+    /* ==========================================================================
+       7. MODALS (BIO, TIGHT MOVIE LIGHTBOX, POETRY SHELF, 3D TAROT)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 1, 3, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 120;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .parchment-modal {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 25px, rgba(90, 48, 36, 0.08) 26px),
+        var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--brass-mid);
+      border-radius: 6px;
+      padding: 2rem 1.8rem 2.1rem;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.92);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.8rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #5a0d1e;
+      background: rgba(239, 227, 204, 0.9);
+      color: #5a0d1e;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: rgba(90, 13, 30, 0.14);
+    }
+
+    .parchment-modal h2 {
+      font-family: var(--font-script);
+      font-size: 2.85rem;
+      font-weight: 400;
+      color: #4f0d1c;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+      padding-right: 2rem;
+    }
+
+    .modal-sub {
+      font-family: var(--font-ink);
+      font-size: 1.38rem;
+      color: #6b4c26;
+      border-bottom: 1px dashed rgba(30, 13, 18, 0.35);
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .parchment-modal p {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+
+    .modal-poem {
+      font-family: var(--font-ink);
+      font-size: 1.62rem;
+      line-height: 1.25;
+      color: #3d0915;
+      background: rgba(122, 16, 38, 0.06);
+      border-left: 3px solid #7a1026;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 0.9rem;
+      white-space: pre-line;
+    }
+
+    /* Crisp, Tightly Proportioned Side-by-Side Movie Lightbox */
+    .movie-lightbox {
+      max-width: 720px;
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .lightbox-frame {
+      padding: 6px;
+      background: linear-gradient(145deg, #4b3311, #e7c98a 24%, #825d22 50%, #e0be77 78%, #3c270b);
+      border-radius: 4px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      display: flex;
+    }
+
+    .lightbox-poster {
+      width: 100%;
+      min-height: 360px;
+      border: 1.5px solid #261806;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 1.35rem 1rem;
+    }
+
+    .lightbox-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.35rem 0.35rem 0.1rem 0;
+    }
+
+    .lightbox-details h2 {
+      font-size: 2.55rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .lightbox-thoughts-card {
+      background: rgba(255, 250, 240, 0.55);
+      border: 1px solid rgba(179, 139, 70, 0.55);
+      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .lightbox-thoughts-card p {
+      margin-bottom: 0;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(30, 13, 18, 0.28);
+    }
+
+    .gothic-btn {
+      background: #4f0d1c;
+      color: var(--ivory);
+      border: 1px solid var(--brass-mid);
+      font-family: var(--font-ink);
+      font-size: 1.28rem;
+      padding: 0.22rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .gothic-btn:hover {
+      background: #7a1026;
+    }
+
+    .tarot-stage {
+      perspective: 1000px;
+      width: 210px;
+      height: 300px;
+      margin: 0.5rem auto 1rem;
+      cursor: pointer;
+    }
+
+    .tarot-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tarot-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .tarot-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      border: 2px solid var(--brass-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .tarot-back {
+      background:
+        repeating-linear-gradient(45deg, rgba(231, 201, 138, 0.14) 0 6px, transparent 6px 12px),
+        #28050e;
+      color: var(--brass-light);
+      font-size: 2.5rem;
+    }
+
+    .tarot-front {
+      background: linear-gradient(170deg, #1b050b, #0c0205);
+      color: var(--ivory);
+      transform: rotateY(180deg);
+    }
+
+    .tarot-front .roman {
+      letter-spacing: 0.18em;
+      color: var(--brass-light);
+      font-size: 0.9rem;
+    }
+
+    .tarot-front .name {
+      font-family: var(--font-script);
+      font-size: 2.15rem;
+      margin: 0.25rem 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .collage-wall {
+        grid-template-columns: 1fr 1fr;
+      }
+      .center-stage {
+        grid-column: span 2;
+        order: -1;
+      }
+      .black-cat-spot {
+        right: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .collage-wall {
+        grid-template-columns: 1fr;
+      }
+      .center-stage {
+        grid-column: span 1;
+      }
+      .vanity-surface-items {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 0.45rem;
+      }
+      .black-cat-spot {
+        position: static;
+        margin-top: 0.5rem;
+      }
+      .movie-lightbox {
+        grid-template-columns: 1fr;
+      }
+      .lightbox-frame {
+        max-width: 240px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .lightbox-poster {
+        min-height: 310px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="lace-valance" aria-hidden="true"></div>
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <div class="room-vignette" aria-hidden="true"></div>
+  <div class="wainscoting" aria-hidden="true"></div>
 
-<nav>
-<a href="bio.html" class="brand">La Vampira</a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="poetry.html">The Deck</a>
-<a href="visions.html">Visions</a>
-<a href="shadows.html">Shadows</a>
-</div>
-</nav>
+  <main class="lair-room">
+    <nav class="top-bar" aria-label="Room navigation">
+      <a class="back-ribbon" href="index.html">← back to Leticia Karina archive</a>
+      <span class="room-hint">explore the lair · click frames, vanity &amp; cards ✦</span>
+    </nav>
 
-<main>
-<div class="photo-frame">
-<div class="photo-inner">
-<img src="me.jpg" alt="Leticia Karina">
-</div>
-</div>
+    <section class="collage-wall">
+      <!-- LEFT WALL: Ornate Gothic Oval Portrait + Exact Bio Card with Lace Trim -->
+      <aside class="left-wall">
+        <div class="hotspot portrait-wrap" role="button" tabindex="0" onclick="openModal('bio-modal')" onkeydown="handleKey(event, function () { openModal('bio-modal'); })">
+          <span class="tooltip">open full bio</span>
+          <div class="oval-frame">
+            <div class="oval-portrait-inner">
+              <img
+                src="me.jpg"
+                alt="Portrait of Leticia Karina"
+                onerror="this.onerror=null;this.src='https://placehold.co/360x460/1f050b/e7c98a?text=Leticia+Karina';"
+              />
+            </div>
+          </div>
+          <div class="velvet-plaque"><span>Leticia Karina</span></div>
+        </div>
 
-<div class="bio-text">
-<p class="eyebrow">About the Writer</p>
-<h1>Leticia Karina</h1>
-<p>Leticia is a Mexican-American poet, multimedia artist &amp; filmmaker from the Bay Area. Deeply inspired by the works of Emily Dickinson, Amparo Dávila, Edgar Allan Poe, &amp; an inescapable hunger to explore the unsettling. In this darkness she is unafraid, &amp; impetuously embraces it as the very medium she creates with, treating poetry as a tunnel for every wave of emotion on the spectrum.</p>
-<p>Her work possesses an alchemy, a strength that flourishes with every wound. A catalyst for change, as the moon she stands, aiding us toward love, sovereignty, &amp; inner-peace.</p>
-<p class="socials">Published, you can find more of her work through her socials: Instagram <a href="https://instagram.com/skilllit" target="_blank" rel="noopener noreferrer">@skilllit</a> · TikTok <a href="https://tiktok.com/@soangelprincess" target="_blank" rel="noopener noreferrer">@soangelprincess</a></p>
+        <article class="bio-card">
+          <h2>About Leticia</h2>
+          <p>Leticia is a Mexican-American poet, multimedia artist &amp; filmmaker from the Bay Area. Deeply inspired by the works of Emily Dickinson, Amparo Dávila, Edgar Allan Poe, &amp; an inescapable hunger to explore the unsettling.</p>
+          <p>Her work possesses an alchemy, a strength that flourishes with every wound. A catalyst for change, as the moon she stands, aiding us toward love, sovereignty, &amp; inner-peace.</p>
+          <div class="bio-socials">
+            Instagram <a href="https://instagram.com/skilllit" target="_blank" rel="noopener noreferrer">@skilllit</a>
+            · TikTok <a href="https://www.tiktok.com/@soangelprincess" target="_blank" rel="noopener noreferrer">@soangelprincess</a>
+          </div>
+          <div class="lace-trim-bottom" aria-hidden="true"></div>
+        </article>
+      </aside>
 
-<div class="bio-links">
-<a href="poetry.html">The Deck</a>
-<a href="visions.html">Visions</a>
-<a href="shadows.html">Shadows</a>
-<a href="https://substack.com/@m00nsiren" target="_blank" rel="noopener noreferrer">Substack</a>
-</div>
-</div>
-</main>
+      <!-- CENTER: Gothic Vanity, Lace Runner, Candelabra, Cat & Vintage Vinyl Record Player -->
+      <section class="center-stage">
+        <div class="lair-title">
+          <h1>Leticia Karina</h1>
+          <span>after-hours vanity</span>
+        </div>
 
-<footer>
-<span>&copy; 2026 LETICIA</span>
-<span>m00nsiren.github.io</span>
-</footer>
+        <div class="vanity-scene">
+          <div class="vanity-mirror">
+            <div class="vanity-mirror-glass">
+              <div class="mirror-brand">La Vampira</div>
+              <small>after-hours vanity</small>
+            </div>
+          </div>
 
+          <div class="vanity-surface-items">
+            <div class="candelabra-group">
+              <div class="candelabra" aria-hidden="true">
+                <div class="candles-row">
+                  <div class="taper">
+                    <div class="flame"></div>
+                    <div class="crimson-wax" style="height: 30px;"></div>
+                  </div>
+                  <div class="taper">
+                    <div class="flame" style="animation-delay: 0.35s;"></div>
+                    <div class="crimson-wax" style="height: 44px;"></div>
+                  </div>
+                  <div class="taper">
+                    <div class="flame" style="animation-delay: 0.7s;"></div>
+                    <div class="crimson-wax" style="height: 28px;"></div>
+                  </div>
+                </div>
+                <div class="brass-arms"></div>
+                <div class="brass-stem"></div>
+                <div class="brass-base"></div>
+              </div>
+
+              <div class="vanity-props" aria-hidden="true">
+                <div class="perfume"></div>
+                <div class="lipstick"></div>
+                <div class="elixir-vial"></div>
+                <div class="compact-case"><span class="compact-puff"></span></div>
+                <div class="ring-dish">
+                  <span class="moon-ring"></span>
+                  <span class="garnet-gem"></span>
+                </div>
+                <div class="brass-comb"></div>
+              </div>
+            </div>
+
+            <!-- Softly draped strand of ivory pearls resting on the lace runner -->
+            <svg class="pearls-strand" viewBox="0 0 150 24" aria-hidden="true">
+              <path d="M4,6 Q42,24 82,10 T146,12" fill="none" stroke="rgba(231,201,138,0.45)" stroke-width="1" />
+              <circle cx="8" cy="8" r="2.8" fill="#f7f0e2" />
+              <circle cx="16" cy="11" r="2.8" fill="#efe4cf" />
+              <circle cx="24" cy="13.5" r="2.9" fill="#faf4e8" />
+              <circle cx="32" cy="15.5" r="2.9" fill="#f0e5d1" />
+              <circle cx="40" cy="16.5" r="3" fill="#faf4e8" />
+              <circle cx="49" cy="16.5" r="3" fill="#efe4cf" />
+              <circle cx="58" cy="15.5" r="2.9" fill="#faf4e8" />
+              <circle cx="67" cy="14" r="2.9" fill="#f0e5d1" />
+              <circle cx="76" cy="12" r="2.8" fill="#faf4e8" />
+              <circle cx="85" cy="10.2" r="2.8" fill="#efe4cf" />
+              <circle cx="94" cy="9.2" r="2.7" fill="#faf4e8" />
+              <circle cx="103" cy="8.8" r="2.7" fill="#f0e5d1" />
+              <circle cx="112" cy="9.2" r="2.7" fill="#faf4e8" />
+              <circle cx="121" cy="10" r="2.6" fill="#efe4cf" />
+              <circle cx="130" cy="10.8" r="2.6" fill="#faf4e8" />
+              <circle cx="139" cy="11.6" r="2.5" fill="#f0e5d1" />
+            </svg>
+
+            <!-- Vintage Gothic Vinyl Record Player / Turntable -->
+            <div class="turntable" aria-label="Vintage gothic vinyl record player">
+              <div class="tt-deck-row">
+                <div class="tt-platter-wrap">
+                  <div class="tt-platter">
+                    <div class="vinyl-disc" id="vinyl-disc"></div>
+                  </div>
+                  <div class="tt-tonearm" id="tt-tonearm" aria-hidden="true">
+                    <div class="tonearm-pivot"></div>
+                    <div class="tonearm-rod"></div>
+                    <div class="tonearm-head"></div>
+                  </div>
+                </div>
+                <div class="tt-info-panel">
+                  <div class="tt-top">
+                    <span id="tt-status">SIDE A · 01/04</span>
+                    <i class="power-led" id="power-led"></i>
+                  </div>
+                  <div class="tt-title" id="tt-title">LinkNB</div>
+                  <div class="tt-artist" id="tt-artist">Kelela</div>
+                </div>
+              </div>
+              <div class="tt-controls">
+                <button class="brass-btn" type="button" onclick="prevTrack()">⏮</button>
+                <button class="brass-btn" type="button" id="tt-play-btn" onclick="togglePlay()">▶ Play</button>
+                <button class="brass-btn" type="button" onclick="nextTrack()">⏭</button>
+              </div>
+              <div class="tt-toast" id="tt-toast">ready · drop MP3s in ./music/</div>
+              <audio id="tt-audio" preload="none"></audio>
+            </div>
+          </div>
+
+          <div class="vanity-top"></div>
+          <div class="vanity-lace-runner" aria-hidden="true"></div>
+
+          <div class="vanity-body">
+            <div class="drawer"><span class="knob"></span></div>
+            <div></div>
+            <div class="drawer"><span class="knob"></span></div>
+          </div>
+
+          <div class="velvet-stool">
+            <div class="stool-cushion"></div>
+            <div class="stool-legs"><span></span><span></span></div>
+          </div>
+
+          <!-- Sleek Black Cat with glowing amber eyes on hover -->
+          <div class="hotspot black-cat-spot" role="button" tabindex="0" onclick="petCat()" onkeydown="handleKey(event, petCat)">
+            <span class="tooltip">pet the cat</span>
+            <svg viewBox="0 0 110 110" width="84" height="84" aria-hidden="true">
+              <path d="M74 88 C94 86, 102 68, 92 50" fill="none" stroke="#090305" stroke-width="8" stroke-linecap="round" />
+              <ellipse cx="52" cy="76" rx="26" ry="20" fill="#090305" />
+              <circle cx="48" cy="48" r="18" fill="#090305" />
+              <polygon points="34,36 30,14 48,30" fill="#090305" />
+              <polygon points="62,36 66,14 48,30" fill="#090305" />
+              <ellipse class="cat-eye" cx="41" cy="46" rx="3.2" ry="4.2" />
+              <ellipse class="cat-eye" cx="55" cy="46" rx="3.2" ry="4.2" />
+              <path d="M46 52 L50 52 L48 55 Z" fill="#6b3040" />
+            </svg>
+            <div class="cat-note" id="cat-note">purring in the dark</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT WALL: Brass Movie Poster Carousel, Realistic Vintage Bookshelf & Tarot -->
+      <aside class="right-wall">
+        <div class="wall-heading">Cinema &amp; Ink</div>
+
+        <div class="carousel-wrap">
+          <div class="carousel-row">
+            <button class="antique-arrow" type="button" aria-label="Previous movie" onclick="prevMovie()">‹</button>
+
+            <div class="hotspot ornate-poster-frame" role="button" tabindex="0" onclick="openMovieLightbox()" onkeydown="handleKey(event, openMovieLightbox)">
+              <span class="tooltip">click to enlarge &amp; read</span>
+              <div class="poster-viewport" id="poster-viewport">
+                <div class="poster-slide art-bones is-active">
+                  <span class="poster-kicker">screening i · 2022</span>
+                  <div>
+                    <div class="poster-emblem">❦</div>
+                    <div class="poster-title-art">Bones and All</div>
+                    <div class="poster-tagline">romance in the ruins</div>
+                  </div>
+                  <span class="poster-footer">tap for thoughts &amp; poem</span>
+                </div>
+                <div class="poster-slide art-babylon">
+                  <span class="poster-kicker">screening ii · 2022</span>
+                  <div>
+                    <div class="poster-emblem">✦</div>
+                    <div class="poster-title-art">Babylon</div>
+                    <div class="poster-tagline">glitter, fever &amp; ruin</div>
+                  </div>
+                  <span class="poster-footer">tap for thoughts &amp; poem</span>
+                </div>
+                <div class="poster-slide art-drama">
+                  <span class="poster-kicker">screening iii · 2026</span>
+                  <div>
+                    <div class="poster-emblem">☾</div>
+                    <div class="poster-title-art">The Drama</div>
+                    <div class="poster-tagline">unraveling after dark</div>
+                  </div>
+                  <span class="poster-footer">tap for thoughts &amp; poem</span>
+                </div>
+                <div class="poster-slide art-dogs">
+                  <span class="poster-kicker">screening iv · 1989</span>
+                  <div>
+                    <div class="poster-emblem">✧</div>
+                    <div class="poster-title-art">All Dogs Go to Heaven</div>
+                    <div class="poster-tagline">neon sorrow &amp; devotion</div>
+                  </div>
+                  <span class="poster-footer">tap for thoughts &amp; poem</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="antique-arrow" type="button" aria-label="Next movie" onclick="nextMovie()">›</button>
+          </div>
+
+          <div class="carousel-dots" aria-label="Choose a movie">
+            <button class="dot-btn is-active" type="button" aria-label="Bones and All" onclick="setMovie(0)"></button>
+            <button class="dot-btn" type="button" aria-label="Babylon" onclick="setMovie(1)"></button>
+            <button class="dot-btn" type="button" aria-label="The Drama" onclick="setMovie(2)"></button>
+            <button class="dot-btn" type="button" aria-label="All Dogs Go to Heaven" onclick="setMovie(3)"></button>
+          </div>
+        </div>
+
+        <div class="shelf-and-tarot">
+          <!-- Carved Dark Walnut Floating Bookshelf with Realistic Leather-Bound Volumes -->
+          <div class="poetry-shelf-wrap">
+            <h3 class="shelf-label">Library</h3>
+            <div class="books-stage">
+              <div class="leather-book book-dickinson" role="button" tabindex="0" onclick="openPoem(0)" onkeydown="handleKey(event, function () { openPoem(0); })" title="Emily Dickinson">
+                <span class="book-rib book-rib-top" aria-hidden="true"></span>
+                <span class="book-flourish" aria-hidden="true">✦</span>
+                <span class="book-text">Dickinson</span>
+                <span class="book-flourish" aria-hidden="true">❦</span>
+                <span class="book-rib book-rib-bot" aria-hidden="true"></span>
+              </div>
+
+              <div class="leather-book book-davila" role="button" tabindex="0" onclick="openPoem(1)" onkeydown="handleKey(event, function () { openPoem(1); })" title="Amparo Dávila">
+                <span class="book-rib book-rib-top" aria-hidden="true"></span>
+                <span class="book-flourish" aria-hidden="true">☾</span>
+                <span class="book-text">Dávila</span>
+                <span class="book-flourish" aria-hidden="true">✦</span>
+                <span class="book-rib book-rib-bot" aria-hidden="true"></span>
+              </div>
+
+              <div class="leather-book book-poe" role="button" tabindex="0" onclick="openPoem(2)" onkeydown="handleKey(event, function () { openPoem(2); })" title="Edgar Allan Poe">
+                <span class="book-rib book-rib-top" aria-hidden="true"></span>
+                <span class="book-flourish" aria-hidden="true">✧</span>
+                <span class="book-text">E. A. Poe</span>
+                <span class="book-flourish" aria-hidden="true">❦</span>
+                <span class="book-rib book-rib-bot" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="walnut-ledge" aria-hidden="true"></div>
+            <div class="shelf-brackets" aria-hidden="true">
+              <span class="brass-bracket"></span>
+              <span class="brass-bracket right"></span>
+            </div>
+          </div>
+
+          <div class="hotspot tarot-spot" role="button" tabindex="0" onclick="drawTarot()" onkeydown="handleKey(event, drawTarot)">
+            <span class="tooltip">pull a card</span>
+            <div class="tarot-fan">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="tarot-label">Tarot</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- FULL BIO MODAL (exact verbatim bio & lace trim) -->
+  <div class="modal-backdrop" id="bio-modal" onclick="backdropClose(event, 'bio-modal')">
+    <div class="parchment-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" onclick="closeModal('bio-modal')">×</button>
+      <h2>Leticia Karina</h2>
+      <div class="modal-sub">Leticia Karina · after-hours vanity · Bay Area</div>
+      <p>Leticia is a Mexican-American poet, multimedia artist &amp; filmmaker from the Bay Area. Deeply inspired by the works of Emily Dickinson, Amparo Dávila, Edgar Allan Poe, &amp; an inescapable hunger to explore the unsettling. In this darkness she is unafraid, &amp; impetuously embraces it as the very medium she creates with, treating poetry as a tunnel for every wave of emotion on the spectrum.</p>
+      <p>Her work possesses an alchemy, a strength that flourishes with every wound. A catalyst for change, as the moon she stands, aiding us toward love, sovereignty, &amp; inner-peace.</p>
+      <p>Published, you can find more of her work through her socials: Instagram <a href="https://instagram.com/skilllit" target="_blank" rel="noopener noreferrer" style="color: #7a1026; font-weight: 700;">@skilllit</a> · TikTok <a href="https://www.tiktok.com/@soangelprincess" target="_blank" rel="noopener noreferrer" style="color: #7a1026; font-weight: 700;">@soangelprincess</a></p>
+      <div class="lace-trim-bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- CRISP SIDE-BY-SIDE MOVIE LIGHTBOX MODAL (no clutter, no empty gap) -->
+  <div class="modal-backdrop" id="movie-modal" onclick="backdropClose(event, 'movie-modal')">
+    <div class="parchment-modal movie-lightbox" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" onclick="closeModal('movie-modal')">×</button>
+
+      <div class="lightbox-frame">
+        <div class="lightbox-poster art-bones" id="lb-poster">
+          <span class="poster-kicker" id="lb-kicker">screening i · 2022</span>
+          <div>
+            <div class="poster-emblem" id="lb-emblem">❦</div>
+            <div class="poster-title-art" id="lb-art-title">Bones and All</div>
+            <div class="poster-tagline" id="lb-tagline">romance in the ruins</div>
+          </div>
+          <span class="poster-footer">Leticia Karina cinema</span>
+        </div>
+      </div>
+
+      <div class="lightbox-details">
+        <div>
+          <h2 id="lb-title">Bones and All</h2>
+          <div class="modal-sub" id="lb-year">2022 · film dossier</div>
+          <div class="modal-poem" id="lb-poem"></div>
+          <div class="lightbox-thoughts-card">
+            <p id="lb-thoughts"></p>
+          </div>
+        </div>
+
+        <div class="lightbox-nav">
+          <button class="gothic-btn" type="button" onclick="prevMovie()">‹ prev</button>
+          <span id="lb-counter" style="font-family: var(--font-ink); font-size: 1.25rem; color: #6b4c26;">01 / 04</span>
+          <button class="gothic-btn" type="button" onclick="nextMovie()">next ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POETRY MODAL -->
+  <div class="modal-backdrop" id="poetry-modal" onclick="backdropClose(event, 'poetry-modal')">
+    <div class="parchment-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" type="button" onclick="closeModal('poetry-modal')">×</button>
+      <h2 id="poem-author">Emily Dickinson</h2>
+      <div class="modal-sub" id="poem-meta">from the lair bookshelf</div>
+      <div class="modal-poem" id="poem-verse"></div>
+      <p id="poem-note"></p>
+      <div class="lace-trim-bottom" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- 3D TAROT MODAL -->
+  <div class="modal-backdrop" id="tarot-modal" onclick="backdropClose(event, 'tarot-modal')">
+    <div class="parchment-modal" role="dialog" aria-modal="true" style="text-align: center;">
+      <button class="modal-close" type="button" onclick="closeModal('tarot-modal')">×</button>
+      <h2>After-Hours Draw</h2>
+      <div class="modal-sub">click the card or pull again</div>
+      <div class="tarot-stage" onclick="flipTarotCard()">
+        <div class="tarot-inner" id="tarot-inner">
+          <div class="tarot-face tarot-back">☾</div>
+          <div class="tarot-face tarot-front">
+            <div class="roman" id="tarot-roman">XVIII</div>
+            <div class="name" id="tarot-name">The Moon</div>
+            <p id="tarot-meaning" style="font-size: 0.96rem; line-height: 1.4;"></p>
+          </div>
+        </div>
+      </div>
+      <button class="gothic-btn" type="button" onclick="drawTarot()">draw another card ✦</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MODAL & ACCESSIBILITY HELPERS
+    // =========================================================================
+    function openModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('is-open');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target && event.target.id === id) closeModal(id);
+    }
+
+    function handleKey(event, fn) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fn();
+      }
+    }
+
+    // Close active modals on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var openModals = document.querySelectorAll('.modal-backdrop.is-open');
+        for (var i = 0; i < openModals.length; i++) {
+          openModals[i].classList.remove('is-open');
+        }
+      }
+    });
+
+    // =========================================================================
+    // 2. VINTAGE GOTHIC VINYL RECORD PLAYER (TURNTABLE)
+    // =========================================================================
+    var tracks = [
+      { title: 'LinkNB', artist: 'Kelela', src: './music/linknb.mp3' },
+      { title: 'Surrender', artist: 'Kut Klose', src: './music/surrender.mp3' },
+      { title: 'Blood on My Hands', artist: 'The Sundays', src: './music/blood-on-my-hands.mp3' },
+      { title: 'Love Me', artist: 'French Police', src: './music/love-me.mp3' }
+    ];
+    var currentTrack = 0;
+    var isPlaying = false;
+
+    function updateTrackUI() {
+      var t = tracks[currentTrack];
+      var num = '0' + (currentTrack + 1) + '/0' + tracks.length;
+      document.getElementById('tt-status').textContent = 'SIDE A · ' + num;
+      document.getElementById('tt-title').textContent = t.title;
+      document.getElementById('tt-artist').textContent = t.artist;
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      var disc = document.getElementById('vinyl-disc');
+      var arm = document.getElementById('tt-tonearm');
+      var led = document.getElementById('power-led');
+      var btn = document.getElementById('tt-play-btn');
+      if (disc) disc.classList.toggle('is-playing', playing);
+      if (arm) arm.classList.toggle('is-playing', playing);
+      if (led) led.classList.toggle('is-playing', playing);
+      if (btn) btn.textContent = playing ? '⏸ Pause' : '▶ Play';
+    }
+
+    function togglePlay() {
+      var audio = document.getElementById('tt-audio');
+      var toast = document.getElementById('tt-toast');
+      if (!isPlaying) {
+        audio.src = tracks[currentTrack].src;
+        setPlayingState(true);
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(function () {
+              toast.textContent = 'spinning vinyl · ' + tracks[currentTrack].title;
+            })
+            .catch(function () {
+              toast.textContent = 'spinning visually (add MP3 in ./music/)';
+            });
+        }
+      } else {
+        audio.pause();
+        setPlayingState(false);
+        toast.textContent = 'needle lifted · paused';
+      }
+    }
+
+    function prevTrack() {
+      currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+      updateTrackUI();
+      if (isPlaying) {
+        isPlaying = false;
+        togglePlay();
+      }
+    }
+
+    function nextTrack() {
+      currentTrack = (currentTrack + 1) % tracks.length;
+      updateTrackUI();
+      if (isPlaying) {
+        isPlaying = false;
+        togglePlay();
+      }
+    }
+
+    // =========================================================================
+    // 3. BLACK CAT INTERACTION
+    // =========================================================================
+    var catLines = [
+      'purring in the dark',
+      'watching the moonlight',
+      'kneading the velvet stool',
+      'blinked slowly at you',
+      'guards the vanity after 2am'
+    ];
+    var catIdx = 0;
+
+    function petCat() {
+      catIdx = (catIdx + 1) % catLines.length;
+      var note = document.getElementById('cat-note');
+      if (note) note.textContent = catLines[catIdx];
+    }
+
+    // =========================================================================
+    // 4. MOVIE POSTER CAROUSEL & SIDE-BY-SIDE LIGHTBOX
+    // =========================================================================
+    var movies = [
+      {
+        title: 'Bones and All',
+        year: '2022 · film dossier',
+        kicker: 'screening i · 2022',
+        emblem: '❦',
+        tagline: 'romance in the ruins',
+        artClass: 'art-bones',
+        poem: 'tender teeth & open highways,\nlove that asks to be consumed.',
+        thoughts: 'Replace this note with your personal thoughts or poem about Bones and All.'
+      },
+      {
+        title: 'Babylon',
+        year: '2022 · film dossier',
+        kicker: 'screening ii · 2022',
+        emblem: '✦',
+        tagline: 'glitter, fever & ruin',
+        artClass: 'art-babylon',
+        poem: 'champagne spills across the film reel,\nbright enough to burn the dark.',
+        thoughts: 'Replace this note with your personal thoughts or poem about Babylon.'
+      },
+      {
+        title: 'The Drama',
+        year: '2026 · film dossier',
+        kicker: 'screening iii · 2026',
+        emblem: '☾',
+        tagline: 'unraveling after dark',
+        artClass: 'art-drama',
+        poem: 'velvet curtains hold their breath,\nevery secret finds a stage.',
+        thoughts: 'Replace this note with your personal thoughts or poem about The Drama.'
+      },
+      {
+        title: 'All Dogs Go to Heaven',
+        year: '1989 · film dossier',
+        kicker: 'screening iv · 1989',
+        emblem: '✧',
+        tagline: 'neon sorrow & devotion',
+        artClass: 'art-dogs',
+        poem: 'even ghosts keep promises\nwhen someone waits beyond the rain.',
+        thoughts: 'Replace this note with your personal thoughts or poem about All Dogs Go to Heaven.'
+      }
+    ];
+    var currentMovie = 0;
+
+    function updateMovieCarousel() {
+      var slides = document.querySelectorAll('.poster-slide');
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.toggle('is-active', i === currentMovie);
+      }
+      for (var j = 0; j < dots.length; j++) {
+        dots[j].classList.toggle('is-active', j === currentMovie);
+      }
+      updateMovieLightbox();
+    }
+
+    function updateMovieLightbox() {
+      var m = movies[currentMovie];
+      var poster = document.getElementById('lb-poster');
+      if (!poster) return;
+      poster.className = 'lightbox-poster ' + m.artClass;
+      document.getElementById('lb-kicker').textContent = m.kicker;
+      document.getElementById('lb-emblem').textContent = m.emblem;
+      document.getElementById('lb-art-title').textContent = m.title;
+      document.getElementById('lb-tagline').textContent = m.tagline;
+      document.getElementById('lb-title').textContent = m.title;
+      document.getElementById('lb-year').textContent = m.year;
+      document.getElementById('lb-poem').textContent = m.poem;
+      document.getElementById('lb-thoughts').textContent = m.thoughts;
+      document.getElementById('lb-counter').textContent = '0' + (currentMovie + 1) + ' / 0' + movies.length;
+    }
+
+    function setMovie(idx) {
+      currentMovie = idx;
+      updateMovieCarousel();
+    }
+
+    function prevMovie() {
+      currentMovie = (currentMovie - 1 + movies.length) % movies.length;
+      updateMovieCarousel();
+    }
+
+    function nextMovie() {
+      currentMovie = (currentMovie + 1) % movies.length;
+      updateMovieCarousel();
+    }
+
+    function openMovieLightbox() {
+      updateMovieLightbox();
+      openModal('movie-modal');
+    }
+
+    // Touch swipe support for the movie poster carousel
+    (function () {
+      var viewport = document.getElementById('poster-viewport');
+      if (!viewport) return;
+      var startX = 0;
+      viewport.addEventListener('touchstart', function (e) {
+        startX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', function (e) {
+        var diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) nextMovie();
+          else prevMovie();
+        }
+      }, { passive: true });
+    })();
+
+    // =========================================================================
+    // 5. POETRY SHELF (EMILY DICKINSON, AMPARO DÁVILA, EDGAR ALLAN POE)
+    // =========================================================================
+    var poems = [
+      {
+        author: 'Emily Dickinson',
+        meta: 'from the lair bookshelf · Amherst',
+        verse: 'I felt a Funeral, in my Brain,\nAnd Mourners to and fro\nKept treading — treading — till it seemed\nThat Sense was breaking through —',
+        note: 'Add your favorite Dickinson lines or a short reflection on why she haunts your work.'
+      },
+      {
+        author: 'Amparo Dávila',
+        meta: 'from the lair bookshelf · Zacatecas',
+        verse: 'En la penumbra del cuarto\nlo inquietante no golpea la puerta:\nya vive bajo la lámpara,\nesperando que alguien lo nombre.',
+        note: 'A tribute slot for Amparo Dávila—swap in your favorite quote or passage anytime.'
+      },
+      {
+        author: 'Edgar Allan Poe',
+        meta: 'from the lair bookshelf · Baltimore',
+        verse: 'All that we see or seem\nIs but a dream within a dream.',
+        note: 'Swap in your favorite Poe stanza or notes on gothic atmosphere.'
+      }
+    ];
+
+    function openPoem(idx) {
+      var p = poems[idx];
+      if (!p) return;
+      document.getElementById('poem-author').textContent = p.author;
+      document.getElementById('poem-meta').textContent = p.meta;
+      document.getElementById('poem-verse').textContent = p.verse;
+      document.getElementById('poem-note').textContent = p.note;
+      openModal('poetry-modal');
+    }
+
+    // =========================================================================
+    // 6. FULL 78-CARD RIDER-WAITE-SMITH TAROT DECK
+    // =========================================================================
+    var tarotCards = [
+      // 22 Major Arcana
+      { roman: '0', name: 'The Fool', meaning: 'Step off the velvet ledge; the night catches those who trust the leap.' },
+      { roman: 'I', name: 'The Magician', meaning: 'Every candle, word, and wound is already on your altar. Make it real.' },
+      { roman: 'II', name: 'The High Priestess', meaning: 'Keep the secret a little longer. Silence holds the real answer.' },
+      { roman: 'III', name: 'The Empress', meaning: 'Fertile darkness, creative alchemy, and unapologetic magnetism.' },
+      { roman: 'IV', name: 'The Emperor', meaning: 'Build walls high enough to guard your peace, and gates wide enough for devotion.' },
+      { roman: 'V', name: 'The Hierophant', meaning: 'Honor the old lineage, then write your own scripture in the margins.' },
+      { roman: 'VI', name: 'The Lovers', meaning: 'Two mirrors facing each other—choose what reflects your truest hunger.' },
+      { roman: 'VII', name: 'The Chariot', meaning: 'Hold the reins through the midnight fog; momentum favors the bold.' },
+      { roman: 'VIII', name: 'Strength', meaning: 'Soft hands can tame the wildest shadow without raising a voice.' },
+      { roman: 'IX', name: 'The Hermit', meaning: 'Your own lantern is enough to light the whole lair.' },
+      { roman: 'X', name: 'Wheel of Fortune', meaning: 'The velvet curtain turns again—meet the shift with grace and grit.' },
+      { roman: 'XI', name: 'Justice', meaning: 'Truth arrives sharp and unadorned; weigh what lingers in the dark.' },
+      { roman: 'XII', name: 'The Hanged Man', meaning: 'Pause the spell and hang suspended; the ceiling becomes the floor.' },
+      { roman: 'XIII', name: 'Death', meaning: 'Shed the old skin cleanly so the next era can enter.' },
+      { roman: 'XIV', name: 'Temperance', meaning: 'Blend fire with moonlight slowly until the alchemy holds.' },
+      { roman: 'XV', name: 'The Devil', meaning: 'Name the obsession out loud—half its power lives in the shadows.' },
+      { roman: 'XVI', name: 'The Tower', meaning: 'What collapses at midnight was never meant to survive the dawn.' },
+      { roman: 'XVII', name: 'The Star', meaning: 'After the fever breaks, quiet silver light returns to the basin.' },
+      { roman: 'XVIII', name: 'The Moon', meaning: 'Trust what surfaces after midnight. Dreams and intuition speak louder than logic.' },
+      { roman: 'XIX', name: 'The Sun', meaning: 'Step out of the lace curtains for a moment—warmth belongs to you too.' },
+      { roman: 'XX', name: 'Judgement', meaning: 'An old echo calls your true name; answer as who you have become.' },
+      { roman: 'XXI', name: 'The World', meaning: 'The circle closes in gold. Take your bow before the next act begins.' },
+
+      // 14 Wands (✦ Fire)
+      { roman: '✦ WANDS', name: 'Ace of Wands', meaning: 'A sudden ember in the dark—follow the spark before it cools.' },
+      { roman: '✦ WANDS', name: 'Two of Wands', meaning: 'Hold the globe in one hand; the horizon is already leaning toward you.' },
+      { roman: '✦ WANDS', name: 'Three of Wands', meaning: 'Your ships are crossing black water. Stay patient at the window.' },
+      { roman: '✦ WANDS', name: 'Four of Wands', meaning: 'String the lanterns low—this quiet sanctuary deserves a toast.' },
+      { roman: '✦ WANDS', name: 'Five of Wands', meaning: 'Restless heat and clashing wills; sharpen your focus, not your anger.' },
+      { roman: '✦ WANDS', name: 'Six of Wands', meaning: 'Own the applause softly, knowing how hard you fought in private.' },
+      { roman: '✦ WANDS', name: 'Seven of Wands', meaning: 'Stand your ground on the high stair; you earned this vantage.' },
+      { roman: '✦ WANDS', name: 'Eight of Wands', meaning: 'Messages fly fast after midnight—brace for swift movement.' },
+      { roman: '✦ WANDS', name: 'Nine of Wands', meaning: 'Bruised but still lit; one last vigil guards the finish line.' },
+      { roman: '✦ WANDS', name: 'Ten of Wands', meaning: 'Set down the firewood that was never yours to carry home.' },
+      { roman: '✦ WANDS', name: 'Page of Wands', meaning: 'Curiosity knocks with soot on its boots. Say yes to the draft.' },
+      { roman: '✦ WANDS', name: 'Knight of Wands', meaning: 'All velvet impulse and bright flame—ride fast, steer wise.' },
+      { roman: '✦ WANDS', name: 'Queen of Wands', meaning: 'Black cat at your heels, fire in your gaze. Command the parlor.' },
+      { roman: '✦ WANDS', name: 'King of Wands', meaning: 'Visionary heat with steady hands—turn desire into architecture.' },
+
+      // 14 Cups (☾ Water)
+      { roman: '☾ CUPS', name: 'Ace of Cups', meaning: 'A chalice overflowing with new feeling; let it stain the lace.' },
+      { roman: '☾ CUPS', name: 'Two of Cups', meaning: 'A mutual spell cast over candlelight—rare, tender, unmistakable.' },
+      { roman: '☾ CUPS', name: 'Three of Cups', meaning: 'Midnight laughter with your coven heals what solitude cannot.' },
+      { roman: '☾ CUPS', name: 'Four of Cups', meaning: 'Look up from the shadows; an offering lingers just beside you.' },
+      { roman: '☾ CUPS', name: 'Five of Cups', meaning: 'Mourn what spilled, then turn around to see what stayed full.' },
+      { roman: '☾ CUPS', name: 'Six of Cups', meaning: 'Sweet ghosts of old summers return bearing small, gentle gifts.' },
+      { roman: '☾ CUPS', name: 'Seven of Cups', meaning: 'Glittering mirages crowd the table; pick the cup with real weight.' },
+      { roman: '☾ CUPS', name: 'Eight of Cups', meaning: 'Leave the half-empty goblet behind and climb toward truer tides.' },
+      { roman: '☾ CUPS', name: 'Nine of Cups', meaning: 'Your private wish lands right on time. Savor the velvet quiet.' },
+      { roman: '☾ CUPS', name: 'Ten of Cups', meaning: 'Lasting peace beneath a silver arc—you are safe to soften.' },
+      { roman: '☾ CUPS', name: 'Page of Cups', meaning: 'A shy poem or strange dream surfaces with something honest to say.' },
+      { roman: '☾ CUPS', name: 'Knight of Cups', meaning: 'Romance rides in humming a slow song—listen closely.' },
+      { roman: '☾ CUPS', name: 'Queen of Cups', meaning: 'Deep waters hold clear reflections. Trust your first quiet hunch.' },
+      { roman: '☾ CUPS', name: 'King of Cups', meaning: 'Stormy seas outside, unshakeable calm inside the chest.' },
+
+      // 14 Swords (✧ Air)
+      { roman: '✧ SWORDS', name: 'Ace of Swords', meaning: 'One clean cut of truth clears away the whole hallway of smoke.' },
+      { roman: '✧ SWORDS', name: 'Two of Swords', meaning: 'The blindfold feels safer, yet you already know which way to turn.' },
+      { roman: '✧ SWORDS', name: 'Three of Swords', meaning: 'Grief writes sharply; let the rain wash the wound until it closes.' },
+      { roman: '✧ SWORDS', name: 'Four of Swords', meaning: 'Rest in the quiet chapel of your own mind. Tomorrow can wait.' },
+      { roman: '✧ SWORDS', name: 'Five of Swords', meaning: 'Not every midnight debate is worth the sharpness it costs.' },
+      { roman: '✧ SWORDS', name: 'Six of Swords', meaning: 'Ferry yourself away from rough waters toward gentler shores.' },
+      { roman: '✧ SWORDS', name: 'Seven of Swords', meaning: 'Move quietly and protect your own plans from careless eyes.' },
+      { roman: '✧ SWORDS', name: 'Eight of Swords', meaning: 'The ribbon around your wrists is looser than fear pretends.' },
+      { roman: '✧ SWORDS', name: 'Nine of Swords', meaning: '3 AM whispers exaggerate the dark. Let morning shrink the monster.' },
+      { roman: '✧ SWORDS', name: 'Ten of Swords', meaning: 'The lowest hour has passed; faint gold already touches the window.' },
+      { roman: '✧ SWORDS', name: 'Page of Swords', meaning: 'Sharp eyes and quick wit—ask the question nobody else dares.' },
+      { roman: '✧ SWORDS', name: 'Knight of Swords', meaning: 'Words rush like winter wind; aim them with intention.' },
+      { roman: '✧ SWORDS', name: 'Queen of Swords', meaning: 'Cool discernment wrapped in silk—boundaries are your blade.' },
+      { roman: '✧ SWORDS', name: 'King of Swords', meaning: 'Unclouded reason rules the chamber. Speak plainly and stand tall.' },
+
+      // 14 Pentacles (❦ Earth)
+      { roman: '❦ PENTACLES', name: 'Ace of Pentacles', meaning: 'A golden seed drops into your palm—plant it somewhere lasting.' },
+      { roman: '❦ PENTACLES', name: 'Two of Pentacles', meaning: 'Juggle the rhythms gracefully; balance is a living dance.' },
+      { roman: '❦ PENTACLES', name: 'Three of Pentacles', meaning: 'Craft deepens when shared with hands that respect the work.' },
+      { roman: '❦ PENTACLES', name: 'Four of Pentacles', meaning: 'Hold your treasures close, but leave room to breathe.' },
+      { roman: '❦ PENTACLES', name: 'Five of Pentacles', meaning: 'Even in the cold street, a lit stained-glass window is waiting.' },
+      { roman: '❦ PENTACLES', name: 'Six of Pentacles', meaning: 'Generosity circulates like candlelight—give and receive cleanly.' },
+      { roman: '❦ PENTACLES', name: 'Seven of Pentacles', meaning: 'Step back and measure the garden; quiet roots take time.' },
+      { roman: '❦ PENTACLES', name: 'Eight of Pentacles', meaning: 'Devotion in the small details turns habit into mastery.' },
+      { roman: '❦ PENTACLES', name: 'Nine of Pentacles', meaning: 'Independent luxury, quiet garden, sovereignty earned by your own hand.' },
+      { roman: '❦ PENTACLES', name: 'Ten of Pentacles', meaning: 'Enduring legacy—something rich enough to outlast the night.' },
+      { roman: '❦ PENTACLES', name: 'Page of Pentacles', meaning: 'A tangible new study begins. Keep your notebook within reach.' },
+      { roman: '❦ PENTACLES', name: 'Knight of Pentacles', meaning: 'Slow, unbreakable devotion finishes what wild sparks abandon.' },
+      { roman: '❦ PENTACLES', name: 'Queen of Pentacles', meaning: 'Tend the hearth and the altar alike—abundance follows care.' },
+      { roman: '❦ PENTACLES', name: 'King of Pentacles', meaning: 'Grounded wealth and calm stewardship; your empire stands firm.' }
+    ];
+
+    function drawTarot() {
+      var card = tarotCards[Math.floor(Math.random() * tarotCards.length)];
+      var inner = document.getElementById('tarot-inner');
+      document.getElementById('tarot-roman').textContent = card.roman;
+      document.getElementById('tarot-name').textContent = card.name;
+      document.getElementById('tarot-meaning').textContent = card.meaning;
+      openModal('tarot-modal');
+      if (inner) {
+        inner.classList.remove('is-flipped');
+        setTimeout(function () {
+          inner.classList.add('is-flipped');
+        }, 120);
+      }
+    }
+
+    function flipTarotCard() {
+      var inner = document.getElementById('tarot-inner');
+      if (inner) inner.classList.toggle('is-flipped');
+    }
+
+    // =========================================================================
+    // 7. AMBIENT DUST MOTES CANVAS
+    // =========================================================================
+    window.addEventListener('load', function () {
+      var canvas = document.getElementById('dust-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var motes = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (var i = 0; i < 36; i++) {
+        motes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.5,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.35 - 0.08,
+          a: Math.random() * 0.45 + 0.15
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < motes.length; i++) {
+          var m = motes[i];
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -10) {
+            m.y = canvas.height + 10;
+            m.x = Math.random() * canvas.width;
+          }
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(231, 201, 138, ' + m.a + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    });
+  </script>
 </body>
 </html>

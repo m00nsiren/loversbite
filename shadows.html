@@ -9,6 +9,7 @@
 :root {
 --espresso: #120906;
 --burgundy: #3f0b12;
+--oxblood: #561019;
 --bone: #e9dfd3;
 --muted: #9f8c7c;
 --amber: #c89b6e;
@@ -33,36 +34,61 @@ nav {
 display: flex;
 justify-content: space-between;
 align-items: center;
-padding: 1.6rem 3rem;
+padding: 1.4rem 3rem;
 border-bottom: 1px solid var(--line);
+flex-wrap: wrap;
+gap: 1rem;
 }
 
 .brand {
 font-family: 'Bodoni Moda', serif;
-font-size: 1.05rem;
+font-size: 0.95rem;
 letter-spacing: 0.22em;
 text-transform: uppercase;
 color: var(--bone);
 text-decoration: none;
+padding: 0.5rem 1.15rem;
+border: 1px solid rgba(200, 155, 110, 0.42);
+outline: 1px solid rgba(200, 155, 110, 0.16);
+outline-offset: -4px;
+background: rgba(63, 11, 18, 0.28);
+transition: all 0.25s ease;
 }
 
-.brand:hover { color: var(--amber); }
+.brand:hover {
+background: var(--oxblood);
+border-color: var(--amber);
+color: var(--bone);
+}
 
-.nav-links { display: flex; gap: 2.2rem; }
+.nav-links {
+display: flex;
+gap: 0.9rem;
+flex-wrap: wrap;
+}
 
 .nav-links a {
 font-family: 'Inter', sans-serif;
-font-size: 0.72rem;
-letter-spacing: 0.22em;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
 text-transform: uppercase;
 color: var(--muted);
 text-decoration: none;
+padding: 0.48rem 0.95rem;
+border: 1px solid rgba(233, 223, 211, 0.22);
+outline: 1px solid rgba(200, 155, 110, 0.12);
+outline-offset: -3px;
+background: rgba(18, 9, 6, 0.65);
+transition: all 0.25s ease;
 }
 
 .nav-links a:hover,
-.nav-links a.active { color: var(--bone); }
+.nav-links a.active {
+color: var(--bone);
+border-color: var(--amber);
+background: rgba(63, 11, 18, 0.55);
+}
 
-/* ---- MOON HERO ---- */
 .moon-section {
 min-height: 82vh;
 display: flex;
@@ -115,7 +141,6 @@ color: var(--amber);
 text-decoration: none;
 }
 
-/* ---- CANDLE & MESSAGE SECTION ---- */
 .candle-section {
 max-width: 620px;
 margin: 0 auto;
@@ -174,7 +199,6 @@ min-height: 150px;
 resize: vertical;
 }
 
-/* Candle submit button */
 .candle-btn {
 margin: 2rem auto 0;
 background: none;

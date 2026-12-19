@@ -206,7 +206,8 @@ display: flex;
 flex-direction: column;
 justify-content: space-between;
 align-items: center;
-padding: 1.4rem 1.2rem;
+padding: 1.45rem 1.25rem;
+gap: 1rem;
 color: var(--bone);
 text-align: center;
 }
@@ -219,10 +220,15 @@ color: #c89b6e;
 text-transform: uppercase;
 }
 
-.milagro {
-width: 64px;
-height: 80px;
-opacity: 0.88;
+.preview-photo {
+width: 100%;
+flex: 1;
+min-height: 0;
+object-fit: cover;
+object-position: center;
+border-radius: 3px;
+border: 1px solid rgba(200, 155, 110, 0.4);
+display: block;
 }
 
 .preview-bottom {
@@ -243,16 +249,6 @@ letter-spacing: 0.22em;
 text-transform: uppercase;
 color: var(--muted);
 margin-top: 0.35rem;
-}
-
-.preview-photo {
-width: 100%;
-height: 110px;
-object-fit: cover;
-border-radius: 3px;
-border: 1px solid rgba(200, 155, 110, 0.35);
-margin-top: 0.9rem;
-display: block;
 }
 
 .papel-trim {
@@ -313,18 +309,10 @@ An archive of finished poems, dark folklore, and tarot-framed artwork. Tap throu
 <a href="poetry.html" class="preview-card" aria-label="Open The Deck">
 <div class="preview-inner">
 <div class="preview-numeral">Archive I</div>
-<svg class="milagro" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M40 8 L45 22 L40 19 L35 22 Z" stroke="#c89b6e" stroke-width="1.2"/>
-<path d="M40 28 C28 14, 10 24, 14 44 C18 62, 40 78, 40 78 C40 78, 62 62, 66 44 C70 24, 52 14, 40 28 Z" stroke="#c89b6e" stroke-width="1.2" fill="rgba(86,16,25,0.55)"/>
-<line x1="40" y1="0" x2="40" y2="12" stroke="#c89b6e" stroke-width="1"/>
-<line x1="25" y1="9" x2="32" y2="18" stroke="#c89b6e" stroke-width="1"/>
-<line x1="55" y1="9" x2="48" y2="18" stroke="#c89b6e" stroke-width="1"/>
-<circle cx="40" cy="46" r="3" fill="#c89b6e"/>
-</svg>
+<img src="cover.jpg" alt="Preview artwork for The Deck" class="preview-photo" />
 <div class="preview-bottom">
 <div class="preview-title">The Deck</div>
 <div class="preview-sub">Tap to enter</div>
-<img src="cover.jpg" alt="Preview artwork for The Deck" class="preview-photo" />
 </div>
 </div>
 </a>

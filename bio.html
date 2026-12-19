@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>La Vampira — About</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<title>Leticia Karina — La Vampira</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
 :root {
 --espresso: #120906;
@@ -107,16 +107,6 @@ height: 100%;
 object-fit: cover;
 }
 
-.photo-placeholder {
-font-family: 'Inter', sans-serif;
-font-size: 0.66rem;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-color: var(--muted);
-text-align: center;
-padding: 1rem;
-}
-
 .eyebrow {
 font-family: 'Inter', sans-serif;
 font-size: 0.7rem;
@@ -126,11 +116,14 @@ color: var(--amber);
 margin-bottom: 1rem;
 }
 
+/* Bold Gothic Cursive Name */
 h1 {
-font-family: 'Bodoni Moda', serif;
-font-weight: 400;
-font-style: italic;
-font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+font-family: 'UnifrakturCook', cursive;
+font-weight: 700;
+font-size: clamp(3rem, 6vw, 4.6rem);
+letter-spacing: 0.02em;
+line-height: 1.05;
+color: var(--bone);
 margin-bottom: 1.5rem;
 }
 
@@ -150,6 +143,7 @@ font-style: italic;
 margin-top: 2.2rem;
 display: flex;
 gap: 2rem;
+flex-wrap: wrap;
 }
 
 .bio-links a {
@@ -198,25 +192,26 @@ footer { flex-direction: column; gap: 0.5rem; }
 <div class="nav-links">
 <a href="index.html">Home</a>
 <a href="poetry.html">The Deck</a>
+<a href="shadows.html">Shadows</a>
 </div>
 </nav>
 
 <main>
 <div class="photo-frame">
 <div class="photo-inner">
-<!-- Upload your picture to GitHub as me.jpg and replace the div below with: <img src="me.jpg" alt="La Vampira"> -->
-<div class="photo-placeholder">Your Portrait Slot<br>(me.jpg)</div>
+<img src="me.jpg" alt="Leticia Karina">
 </div>
 </div>
 
 <div class="bio-text">
 <p class="eyebrow">About the Writer</p>
-<h1>La Vampira</h1>
+<h1>Leticia Karina</h1>
 <p>Drop your bio here—a few sentences about your voice, your poetry, and whatever you want readers to know about you.</p>
 <p class="note">Add a second short line here if you want—influences, where you're based, or where your work has appeared.</p>
 
 <div class="bio-links">
 <a href="poetry.html">The Deck</a>
+<a href="shadows.html">Shadows</a>
 <a href="https://substack.com/@m00nsiren" target="_blank" rel="noopener noreferrer">Substack</a>
 </div>
 </div>
@@ -226,3 +221,6 @@ footer { flex-direction: column; gap: 0.5rem; }
 <span>&copy; 2026 LETICIA</span>
 <span>m00nsiren.github.io</span>
 </footer>
+
+</body>
+</html>

@@ -16,15 +16,14 @@
        ========================================================================== */
     :root {
       --bg-obsidian: #050203;
-      --bg-oxblood: #1d040a;
-      --bg-wine: #380814;
+      --bg-oxblood: #1c0409;
       --cream: #f4ebd8;
       --ink-muted: #cbbdc3;
       --silver-light: #e2e7ee;
-      --silver-mid: #8f96a3;
       --brass-light: #e7c98a;
       --brass-mid: #b38945;
       --brass-dark: #5c4018;
+      --crimson: #8f112d;
       --font-script: 'Pinyon Script', cursive;
       --font-ink: 'Reenie Beanie', cursive;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -36,9 +35,7 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       min-height: 100vh;
@@ -48,20 +45,15 @@
       font-family: var(--font-serif);
       background-color: var(--bg-obsidian);
       background-image:
-        radial-gradient(circle at 50% 24%, rgba(92, 12, 32, 0.34) 0%, rgba(5, 2, 3, 0.97) 78%),
-        repeating-linear-gradient(45deg, rgba(108, 16, 38, 0.13) 0 18px, transparent 18px 36px),
-        repeating-linear-gradient(-45deg, rgba(108, 16, 38, 0.13) 0 18px, transparent 18px 36px),
-        radial-gradient(ellipse at 50% 50%, rgba(168, 32, 62, 0.14) 0%, rgba(168, 32, 62, 0.05) 18%, transparent 19%),
-        radial-gradient(ellipse at 0% 0%, rgba(168, 32, 62, 0.11) 0%, transparent 18%),
-        radial-gradient(ellipse at 100% 0%, rgba(168, 32, 62, 0.11) 0%, transparent 18%),
-        radial-gradient(ellipse at 0% 100%, rgba(168, 32, 62, 0.11) 0%, transparent 18%),
-        radial-gradient(ellipse at 100% 100%, rgba(168, 32, 62, 0.11) 0%, transparent 18%);
-      background-size: 100% 100%, 72px 72px, 72px 72px, 84px 104px, 84px 104px, 84px 104px, 84px 104px, 84px 104px;
+        radial-gradient(circle at 50% 24%, rgba(96, 12, 34, 0.36) 0%, rgba(5, 2, 3, 0.97) 78%),
+        repeating-linear-gradient(45deg, rgba(112, 16, 40, 0.13) 0 18px, transparent 18px 36px),
+        repeating-linear-gradient(-45deg, rgba(112, 16, 40, 0.13) 0 18px, transparent 18px 36px),
+        radial-gradient(ellipse at 50% 50%, rgba(168, 32, 62, 0.14) 0%, rgba(168, 32, 62, 0.05) 18%, transparent 19%);
+      background-size: 100% 100%, 72px 72px, 72px 72px, 84px 104px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient floating candlelit dust motes */
     #dust-canvas {
       position: fixed;
       inset: 0;
@@ -72,31 +64,30 @@
     }
 
     /* ==========================================================================
-       2. SHEER SCALLOPED BLACK CHANTILLY LACE VALANCE & TOP-LEFT ARCHIVE LINK
+       2. CHANTILLY LACE VALANCE & TOP-LEFT ARCHIVE LINK
        ========================================================================== */
     .lace-valance {
       position: relative;
       z-index: 25;
       width: 100%;
-      height: 40px;
-      background-color: rgba(4, 1, 2, 0.94);
+      height: 38px;
+      background-color: rgba(4, 1, 2, 0.95);
       background-image:
-        radial-gradient(circle at 22px 40px, transparent 17px, rgba(0, 0, 0, 0.96) 18px, rgba(255, 255, 255, 0.08) 19px, transparent 21px),
+        radial-gradient(circle at 22px 38px, transparent 16px, rgba(0, 0, 0, 0.96) 17px, rgba(255, 255, 255, 0.09) 18px, transparent 20px),
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 12px),
         repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 10px),
         repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 10px);
-      background-size: 44px 40px, 12px 40px, 16px 40px, 16px 40px;
+      background-size: 44px 38px, 12px 38px, 16px 38px, 16px 38px;
       border-bottom: 1px solid rgba(226, 231, 238, 0.14);
-      mask-image: radial-gradient(circle at 22px 0, #000 30px, transparent 31px);
-      -webkit-mask-image: radial-gradient(circle at 22px 0, #000 32px, transparent 33px);
-      mask-size: 44px 40px;
-      -webkit-mask-size: 44px 40px;
+      mask-image: radial-gradient(circle at 22px 0, #000 29px, transparent 30px);
+      -webkit-mask-image: radial-gradient(circle at 22px 0, #000 31px, transparent 32px);
+      mask-size: 44px 38px;
+      -webkit-mask-size: 44px 38px;
       mask-repeat: repeat-x;
       -webkit-mask-repeat: repeat-x;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.92);
     }
 
-    /* Cleanly positioned top-left corner archive link */
     .archive-back-link {
       position: fixed;
       top: 14px;
@@ -107,8 +98,8 @@
       gap: 0.4rem;
       padding: 0.34rem 0.85rem;
       border-radius: 999px;
-      background: rgba(12, 3, 6, 0.78);
-      border: 1px solid rgba(231, 201, 138, 0.34);
+      background: rgba(12, 3, 6, 0.8);
+      border: 1px solid rgba(231, 201, 138, 0.36);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: var(--cream);
@@ -117,27 +108,26 @@
       font-size: 0.9rem;
       letter-spacing: 0.06em;
       transition: color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.78);
     }
 
     .archive-back-link:hover {
       color: var(--brass-light);
       border-color: var(--brass-light);
-      box-shadow: 0 0 18px rgba(231, 201, 138, 0.38), 0 6px 18px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 18px rgba(231, 201, 138, 0.42), 0 6px 18px rgba(0, 0, 0, 0.86);
       transform: translateY(-1px);
     }
 
-    /* Centered Page Header */
     .site-header {
       position: relative;
       z-index: 15;
       text-align: center;
-      padding: 0.7rem 1rem 0.65rem;
+      padding: 0.65rem 1rem 0.55rem;
     }
 
     .site-header h1 {
       font-family: var(--font-script);
-      font-size: clamp(2.9rem, 5.2vw, 4.5rem);
+      font-size: clamp(2.9rem, 5.2vw, 4.4rem);
       font-weight: 400;
       line-height: 0.95;
       color: var(--cream);
@@ -150,7 +140,6 @@
       color: var(--brass-light);
       letter-spacing: 0.08em;
       margin-top: 0.08rem;
-      opacity: 0.92;
     }
 
     /* ==========================================================================
@@ -162,20 +151,19 @@
       width: 100%;
       max-width: 1460px;
       margin: 0 auto;
-      padding: 0.5rem 1.5rem 3.5rem;
+      padding: 0.4rem 1.4rem 3rem;
       flex: 1;
       display: grid;
-      grid-template-columns: 310px 1fr 310px;
-      gap: 28px;
+      grid-template-columns: 300px 1fr 300px;
+      gap: 24px;
       align-items: start;
     }
 
-    /* Dark carved wainscoting baseboard */
     .wainscoting-base {
       position: relative;
       z-index: 5;
       width: 100%;
-      height: 54px;
+      height: 48px;
       margin-top: auto;
       background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 68px),
@@ -185,12 +173,6 @@
     }
 
     /* Shared Tooltip */
-    .hotspot {
-      position: relative;
-      cursor: pointer;
-      outline: none;
-    }
-
     .tooltip {
       position: absolute;
       left: 50%;
@@ -198,9 +180,7 @@
       transform: translateX(-50%) translateY(6px);
       background: rgba(12, 4, 8, 0.96);
       color: var(--cream);
-      border: 1px solid rgba(226, 231, 238, 0.35);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 231, 238, 0.36);
       font-family: var(--font-ink);
       font-size: 1.15rem;
       line-height: 1;
@@ -214,10 +194,8 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
     }
 
-    .hotspot:hover .tooltip,
-    .hotspot:focus-visible .tooltip,
-    .vanity-item-btn:hover .tooltip,
-    .vanity-item-btn:focus-visible .tooltip {
+    .has-tip:hover .tooltip,
+    .has-tip:focus-visible .tooltip {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
@@ -227,10 +205,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      padding: 0.44rem 1.1rem;
+      padding: 0.44rem 1.15rem;
       border-radius: 999px;
-      border: 1px solid rgba(226, 231, 238, 0.42);
-      background: linear-gradient(145deg, #3c0b16, #160308);
+      border: 1px solid rgba(231, 201, 138, 0.48);
+      background: linear-gradient(145deg, #420c18, #160308);
       color: var(--cream);
       font-family: var(--font-serif);
       font-size: 0.88rem;
@@ -247,56 +225,49 @@
     }
 
     /* ==========================================================================
-       4. COLUMN 1 — LEFT (PORTRAIT + ALWAYS-VISIBLE BIO)
+       4. COLUMN 1 — LEFT (Portrait + Always-Visible Bio)
        ========================================================================== */
     .col-left {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.05rem;
-      position: relative;
-      z-index: 12;
+      gap: 1rem;
     }
 
     .portrait-wrap {
       width: 100%;
-      max-width: 266px;
+      max-width: 262px;
       text-align: center;
     }
 
     .portrait-crest {
       position: relative;
       z-index: 9;
-      margin-bottom: -11px;
+      margin-bottom: -10px;
       display: inline-flex;
-      flex-direction: column;
-      align-items: center;
       pointer-events: none;
     }
 
     .ruby-gem {
-      width: 13px;
-      height: 17px;
+      width: 12px;
+      height: 16px;
       border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
       background: radial-gradient(circle at 35% 30%, #ff6b86, #960b29 58%, #2e020b);
       border: 1px solid #9aa4b2;
-      box-shadow: 0 0 14px rgba(196, 20, 56, 0.85), 0 0 6px rgba(186, 208, 232, 0.45);
+      box-shadow: 0 0 14px rgba(196, 20, 56, 0.85);
     }
 
     .cathedral-frame {
       width: 100%;
-      aspect-ratio: 3 / 3.85;
+      aspect-ratio: 3 / 3.8;
       border-radius: 50% 50% 8px 8px / 32% 32% 8px 8px;
-      padding: 14px 12px 12px;
+      padding: 13px 11px 11px;
       background: linear-gradient(150deg, #0b090e 0%, #2a242e 24%, #0f0d12 48%, #352f3b 68%, #0a080c 100%);
       border: 2px solid #2e2833;
       box-shadow:
         0 24px 48px rgba(0, 0, 0, 0.96),
-        0 0 30px rgba(145, 175, 210, 0.14),
         0 0 26px rgba(138, 12, 38, 0.34),
-        inset 0 0 0 2px #050406,
-        inset 0 1px 12px rgba(205, 220, 240, 0.22);
-      position: relative;
+        inset 0 0 0 2px #050406;
     }
 
     .portrait-inner {
@@ -314,110 +285,103 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.06) brightness(0.94);
     }
 
     .velvet-plaque {
       display: inline-block;
-      margin-top: -13px;
+      margin-top: -12px;
       position: relative;
       z-index: 7;
-      padding: 0.22rem 1.3rem;
+      padding: 0.2rem 1.25rem;
       background: linear-gradient(145deg, #1b060c, #0c0306);
       border: 1.5px solid #4e4657;
       border-radius: 999px;
       font-family: var(--font-script);
-      font-size: 1.68rem;
+      font-size: 1.65rem;
       color: var(--cream);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.94);
     }
 
-    /* Always-Visible Frosted Dark-Velvet Bio Card */
     .bio-card {
       width: 100%;
-      background: linear-gradient(160deg, rgba(22, 6, 11, 0.92), rgba(9, 3, 6, 0.95));
+      background: linear-gradient(160deg, rgba(22, 6, 11, 0.93), rgba(9, 3, 6, 0.96));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(231, 201, 138, 0.34);
+      border: 1px solid rgba(231, 201, 138, 0.36);
       border-radius: 10px;
-      padding: 1.05rem 1.12rem;
-      box-shadow:
-        inset 0 0 0 4px rgba(8, 2, 5, 0.72),
-        0 18px 36px rgba(0, 0, 0, 0.88);
+      padding: 1rem 1.08rem;
+      box-shadow: inset 0 0 0 4px rgba(8, 2, 5, 0.72), 0 18px 36px rgba(0, 0, 0, 0.88);
     }
 
     .bio-card h2 {
       font-family: var(--font-script);
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 400;
       color: var(--cream);
       line-height: 1;
-      margin-bottom: 0.6rem;
-      padding-bottom: 0.38rem;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.35rem;
       border-bottom: 1px solid rgba(231, 201, 138, 0.22);
     }
 
     .bio-card p {
-      font-size: 0.93rem;
-      line-height: 1.54;
+      font-size: 0.92rem;
+      line-height: 1.52;
       color: #e6dde1;
     }
 
-    .bio-card p + p {
-      margin-top: 0.6rem;
-    }
+    .bio-card p + p { margin-top: 0.58rem; }
 
     .social-link {
       color: var(--brass-light);
       text-decoration: underline;
       text-underline-offset: 3px;
-      transition: color 0.2s ease;
     }
 
-    .social-link:hover {
-      color: #fff2d1;
-    }
+    .social-link:hover { color: #fff2d1; }
 
     /* ==========================================================================
-       5. COLUMN 2 — CENTER (SPREAD-OUT BLANK PHOTOS, VANITY, CAT, TURNTABLE)
+       5. COLUMN 2 — CENTER (Wall Photos ABOVE Vanity, Mirror Reflection, Vanity,
+          Full-Width Drawers, Turntable, Red Velvet Fainting Sofa)
        ========================================================================== */
     .col-center {
-      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-top: 0.45rem;
-      min-height: 610px;
+      width: 100%;
     }
 
-    /* Spread-Out Organic Blank Wall Photos (ZERO captions/labels) */
+    /* Wall photos row ABOVE the mirror (never behind vanity) */
+    .wall-gallery-row {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      padding: 0 0.5rem;
+    }
+
     .wall-photo {
-      position: absolute;
-      width: 104px;
-      padding: 7px;
-      background: linear-gradient(150deg, #0b090e, #2a242d 28%, #0e0c12 56%, #393340 82%, #09080c);
-      border: 1.5px solid #2e2833;
+      width: 108px;
+      padding: 6px;
+      background: linear-gradient(150deg, #0b090e, #2a242d 30%, #0e0c12 58%, #393340 82%, #09080c);
+      border: 1.5px solid #352f3d;
       border-radius: 50% 50% 4px 4px / 22% 22% 4px 4px;
-      box-shadow:
-        0 18px 34px rgba(0, 0, 0, 0.94),
-        0 0 18px rgba(155, 185, 220, 0.12),
-        inset 0 1px 0 rgba(205, 220, 240, 0.2);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.94);
       cursor: pointer;
-      z-index: 9;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .wall-photo::before {
-      content: "†";
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-serif);
-      font-size: 0.9rem;
-      color: #b7c2d0;
-      text-shadow: 0 0 10px rgba(184, 20, 56, 0.8), 0 2px 6px rgba(0, 0, 0, 0.95);
-      pointer-events: none;
+    .wall-photo:nth-child(1) { transform: rotate(-6deg) translateY(8px); }
+    .wall-photo:nth-child(2) { transform: rotate(2deg) translateY(-4px); }
+    .wall-photo:nth-child(3) { transform: rotate(6deg) translateY(10px); }
+
+    .wall-photo:hover {
+      transform: rotate(0deg) scale(1.09) translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.96), 0 0 22px rgba(184, 20, 56, 0.48);
+      z-index: 20;
     }
 
     .wall-photo-inner {
@@ -425,8 +389,8 @@
       aspect-ratio: 4 / 5;
       overflow: hidden;
       border-radius: 50% 50% 2px 2px / 20% 20% 2px 2px;
+      background: #14060b;
       border: 1.5px solid #09080b;
-      background: #12060a;
     }
 
     .wall-photo-inner img {
@@ -434,61 +398,30 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.06) brightness(0.94);
-    }
-
-    /* Intentionally spread out in open, unobstructed upper wall spots */
-    .wall-photo-1 {
-      top: 10px;
-      left: -18px;
-      transform: rotate(-7deg);
-    }
-
-    .wall-photo-2 {
-      top: 148px;
-      left: -10px;
-      transform: rotate(5deg);
-    }
-
-    .wall-photo-3 {
-      top: 14px;
-      right: -14px;
-      transform: rotate(6deg);
-    }
-
-    .wall-photo:hover {
-      transform: rotate(0deg) scale(1.08) translateY(-4px);
-      box-shadow:
-        0 24px 46px rgba(0, 0, 0, 0.96),
-        0 0 26px rgba(165, 195, 235, 0.24),
-        0 0 22px rgba(184, 20, 56, 0.45);
-      z-index: 35;
     }
 
     .vanity-unit {
       width: 100%;
-      max-width: 570px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
       align-items: center;
       position: relative;
-      z-index: 12;
     }
 
-    /* Arched Mirror — EXCLUSIVELY "La Vampira / after-hours vanity" */
+    /* Arched Mirror with Moody Glass Reflection */
     .mirror-frame {
       width: 100%;
       max-width: 390px;
-      aspect-ratio: 4 / 3.15;
+      aspect-ratio: 4 / 3.05;
       border-radius: 200px 200px 12px 12px;
-      padding: 14px;
+      padding: 13px;
       background: linear-gradient(150deg, #0b090e 0%, #2a242e 26%, #0f0d12 50%, #3a3342 74%, #09080c 100%);
       border: 2px solid #352f3d;
       box-shadow:
         0 22px 48px rgba(0, 0, 0, 0.95),
         0 0 38px rgba(138, 12, 38, 0.44),
-        inset 0 0 0 2px #050406,
-        inset 0 2px 12px rgba(210, 224, 242, 0.22);
+        inset 0 0 0 2px #050406;
       position: relative;
       z-index: 6;
     }
@@ -497,23 +430,59 @@
       width: 100%;
       height: 100%;
       border-radius: 186px 186px 6px 6px;
-      background:
-        linear-gradient(128deg, rgba(255, 255, 255, 0.13) 0%, transparent 32%, transparent 62%, rgba(255, 255, 255, 0.05) 80%),
-        radial-gradient(circle at 50% 42%, #2b121b 0%, #0f0509 70%, #050203 100%);
+      background: radial-gradient(circle at 50% 42%, #2b121b 0%, #0f0509 70%, #050203 100%);
       border: 2px solid #09080b;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.4rem;
+      padding: 1.2rem;
       position: relative;
       overflow: hidden;
     }
 
+    /* Animated diagonal glass reflection sheen */
+    .mirror-glass::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 240, 214, 0.08) 46%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 240, 214, 0.05) 54%,
+        transparent 62%
+      );
+      animation: mirrorShimmer 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Faint smoky silhouette reflection in bottom center of glass */
+    .mirror-glass::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 118px;
+      height: 82px;
+      background: radial-gradient(ellipse at 50% 35%, rgba(255, 224, 232, 0.07) 0%, rgba(20, 4, 10, 0.25) 52%, transparent 74%);
+      border-radius: 50% 50% 0 0;
+      pointer-events: none;
+    }
+
+    @keyframes mirrorShimmer {
+      0%, 100% { transform: translateX(-14%); opacity: 0.72; }
+      50% { transform: translateX(14%); opacity: 1; }
+    }
+
     .mirror-title {
+      position: relative;
+      z-index: 2;
       font-family: var(--font-script);
-      font-size: clamp(2.7rem, 4.6vw, 3.9rem);
+      font-size: clamp(2.65rem, 4.5vw, 3.85rem);
       font-weight: 400;
       line-height: 0.95;
       color: var(--cream);
@@ -521,24 +490,26 @@
     }
 
     .mirror-sub {
+      position: relative;
+      z-index: 2;
       font-family: var(--font-ink);
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       color: var(--silver-light);
       letter-spacing: 0.08em;
-      margin-top: 0.18rem;
-      opacity: 0.92;
+      margin-top: 0.16rem;
     }
 
     /* Perched Black Cat */
     .black-cat-spot {
       position: absolute;
-      top: 158px;
-      right: 18px;
-      z-index: 20;
-      width: 64px;
-      height: 74px;
+      top: 196px;
+      right: 10px;
+      z-index: 22;
+      width: 62px;
+      height: 72px;
       background: none;
       border: none;
+      cursor: pointer;
     }
 
     .cat-svg {
@@ -557,24 +528,24 @@
       transform: translateY(-3px) rotate(-2deg);
     }
 
-    /* Vanity Table + Scalloped Antique Lace Runner */
+    /* Vanity Table + Lace Runner */
     .vanity-table {
       width: 100%;
       margin-top: -6px;
       background: linear-gradient(180deg, #2a1410 0%, #160907 52%, #0c0404 100%);
       border: 2px solid #47251e;
-      border-radius: 12px 12px 6px 6px;
-      padding: 0.95rem 1.05rem 1.1rem;
+      border-radius: 12px 12px 8px 8px;
+      padding: 0.95rem 1.05rem 1.05rem;
       position: relative;
-      z-index: 8;
+      z-index: 10;
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.94);
     }
 
     .vanity-lace-runner {
       position: relative;
       width: 100%;
-      padding: 0.72rem 0.8rem 0.82rem;
-      background-color: rgba(8, 3, 5, 0.82);
+      padding: 0.72rem 0.9rem;
+      background-color: rgba(8, 3, 5, 0.84);
       background-image:
         repeating-linear-gradient(45deg, rgba(226, 231, 238, 0.06) 0 1px, transparent 1px 10px),
         repeating-linear-gradient(-45deg, rgba(226, 231, 238, 0.06) 0 1px, transparent 1px 10px);
@@ -583,216 +554,10 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      justify-content: center;
-      gap: 1.15rem;
-    }
-
-    /* Mini Antique Standing Picture Frame (dog.jpg) on Vanity Tabletop */
-    .mini-standing-frame {
-      position: relative;
-      width: 56px;
-      height: 68px;
-      padding: 5px;
-      border-radius: 8px 8px 3px 3px;
-      background: linear-gradient(150deg, #e7c98a 0%, #8f6b2e 38%, #473212 68%, #c9a65d 100%);
-      border: 1px solid #f5e1b5;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.92), 0 0 12px rgba(231, 201, 138, 0.25);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .mini-standing-frame::after {
-      content: "";
-      position: absolute;
-      bottom: -4px;
-      right: -3px;
-      width: 14px;
-      height: 18px;
-      border-right: 2px solid #8f6b2e;
-      transform: skewX(18deg);
-      pointer-events: none;
-    }
-
-    .mini-standing-frame:hover {
-      transform: translateY(-4px) scale(1.08);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.95), 0 0 18px rgba(231, 201, 138, 0.55);
-    }
-
-    .mini-standing-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 4px 4px 2px 2px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #2a0d16, #0d0306);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mini-standing-inner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Interactive Vanity Drawers */
-    .vanity-drawers {
-      display: flex;
       justify-content: space-between;
-      gap: 1.2rem;
-      margin-top: 0.7rem;
-      padding: 0 0.6rem;
-      position: relative;
+      gap: 0.9rem;
     }
 
-    .drawer-front {
-      flex: 1;
-      height: 32px;
-      background: linear-gradient(180deg, #2b130f, #140706);
-      border: 1px solid #592e25;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .drawer-front:hover {
-      border-color: var(--brass-light);
-      box-shadow: 0 0 12px rgba(231, 201, 138, 0.28);
-    }
-
-    .drawer-front.is-open {
-      transform: translateY(8px);
-      border-color: var(--brass-light);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.9), inset 0 4px 10px rgba(0, 0, 0, 0.8);
-    }
-
-    .drawer-knob {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass-dark));
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
-    }
-
-    /* Pop-out Ghost SVG from Left Drawer */
-    .drawer-ghost {
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      width: 46px;
-      height: 54px;
-      transform: translateX(-50%) translateY(20px) scale(0.4);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 40;
-      filter: drop-shadow(0 0 14px rgba(226, 238, 255, 0.85));
-    }
-
-    .drawer-ghost.is-active {
-      animation: ghostPop 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes ghostPop {
-      0% { transform: translateX(-50%) translateY(18px) scale(0.4); opacity: 0; }
-      22% { transform: translateX(-50%) translateY(-48px) scale(1.08); opacity: 0.96; }
-      55% { transform: translateX(-50%) translateY(-58px) scale(1.02) rotate(-5deg); opacity: 0.94; }
-      82% { transform: translateX(-50%) translateY(-40px) scale(0.9) rotate(4deg); opacity: 0.82; }
-      100% { transform: translateX(-50%) translateY(16px) scale(0.35); opacity: 0; }
-    }
-
-    /* Sleek Dark-Velvet Toast for Ghost Drawer */
-    .spooky-toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(24px);
-      z-index: 120;
-      padding: 0.8rem 1.35rem;
-      border-radius: 12px;
-      background: linear-gradient(155deg, rgba(28, 7, 13, 0.97), rgba(10, 3, 6, 0.98));
-      border: 1.5px solid rgba(231, 201, 138, 0.48);
-      color: var(--cream);
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.08rem;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.94), 0 0 22px rgba(184, 20, 56, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      text-align: center;
-      max-width: min(92vw, 440px);
-    }
-
-    .spooky-toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Waving Mexican Flag Animation */
-    .flag-stage {
-      width: 240px;
-      height: 150px;
-      margin: 0.6rem auto 1rem;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1.5px solid rgba(231, 201, 138, 0.45);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9);
-      transform-origin: left center;
-      animation: flagWave 2.8s ease-in-out infinite;
-    }
-
-    @keyframes flagWave {
-      0%, 100% { transform: perspective(600px) rotateY(0deg) skewY(0deg); }
-      50% { transform: perspective(600px) rotateY(-12deg) skewY(2deg); }
-    }
-
-    .flag-rebel-text {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #ffccd5;
-      text-shadow: 0 0 16px rgba(184, 20, 56, 0.85);
-      margin-bottom: 0.9rem;
-    }
-
-    /* Decorative drawer fronts under the runner */
-    .vanity-drawers {
-      display: flex;
-      justify-content: space-between;
-      gap: 1.2rem;
-      margin-top: 0.7rem;
-      padding: 0 0.6rem;
-    }
-
-    .drawer-front {
-      flex: 1;
-      height: 30px;
-      background: linear-gradient(180deg, #24100d, #130706);
-      border: 1px solid #47251e;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drawer-knob {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass-dark));
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
-    }
-
-    /* Clickable Vanity Props */
     .vanity-item-btn {
       position: relative;
       background: none;
@@ -801,7 +566,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: flex-end;
-      transition: transform 0.22s ease, filter 0.22s ease;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
     .vanity-item-btn:hover {
@@ -809,13 +574,8 @@
       filter: drop-shadow(0 0 10px rgba(231, 201, 138, 0.65));
     }
 
-    /* Taper Candles (Clickable for Prayers) */
-    .candle-group {
-      display: flex;
-      align-items: flex-end;
-      gap: 0.45rem;
-    }
-
+    /* Taper Candles */
+    .candle-group { display: flex; align-items: flex-end; gap: 0.42rem; }
     .candle {
       width: 12px;
       background: linear-gradient(90deg, #d8cab0, #f5ecd7 55%, #bba787);
@@ -823,10 +583,8 @@
       position: relative;
       border-bottom: 4px solid #785d30;
     }
-
     .candle.tall { height: 42px; }
     .candle.short { height: 28px; }
-
     .flame {
       position: absolute;
       top: -13px;
@@ -836,155 +594,161 @@
       height: 13px;
       border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
       background: radial-gradient(circle at 50% 70%, #fff7d6, #ffb845 55%, #e3521c);
-      box-shadow: 0 0 12px rgba(255, 174, 58, 0.9), 0 0 24px rgba(227, 82, 28, 0.55);
+      box-shadow: 0 0 12px rgba(255, 174, 58, 0.9);
       animation: flicker 1.8s infinite alternate ease-in-out;
     }
-
     @keyframes flicker {
-      0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.95; }
-      50% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); opacity: 1; }
-      100% { transform: translateX(-50%) scale(0.95, 1.06) rotate(-1deg); opacity: 0.88; }
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      50% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+      100% { transform: translateX(-50%) scale(0.95, 1.06) rotate(-1deg); }
     }
 
-    .vanity-props {
+    /* Mini Standing Antique Photo Frame for dog.jpg */
+    .dog-frame-btn {
+      position: relative;
+      width: 54px;
+      height: 66px;
+      padding: 4px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(145deg, #e7c98a, #8c682b 52%, #473212);
+      border: 1px solid #f5e1b5;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.92);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dog-frame-btn:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.96), 0 0 16px rgba(231, 201, 138, 0.5);
+    }
+    .dog-frame-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px 4px 2px 2px;
+      overflow: hidden;
+      background: #1a080e;
       display: flex;
-      align-items: flex-end;
-      gap: 0.72rem;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+    .dog-frame-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
+    /* Vanity Accessories */
+    .vanity-props { display: flex; align-items: flex-end; gap: 0.72rem; flex-wrap: wrap; }
     .perfume {
-      width: 24px;
-      height: 32px;
+      width: 24px; height: 32px;
       border-radius: 6px 6px 3px 3px;
       background: linear-gradient(145deg, rgba(231, 201, 138, 0.4), rgba(138, 16, 44, 0.68));
       border: 1.5px solid var(--brass-light);
       position: relative;
     }
-
     .perfume::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 10px;
-      height: 7px;
-      background: var(--brass-light);
-      border-radius: 2px;
+      content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 10px; height: 7px; background: var(--brass-light); border-radius: 2px;
     }
-
     .lipstick {
-      width: 11px;
-      height: 22px;
+      width: 11px; height: 22px;
       background: linear-gradient(90deg, #1b1c20, #3e4149 55%, #111215);
-      border: 1px solid #9aa2ad;
-      border-radius: 2px;
-      position: relative;
+      border: 1px solid #9aa2ad; border-radius: 2px; position: relative;
     }
-
     .lipstick::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 1px;
-      width: 7px;
-      height: 11px;
-      background: linear-gradient(145deg, #d91e43, #6e081d);
+      content: ""; position: absolute; top: -10px; left: 1px;
+      width: 7px; height: 11px; background: linear-gradient(145deg, #d91e43, #6e081d);
       border-radius: 3px 5px 0 0;
     }
-
     .elixir-vial {
-      width: 14px;
-      height: 30px;
+      width: 14px; height: 30px;
       background: linear-gradient(90deg, #f3e6d3, #d8be9e 60%, #a88d6e);
-      border: 1.5px solid var(--silver-light);
-      border-radius: 4px 4px 2px 2px;
-      position: relative;
+      border: 1.5px solid var(--silver-light); border-radius: 4px 4px 2px 2px; position: relative;
     }
-
     .elixir-vial::before {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 9px;
-      height: 6px;
-      background: #23252b;
-      border-radius: 2px;
+      content: ""; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      width: 9px; height: 6px; background: #23252b; border-radius: 2px;
     }
-
     .compact-case {
-      width: 28px;
-      height: 11px;
-      border-radius: 50%;
-      background: #17181c;
-      border: 1.5px solid #9aa2ad;
-      position: relative;
+      width: 28px; height: 11px; border-radius: 50%;
+      background: #17181c; border: 1.5px solid #9aa2ad; position: relative;
     }
-
     .compact-puff {
-      position: absolute;
-      top: -6px;
-      left: 5px;
-      width: 16px;
-      height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, #f5d8dc, #c48793);
+      position: absolute; top: -6px; left: 5px; width: 16px; height: 7px;
+      border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f5d8dc, #c48793);
     }
-
-    .ring-dish {
-      width: 30px;
-      height: 11px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, var(--brass-light), var(--brass-dark));
-      border: 1px solid #f5e1b5;
-      position: relative;
-    }
-
-    .moon-ring {
-      position: absolute;
-      top: -7px;
-      left: 6px;
-      width: 10px;
-      height: 10px;
-      border: 2px solid var(--silver-light);
-      border-radius: 50%;
-    }
-
-    .garnet-gem {
-      position: absolute;
-      top: -4px;
-      right: 5px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #ff5c77, #7a0821);
-    }
-
     .brass-comb {
-      width: 34px;
-      height: 11px;
+      width: 34px; height: 11px;
       background: repeating-linear-gradient(90deg, var(--brass-light) 0 2px, transparent 2px 5px);
-      border-top: 3px solid var(--brass-mid);
-      border-radius: 3px 3px 0 0;
+      border-top: 3px solid var(--brass-mid); border-radius: 3px 3px 0 0;
+    }
+    .ring-dish {
+      width: 30px; height: 11px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--brass-light), var(--brass-dark));
+      border: 1px solid #f5e1b5; position: relative;
+    }
+    .moon-ring {
+      position: absolute; top: -7px; left: 6px; width: 10px; height: 10px;
+      border: 2px solid var(--silver-light); border-radius: 50%;
+    }
+    .garnet-gem {
+      position: absolute; top: -4px; right: 5px; width: 7px; height: 7px;
+      border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff5c77, #7a0821);
     }
 
+    /* Separate Clickable Hanging Pearls Strand */
     .pearls-strand {
       display: block;
-      width: 150px;
-      height: 20px;
-      margin: 0.25rem auto 0;
+      width: 170px;
+      height: 24px;
+      margin: 0.35rem auto 0;
       cursor: pointer;
       background: none;
       border: none;
-      transition: transform 0.22s ease, filter 0.22s ease;
+      position: relative;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
-
     .pearls-strand:hover {
       transform: translateY(-2px);
-      filter: drop-shadow(0 0 10px rgba(226, 231, 238, 0.8));
+      filter: drop-shadow(0 0 10px rgba(244, 235, 216, 0.85));
+    }
+
+    /* TWO FULL-WIDTH SIDE-BY-SIDE INTERACTIVE VANITY DRAWERS */
+    .vanity-drawers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      margin-top: 0.65rem;
+    }
+
+    .drawer-front {
+      width: 100%;
+      height: 44px;
+      background: linear-gradient(180deg, #2d140f, #140706);
+      border: 1.5px solid #633429;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(231, 201, 138, 0.16), 0 6px 14px rgba(0, 0, 0, 0.85);
+      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .drawer-front:hover {
+      border-color: var(--brass-light);
+      transform: translateY(2px);
+      box-shadow: 0 0 14px rgba(231, 201, 138, 0.32), 0 8px 18px rgba(0, 0, 0, 0.9);
+    }
+
+    .drawer-knob {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass-dark));
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
     }
 
     /* Vintage Gothic Vinyl Record Player */
@@ -995,781 +759,348 @@
       border: 2px solid var(--brass-mid);
       border-radius: 12px;
       padding: 0.85rem 1rem;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(231, 201, 138, 0.25);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.9);
       display: flex;
       align-items: center;
       gap: 1rem;
     }
 
-    .platter-wrap {
-      position: relative;
-      width: 90px;
-      height: 90px;
-      flex-shrink: 0;
-    }
-
+    .platter-wrap { position: relative; width: 88px; height: 88px; flex-shrink: 0; }
     .vinyl-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      width: 100%; height: 100%; border-radius: 50%;
       background: repeating-radial-gradient(circle at 50% 50%, #09090b 0 2px, #1c1d22 2px 4px);
       border: 2px solid #2b2d34;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       animation: spinVinyl 6s linear infinite;
       animation-play-state: paused;
     }
-
-    .turntable-card.is-playing .vinyl-disc {
-      animation-play-state: running;
-    }
-
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
+    .turntable-card.is-playing .vinyl-disc { animation-play-state: running; }
+    @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .vinyl-label {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
+      width: 30px; height: 30px; border-radius: 50%;
       background: radial-gradient(circle at 35% 35%, #b81438, #4d0516);
       border: 2px solid var(--brass-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .vinyl-spindle {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--silver-light);
-    }
-
+    .vinyl-spindle { width: 6px; height: 6px; border-radius: 50%; background: var(--silver-light); }
     .tonearm {
-      position: absolute;
-      top: 4px;
-      right: -2px;
-      width: 4px;
-      height: 52px;
+      position: absolute; top: 4px; right: -2px; width: 4px; height: 50px;
       background: linear-gradient(90deg, #7f8794, #e6ebf2, #616773);
-      border-radius: 2px;
-      transform-origin: top center;
-      transform: rotate(18deg);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      border-radius: 2px; transform-origin: top center; transform: rotate(18deg);
+      transition: transform 0.5s ease; pointer-events: none;
     }
+    .turntable-card.is-playing .tonearm { transform: rotate(36deg); }
 
-    .tonearm::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: -4px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--brass-light), var(--brass-dark));
-    }
-
-    .tonearm::after {
-      content: "";
-      position: absolute;
-      bottom: -3px;
-      left: -3px;
-      width: 10px;
-      height: 7px;
-      background: #141518;
-      border-radius: 1px;
-    }
-
-    .turntable-card.is-playing .tonearm {
-      transform: rotate(36deg);
-    }
-
-    .player-info {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .player-info { flex: 1; min-width: 0; }
     .lcd-readout {
-      background: #0a0407;
-      border: 1px solid rgba(184, 20, 56, 0.5);
-      border-radius: 6px;
-      padding: 0.4rem 0.65rem;
-      margin-bottom: 0.5rem;
+      background: #0a0407; border: 1px solid rgba(184, 20, 56, 0.5);
+      border-radius: 6px; padding: 0.4rem 0.65rem; margin-bottom: 0.5rem;
     }
-
-    .lcd-track {
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--cream);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lcd-artist {
-      font-family: var(--font-ink);
-      font-size: 1.2rem;
-      color: var(--brass-light);
-      line-height: 1.05;
-    }
-
-    .lcd-status {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #a99aa1;
-      margin-top: 0.08rem;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.48rem;
-    }
-
+    .lcd-track { font-size: 1.05rem; font-weight: 600; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lcd-artist { font-family: var(--font-ink); font-size: 1.2rem; color: var(--brass-light); line-height: 1.05; }
+    .lcd-status { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #a99aa1; margin-top: 0.08rem; }
+    .player-controls { display: flex; align-items: center; gap: 0.48rem; }
     .ctrl-btn {
-      padding: 0.3rem 0.72rem;
-      border-radius: 999px;
-      border: 1px solid var(--brass-mid);
-      background: linear-gradient(145deg, #2d0912, #120307);
-      color: var(--cream);
-      font-family: var(--font-serif);
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      padding: 0.3rem 0.72rem; border-radius: 999px; border: 1px solid var(--brass-mid);
+      background: linear-gradient(145deg, #2d0912, #120307); color: var(--cream);
+      font-family: var(--font-serif); font-size: 0.84rem; cursor: pointer;
     }
+    .ctrl-btn.primary { background: linear-gradient(145deg, #751026, #30040e); border-color: var(--brass-light); padding: 0.32rem 0.92rem; }
 
-    .ctrl-btn:hover {
-      border-color: var(--brass-light);
-      transform: translateY(-1px);
-      box-shadow: 0 0 12px rgba(231, 201, 138, 0.35);
-    }
-
-    .ctrl-btn.primary {
-      background: linear-gradient(145deg, #751026, #30040e);
-      border-color: var(--brass-light);
-      padding: 0.32rem 0.92rem;
-    }
-
-    /* Velvet Stool */
-    .velvet-stool {
-      width: 146px;
-      margin-top: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .stool-cushion {
-      width: 132px;
-      height: 24px;
-      border-radius: 14px 14px 6px 6px;
-      background: linear-gradient(180deg, #6e0f26, #380511);
-      border: 1.5px solid #9aa2ad;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.88);
-    }
-
-    .stool-legs {
-      width: 112px;
-      height: 24px;
-      border-left: 4px solid #1e100d;
-      border-right: 4px solid #1e100d;
+    /* Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) */
+    .fainting-sofa {
+      width: 240px;
+      margin-top: 0.8rem;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.95));
     }
 
     /* ==========================================================================
-       6. COLUMN 3 — RIGHT (CINEMA & INK, LIBRARY, 78-CARD TAROT)
+       6. COLUMN 3 — RIGHT (Cinema & Ink, Full Library Shelf, 78-Card Tarot)
        ========================================================================== */
     .col-right {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      position: relative;
-      z-index: 12;
+      gap: 1.35rem;
     }
 
     .col-heading {
       font-family: var(--font-script);
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       font-weight: 400;
       color: var(--cream);
       text-align: center;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
-      margin-bottom: -0.85rem;
+      margin-bottom: -0.75rem;
     }
 
-    /* Single Framed Movie Poster Carousel */
-    .carousel-wrap {
-      width: 100%;
-      max-width: 266px;
-      text-align: center;
-    }
-
-    .carousel-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-    }
-
+    /* Movie Carousel */
+    .carousel-wrap { width: 100%; max-width: 266px; text-align: center; }
+    .carousel-stage { display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
     .carousel-arrow {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(231, 201, 138, 0.48);
-      background: rgba(14, 4, 8, 0.88);
-      color: var(--brass-light);
-      font-size: 1.15rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(231, 201, 138, 0.48); background: rgba(14, 4, 8, 0.88);
+      color: var(--brass-light); font-size: 1.15rem; cursor: pointer; flex-shrink: 0;
     }
-
-    .carousel-arrow:hover {
-      border-color: var(--cream);
-      transform: scale(1.08);
-      box-shadow: 0 0 12px rgba(231, 201, 138, 0.35);
-    }
-
     .movie-frame {
-      position: relative;
-      flex: 1;
-      padding: 12px;
+      flex: 1; padding: 11px;
       background: linear-gradient(150deg, #0b090e 0%, #2a242d 28%, #0e0c12 52%, #36303c 76%, #09080c 100%);
-      border: 2px solid #2e2833;
-      border-radius: 50% 50% 6px 6px / 22% 22% 6px 6px;
-      box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.96),
-        0 0 24px rgba(155, 185, 220, 0.14),
-        0 0 20px rgba(212, 168, 106, 0.16),
-        inset 0 0 0 2px #050406;
+      border: 2px solid #352f3d;
+      border-radius: 50% 50% 6px 6px / 20% 20% 6px 6px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.96);
     }
-
     .poster-viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      border-radius: 50% 50% 3px 3px / 20% 20% 3px 3px;
-      overflow: hidden;
-      background: #0d0306;
-      border: 2px solid #09080b;
-      cursor: pointer;
+      position: relative; width: 100%; aspect-ratio: 2 / 3;
+      border-radius: 50% 50% 3px 3px / 18% 18% 3px 3px;
+      overflow: hidden; background: #0d0306; border: 2px solid #09080b; cursor: pointer;
     }
-
     .poster-slide {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
+      position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
     }
-    /* Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) */
-    .fainting-sofa {
-      width: 210px;
-      margin-top: 0.75rem;
-      display: flex;
-      justify-content: center;
-      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.95));
-    }
-
-    .fainting-sofa svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
+    .poster-slide.is-active { opacity: 1; pointer-events: auto; }
+    .poster-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .poster-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      background: radial-gradient(circle at 50% 35%, #4a0e1e, #0c0205 80%);
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 1rem; text-align: center;
+      background: radial-gradient(circle at 50% 35%, #521022, #0c0205 82%);
     }
-
-    .poster-fallback .pf-title {
-      font-family: var(--font-script);
-      font-size: 2rem;
-      color: var(--cream);
-      line-height: 1.05;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-    }
-
-    .poster-fallback .pf-year {
-      font-family: var(--font-ink);
-      font-size: 1.3rem;
-      color: var(--brass-light);
-      margin-top: 0.2rem;
-    }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 0.48rem;
-      margin-top: 0.65rem;
-    }
-
+    .poster-fallback .pf-title { font-family: var(--font-script); font-size: 1.95rem; color: var(--cream); line-height: 1.05; }
+    .poster-fallback .pf-year { font-family: var(--font-ink); font-size: 1.3rem; color: var(--brass-light); margin-top: 0.25rem; }
+    .carousel-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.6rem; }
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(231, 201, 138, 0.6);
-      background: transparent;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 1px solid rgba(231, 201, 138, 0.6); background: transparent; cursor: pointer;
     }
+    .dot.is-active { background: var(--brass-light); transform: scale(1.2); }
 
-    .dot.is-active {
-      background: var(--brass-light);
-      transform: scale(1.2);
-    }
-
-    /* Carved Dark Walnut Floating Poetry Shelf */
-    .library-wrap {
-      width: 100%;
-      max-width: 280px;
-      text-align: center;
-    }
-
+    /* Full Carved Walnut Library Shelf (11 books total, 3 clickable) */
+    .library-wrap { width: 100%; max-width: 288px; text-align: center; }
     .bookshelf-row {
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 0.22rem;
-      padding: 0 0.4rem 2px;
-      height: 118px;
+      gap: 2px;
+      height: 120px;
+      padding: 0 4px 2px;
     }
-
     .book-filler {
+      height: 92px;
       border-radius: 2px 2px 1px 1px;
-      box-shadow:
-        inset 2px 0 4px rgba(255, 255, 255, 0.08),
-        inset -3px 0 6px rgba(0, 0, 0, 0.65),
-        2px 4px 10px rgba(0, 0, 0, 0.85);
-      position: relative;
-      transform-origin: bottom center;
+      box-shadow: inset 2px 0 3px rgba(255, 255, 255, 0.08), inset -2px 0 5px rgba(0, 0, 0, 0.7);
+      border-top: 2px solid rgba(231, 201, 138, 0.22);
+      border-bottom: 2px solid rgba(231, 201, 138, 0.22);
       pointer-events: none;
     }
-
-    .book-filler::before,
-    .book-filler::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: linear-gradient(90deg, rgba(92, 64, 24, 0.45), rgba(231, 201, 138, 0.6), rgba(92, 64, 24, 0.45));
+    .book-spine {
+      position: relative;
+      border: 1px solid rgba(231, 201, 138, 0.45);
+      border-radius: 3px 3px 1px 1px;
+      cursor: pointer;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+      font-family: var(--font-serif);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      box-shadow: inset 2px 0 4px rgba(255, 255, 255, 0.12), inset -3px 0 6px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
     }
-
-    .book-filler::before { top: 12px; }
-    .book-filler::after { bottom: 12px; }
-
-    .book-spine::before,
-    .book-spine::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(92, 64, 24, 0.6), #e7c98a, rgba(92, 64, 24, 0.6));
-    }
-
-    .book-spine::before { top: 14px; }
-    .book-spine::after { bottom: 14px; }
-
-    .book-dickinson {
-      width: 34px;
-      height: 108px;
-      background: linear-gradient(90deg, #3c0a14, #661626 52%, #29060d);
-      transform: rotate(-3deg);
-    }
-
-    .book-davila {
-      width: 30px;
-      height: 98px;
-      background: linear-gradient(90deg, #211033, #422164 52%, #160924);
-      transform: rotate(1deg);
-    }
-
-    .book-poe {
-      width: 38px;
-      height: 92px;
-      background: linear-gradient(90deg, #0d2619, #1b4a32 52%, #07170f);
-      transform: rotate(5deg);
-    }
-
+    .book-dickinson { width: 28px; height: 112px; background: linear-gradient(90deg, #3c0a14, #6d1829 52%, #29060d); }
+    .book-davila    { width: 26px; height: 104px; background: linear-gradient(90deg, #211033, #4a2670 52%, #160924); }
+    .book-poe       { width: 29px; height: 108px; background: linear-gradient(90deg, #0d2619, #1f5439 52%, #07170f); }
     .book-spine:hover {
-      transform: translateY(-8px) rotate(0deg);
-      filter: brightness(1.18);
+      transform: translateY(-9px);
+      filter: brightness(1.22);
+      box-shadow: 0 0 14px rgba(231, 201, 138, 0.55);
+      z-index: 10;
     }
-
     .walnut-shelf {
-      width: 100%;
-      height: 14px;
-      border-radius: 3px;
+      width: 100%; height: 14px; border-radius: 3px;
       background: linear-gradient(180deg, #4b2b1e 0%, #2b160e 58%, #160a06 100%);
       border-top: 1px solid #6b3f2d;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.92);
-      position: relative;
     }
 
-    /* Fanned 3D-Flipping Tarot Deck */
+    /* Clickable Fanned Tarot Deck */
     .tarot-spot {
-      background: none;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-      margin-top: 0.25rem;
+      background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      margin-top: 0.25rem; padding: 0.4rem;
       transition: transform 0.24s ease;
     }
-
-    .tarot-spot:hover {
-      transform: translateY(-4px);
-    }
-
-    .tarot-fan {
-      position: relative;
-      width: 112px;
-      height: 76px;
-    }
-
+    .tarot-spot:hover { transform: translateY(-5px); }
+    .tarot-fan { position: relative; width: 112px; height: 76px; }
     .mini-tarot {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 44px;
-      height: 68px;
-      border-radius: 5px;
-      background: linear-gradient(145deg, #2a0a16, #0d0307);
+      position: absolute; bottom: 0; left: 50%; width: 44px; height: 68px;
+      border-radius: 5px; background: linear-gradient(145deg, #2a0a16, #0d0307);
       border: 1.5px solid var(--brass-light);
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.9);
       transform-origin: bottom center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--brass-light);
-      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brass-light); font-size: 1rem;
     }
-
     .mini-tarot:nth-child(1) { transform: translateX(-50%) rotate(-24deg) translateX(-14px); }
     .mini-tarot:nth-child(2) { transform: translateX(-50%) rotate(0deg); z-index: 2; }
     .mini-tarot:nth-child(3) { transform: translateX(-50%) rotate(24deg) translateX(14px); }
-
-    .tarot-label {
-      font-family: var(--font-ink);
-      font-size: 1.35rem;
-      color: var(--brass-light);
-    }
+    .tarot-label { font-family: var(--font-ink); font-size: 1.38rem; color: var(--brass-light); }
 
     /* ==========================================================================
-       7. MODALS & 3D FLIP CARDS (DARK VELVET)
+       7. MODALS, DRAWER ANIMATIONS & 3D FLIP CARDS
        ========================================================================== */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 1, 3, 0.86);
+      position: fixed; inset: 0;
+      background: rgba(4, 1, 3, 0.88);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.2rem;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.2rem; z-index: 100;
+      opacity: 0; pointer-events: none;
       transition: opacity 0.25s ease;
     }
-
-    .modal-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .modal-card {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
+      position: relative; width: 100%; max-width: 460px;
       background: linear-gradient(160deg, rgba(28, 7, 13, 0.97), rgba(10, 3, 6, 0.98));
       border: 1.5px solid rgba(231, 201, 138, 0.45);
-      border-radius: 14px;
-      padding: 1.8rem 1.65rem 1.6rem;
+      border-radius: 14px; padding: 1.8rem 1.65rem 1.6rem;
       text-align: center;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.96), 0 0 36px rgba(138, 12, 38, 0.36);
-      transform: translateY(10px) scale(0.97);
-      transition: transform 0.25s ease;
     }
-
-    .modal-backdrop.is-open .modal-card {
-      transform: translateY(0) scale(1);
-    }
-
     .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      position: absolute; top: 12px; right: 14px;
+      width: 30px; height: 30px; border-radius: 50%;
       border: 1px solid rgba(226, 231, 238, 0.35);
-      background: rgba(14, 4, 8, 0.9);
-      color: var(--cream);
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
+      background: rgba(14, 4, 8, 0.9); color: var(--cream);
+      font-size: 1.2rem; line-height: 1; cursor: pointer;
     }
-
     .modal-kicker {
-      font-family: var(--font-serif);
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 0.45rem;
+      font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--brass-light); margin-bottom: 0.45rem;
+    }
+    .modal-script-title {
+      font-family: var(--font-script); font-size: 2.35rem; font-weight: 400;
+      color: var(--cream); line-height: 1.04; margin-bottom: 0.7rem;
+    }
+    .modal-quote {
+      font-style: italic; font-size: 1.2rem; line-height: 1.52;
+      color: var(--cream); margin-bottom: 0.75rem;
+    }
+    .modal-product { font-family: var(--font-ink); font-size: 1.55rem; color: var(--brass-light); }
+
+    /* Photo Lightbox */
+    .photo-lightbox-card {
+      position: relative; max-width: min(90vw, 560px); max-height: 86vh;
+      padding: 12px; background: linear-gradient(150deg, #0b090e, #2b2530, #0b090e);
+      border: 2px solid #3c3545; border-radius: 10px;
+    }
+    .photo-lightbox-card img { display: block; max-width: 100%; max-height: calc(86vh - 28px); border-radius: 4px; object-fit: contain; }
+
+    /* Side-by-side Movie Lightbox */
+    .movie-modal-card {
+      max-width: 700px; padding: 1.2rem;
+      display: grid; grid-template-columns: 230px 1fr; gap: 1.2rem;
+      text-align: left; align-items: center;
+    }
+    .movie-modal-poster {
+      width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden;
+      border: 1.5px solid rgba(231, 201, 138, 0.45); background: #0d0306;
+    }
+    .movie-modal-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .movie-modal-thoughts {
+      background: rgba(8, 2, 5, 0.72); border: 1px solid rgba(231, 201, 138, 0.25);
+      border-radius: 8px; padding: 0.85rem 1rem; font-size: 1rem; line-height: 1.55;
+      color: #e6dde1; font-style: italic; margin: 0.55rem 0 0.85rem;
+    }
+    .movie-modal-nav { display: flex; gap: 0.6rem; }
+
+    /* Ghost & Cat Paw Animation Stage */
+    .ghost-stage {
+      position: relative; width: 220px; height: 140px;
+      margin: 0.6rem auto 1rem; overflow: hidden;
+      border-bottom: 3px solid #592e25;
+      background: radial-gradient(circle at 50% 80%, rgba(184, 20, 56, 0.16), transparent 72%);
+    }
+    .ghost-svg {
+      position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%) translateY(90px);
+      width: 78px; height: 92px;
+      animation: ghostPeek 3.4s ease-in-out infinite;
+    }
+    @keyframes ghostPeek {
+      0%   { transform: translateX(-50%) translateY(90px); }
+      25%  { transform: translateX(-50%) translateY(-8px); }
+      52%  { transform: translateX(-50%) translateY(-8px); }
+      72%  { transform: translateX(-50%) translateY(90px); }
+      100% { transform: translateX(-50%) translateY(90px); }
+    }
+    .cat-paw-push {
+      position: absolute; top: 18px; right: -90px;
+      width: 72px; height: 64px;
+      animation: pawShove 3.4s ease-in-out infinite;
+    }
+    @keyframes pawShove {
+      0%, 40% { right: -90px; transform: rotate(-8deg); }
+      55%     { right: 56px; transform: rotate(8deg); }
+      74%     { right: 56px; transform: rotate(16deg) translateY(28px); }
+      90%, 100% { right: -90px; transform: rotate(-8deg); }
     }
 
-    .modal-script-title {
-      font-family: var(--font-script);
-      font-size: 2.35rem;
-      font-weight: 400;
-      color: var(--cream);
-      line-height: 1.04;
+    /* Waving Mexican Flag */
+    .flag-stage {
+      width: 240px; height: 150px; margin: 0.5rem auto 1rem;
+      border-radius: 6px; overflow: hidden;
+      border: 1.5px solid rgba(231, 201, 138, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.9);
+      transform-origin: left center;
+      animation: flagWave 2.6s ease-in-out infinite;
+    }
+    @keyframes flagWave {
+      0%, 100% { transform: perspective(500px) rotateY(0deg) skewY(0deg); }
+      50%      { transform: perspective(500px) rotateY(-12deg) skewY(2deg); }
+    }
+    .rebel-text {
+      font-family: var(--font-serif); font-size: 2rem; font-weight: 700;
+      color: #ffd0d9; letter-spacing: 0.06em;
+      text-shadow: 0 0 18px rgba(206, 17, 38, 0.8);
       margin-bottom: 0.7rem;
     }
 
-    .modal-quote {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.22rem;
-      line-height: 1.5;
-      color: var(--cream);
-      margin-bottom: 0.75rem;
-    }
-
-    .modal-product {
-      font-family: var(--font-ink);
-      font-size: 1.55rem;
-      color: var(--brass-light);
-      line-height: 1.15;
-    }
-
-    /* Blank Photo Lightbox (zero text) */
-    .photo-lightbox-card {
-      position: relative;
-      max-width: min(90vw, 560px);
-      max-height: 86vh;
-      padding: 12px;
-      background: linear-gradient(150deg, #0b090e, #2b2530, #0b090e);
-      border: 2px solid #3c3545;
-      border-radius: 10px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.98);
-    }
-
-    .photo-lightbox-card img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(86vh - 28px);
-      border-radius: 4px;
-      object-fit: contain;
-    }
-
-    /* Tight Side-by-Side Movie Lightbox */
-    .movie-modal-card {
-      max-width: 720px;
-      padding: 1.2rem;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 1.25rem;
-      text-align: left;
-      align-items: center;
-    }
-
-    .movie-modal-poster {
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1.5px solid rgba(231, 201, 138, 0.45);
-      background: #0d0306;
-      position: relative;
-    }
-
-    .movie-modal-poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .movie-modal-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .movie-modal-body h3 {
-      font-family: var(--font-script);
-      font-size: 2.35rem;
-      font-weight: 400;
-      color: var(--cream);
-      line-height: 1;
-    }
-
-    .movie-modal-thoughts {
-      background: rgba(8, 2, 5, 0.72);
-      border: 1px solid rgba(231, 201, 138, 0.25);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-      font-size: 1rem;
-      line-height: 1.55;
-      color: #e6dde1;
-      font-style: italic;
-    }
-
-    .movie-modal-nav {
-      display: flex;
-      gap: 0.6rem;
-      margin-top: 0.3rem;
-    }
-
-    /* 3D Flip Card Stage (Tarot & Crystal Oracle) */
-    .flip-stage {
-      perspective: 1000px;
-      width: 220px;
-      height: 310px;
-      margin: 0.6rem auto 1rem;
-    }
-
+    /* 3D Flip Card Stage */
+    .flip-stage { perspective: 1000px; width: 220px; height: 300px; margin: 0.5rem auto 1rem; }
     .flip-card {
-      width: 100%;
-      height: 100%;
-      position: relative;
+      width: 100%; height: 100%; position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .flip-card.is-flipped {
-      transform: rotateY(180deg);
-    }
-
+    .flip-card.is-flipped { transform: rotateY(180deg); }
     .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      border: 2px solid var(--brass-light);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.15rem;
-      text-align: center;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.9);
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 12px; border: 2px solid var(--brass-light);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.1rem; text-align: center; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.9);
     }
+    .flip-back { background: radial-gradient(circle at 50% 45%, #3d0c1c, #100308 82%); color: var(--brass-light); font-size: 2.2rem; }
+    .flip-front { background: linear-gradient(160deg, #1b070e, #0c0306); color: var(--cream); transform: rotateY(180deg); }
+    .card-num { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light); margin-bottom: 0.35rem; }
+    .card-sym { font-size: 1.85rem; color: var(--brass-light); margin-bottom: 0.3rem; }
+    .card-name { font-family: var(--font-script); font-size: 1.85rem; line-height: 1.05; color: var(--cream); margin-bottom: 0.5rem; }
+    .card-msg { font-size: 0.94rem; line-height: 1.45; font-style: italic; color: #e4dae0; }
 
-    .flip-back {
-      background: radial-gradient(circle at 50% 45%, #3d0c1c, #100308 82%);
-      color: var(--brass-light);
-      font-size: 2.2rem;
-    }
-
-    .flip-front {
-      background: linear-gradient(160deg, #1b070e, #0c0306);
-      color: var(--cream);
-      transform: rotateY(180deg);
-    }
-
-    .flip-front .card-num {
-      font-size: 0.76rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 0.35rem;
-    }
-
-    .flip-front .card-symbol {
-      font-size: 1.9rem;
-      color: var(--brass-light);
-      margin-bottom: 0.35rem;
-    }
-
-    .flip-front .card-name {
-      font-family: var(--font-script);
-      font-size: 1.85rem;
-      line-height: 1.05;
-      color: var(--cream);
-      margin-bottom: 0.55rem;
-    }
-
-    .flip-front .card-msg {
-      font-size: 0.94rem;
-      line-height: 1.45;
-      font-style: italic;
-      color: #e4dae0;
-    }
-
-    /* Footer */
     .site-footer {
-      position: relative;
-      z-index: 12;
-      text-align: center;
-      padding: 0.85rem 1rem 1.2rem;
-      font-family: var(--font-serif);
-      font-size: 0.86rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(203, 189, 195, 0.72);
+      position: relative; z-index: 12; text-align: center;
+      padding: 0.85rem 1rem 1.2rem; font-size: 0.85rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: rgba(203, 189, 195, 0.72);
     }
 
-    /* ==========================================================================
-       8. RESPONSIVE (STACK ONLY ON MOBILE <= 1040px)
-       ========================================================================== */
     @media (max-width: 1040px) {
-      .archive-back-link {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin: 0.65rem 0 0 0.9rem;
-      }
-
-      .room-stage {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 2.2rem;
-      }
-
-      .col-center {
-        min-height: auto;
-        width: 100%;
-      }
-
-      .wall-photo {
-        display: none;
-      }
-
-      .movie-modal-card {
-        grid-template-columns: 1fr;
-        max-width: 360px;
-      }
+      .archive-back-link { position: relative; top: auto; left: auto; margin: 0.65rem 0 0 0.9rem; }
+      .room-stage { grid-template-columns: 1fr; justify-items: center; gap: 2rem; }
+      .movie-modal-card { grid-template-columns: 1fr; max-width: 350px; }
     }
   </style>
 </head>
@@ -1791,31 +1122,22 @@
   <!-- 3-Column Horizontal Desktop Room Stage -->
   <main class="room-stage">
 
-    <!-- ======================================================================
-         COLUMN 1 — LEFT (Portrait + Always-Visible Bio)
-         ====================================================================== -->
+    <!-- COLUMN 1 — LEFT (Portrait + Always-Visible Bio) -->
     <section class="col-left" aria-label="About Leticia">
       <div class="portrait-wrap">
-        <div class="portrait-crest" aria-hidden="true">
-          <div class="ruby-gem"></div>
-        </div>
+        <div class="portrait-crest" aria-hidden="true"><div class="ruby-gem"></div></div>
         <div class="cathedral-frame">
           <div class="portrait-inner">
-            <img
-              src="me.jpg"
-              alt="Leticia Karina"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
+            <img src="me.jpg" alt="Leticia Karina" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; flex-direction:column; color:#e7c98a; font-family:'Pinyon Script',cursive; font-size:2rem; padding:1rem; text-align:center;">
               <span>Leticia Karina</span>
-              <span style="font-family:'Reenie Beanie',cursive; font-size:1.3rem; color:#cbbdc3; margin-top:0.25rem;">me.jpg</span>
+              <span style="font-family:'Reenie Beanie',cursive; font-size:1.3rem; color:#cbbdc3; margin-top:0.2rem;">me.jpg</span>
             </div>
           </div>
         </div>
         <div class="velvet-plaque">Leticia Karina</div>
       </div>
 
-      <!-- Always-Visible Bio Card -->
       <article class="bio-card">
         <h2>About Leticia</h2>
         <p>Leticia is a Mexican-American poet, multimedia artist &amp; filmmaker from the Bay Area. Deeply inspired by the works of Emily Dickinson, Amparo Dávila, Edgar Allan Poe, &amp; an inescapable hunger to explore the unsettling. In this darkness she is unafraid, &amp; impetuously embraces it as the very medium she creates with, treating poetry as a tunnel for every wave of emotion on the spectrum.</p>
@@ -1824,32 +1146,24 @@
       </article>
     </section>
 
-    <!-- ======================================================================
-         COLUMN 2 — CENTER (Spread-Out Blank Photos, La Vampira Vanity, Turntable)
-         ====================================================================== -->
+    <!-- COLUMN 2 — CENTER (Wall Photos ABOVE mirror, La Vampira Vanity + Reflection, Drawers, Turntable, Fainting Sofa) -->
     <section class="col-center" aria-label="La Vampira Vanity">
 
-      <!-- Spread-Out Blank Hung Wall Photos (NO captions/labels anywhere) -->
-      <div class="wall-photo wall-photo-1" role="button" tabindex="0" aria-label="View framed photo 1" onclick="openPhotoLightbox('photo1.jpg')">
-        <div class="wall-photo-inner">
-          <img src="photo1.jpg" alt="" onerror="this.style.opacity='0.25';" />
+      <!-- 3 Blank Wall Photos cleanly ABOVE mirror (zero overlap, zero captions) -->
+      <div class="wall-gallery-row">
+        <div class="wall-photo" role="button" tabindex="0" aria-label="View framed photo 1" onclick="openPhotoLightbox('photo1.jpg')">
+          <div class="wall-photo-inner"><img src="photo1.jpg" alt="" onerror="this.style.opacity='0.25';" /></div>
         </div>
-      </div>
-
-      <div class="wall-photo wall-photo-2" role="button" tabindex="0" aria-label="View framed photo 2" onclick="openPhotoLightbox('photo2.jpg')">
-        <div class="wall-photo-inner">
-          <img src="photo2.jpg" alt="" onerror="this.style.opacity='0.25';" />
+        <div class="wall-photo" role="button" tabindex="0" aria-label="View framed photo 2" onclick="openPhotoLightbox('photo2.jpg')">
+          <div class="wall-photo-inner"><img src="photo2.jpg" alt="" onerror="this.style.opacity='0.25';" /></div>
         </div>
-      </div>
-
-      <div class="wall-photo wall-photo-3" role="button" tabindex="0" aria-label="View framed photo 3" onclick="openPhotoLightbox('photo3.jpg')">
-        <div class="wall-photo-inner">
-          <img src="photo3.jpg" alt="" onerror="this.style.opacity='0.25';" />
+        <div class="wall-photo" role="button" tabindex="0" aria-label="View framed photo 3" onclick="openPhotoLightbox('photo3.jpg')">
+          <div class="wall-photo-inner"><img src="photo3.jpg" alt="" onerror="this.style.opacity='0.25';" /></div>
         </div>
       </div>
 
       <div class="vanity-unit">
-        <!-- Arched Mirror — EXCLUSIVELY "La Vampira / after-hours vanity" -->
+        <!-- Arched Mirror with Moody Glass Reflection -->
         <div class="mirror-frame">
           <div class="mirror-glass">
             <div class="mirror-title">La Vampira</div>
@@ -1858,7 +1172,7 @@
         </div>
 
         <!-- Perched Black Cat -->
-        <button class="black-cat-spot hotspot" type="button" aria-label="Pet the black cat" onclick="petCat()">
+        <button class="black-cat-spot has-tip" type="button" aria-label="Pet the black cat" onclick="petCat()">
           <span class="tooltip" id="cat-tooltip">purring in the dark</span>
           <svg class="cat-svg" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M44 58 C56 56, 62 42, 54 32" stroke="#0b080d" stroke-width="5" stroke-linecap="round"/>
@@ -1871,11 +1185,11 @@
           </svg>
         </button>
 
-        <!-- Vanity Table + Scalloped Antique Lace Runner -->
+        <!-- Vanity Table + Lace Runner -->
         <div class="vanity-table">
           <div class="vanity-lace-runner">
-            <!-- Clickable Taper Candles (Prayers Modal) -->
-            <button class="vanity-item-btn" type="button" aria-label="Candles — prayers" onclick="openPrayerModal()">
+            <!-- Left: Taper Candles (Prayers) -->
+            <button class="vanity-item-btn has-tip" type="button" aria-label="Candles — prayers" onclick="openPrayerModal()">
               <span class="tooltip">say a prayer</span>
               <div class="candle-group">
                 <div class="candle tall"><span class="flame"></span></div>
@@ -1884,94 +1198,81 @@
               </div>
             </button>
 
-            <!-- Ornate Antique Mini Standing Picture Frame (dog.jpg) -->
-            <button class="mini-standing-frame" type="button" aria-label="Dog portrait frame" onclick="openPhotoLightbox('dog.jpg')">
-              <span class="tooltip">dog portrait</span>
-              <div class="mini-standing-inner">
-                <img
-                  src="dog.jpg"
-                  alt="Dog"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                />
-                <svg style="display:none; width:34px; height:38px;" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 18 L8 10 L16 14 M28 18 L32 10 L24 14" stroke="#e7c98a" stroke-width="1.5" stroke-linecap="round"/>
-                  <ellipse cx="20" cy="24" rx="10" ry="9" stroke="#e7c98a" stroke-width="1.4"/>
-                  <circle cx="16.5" cy="22" r="1.3" fill="#e7c98a"/>
-                  <circle cx="23.5" cy="22" r="1.3" fill="#e7c98a"/>
+            <!-- Center-left: Standing Antique Photo Frame for dog.jpg -->
+            <button class="dog-frame-btn has-tip" type="button" aria-label="View dog photo" onclick="openPhotoLightbox('dog.jpg')">
+              <span class="tooltip">dog photo</span>
+              <div class="dog-frame-inner">
+                <img src="dog.jpg" alt="Dog" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg style="display:none; width:30px; height:34px;" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 18 L8 10 L16 14 M28 18 L32 10 L24 14" stroke="#e7c98a" stroke-width="1.6" stroke-linecap="round"/>
+                  <ellipse cx="20" cy="24" rx="10" ry="9" stroke="#e7c98a" stroke-width="1.5"/>
+                  <circle cx="16.5" cy="22" r="1.4" fill="#e7c98a"/>
+                  <circle cx="23.5" cy="22" r="1.4" fill="#e7c98a"/>
                   <ellipse cx="20" cy="26.5" rx="2.2" ry="1.5" fill="#e7c98a"/>
-                  <path d="M18 29 Q20 31.5 22 29" stroke="#e7c98a" stroke-width="1.2" stroke-linecap="round"/>
                 </svg>
               </div>
             </button>
 
-            <!-- Clickable Vanity Accessories -->
+            <!-- Right: All Clickable Vanity Accessories -->
             <div class="vanity-props">
-              <button class="vanity-item-btn" type="button" aria-label="Perfume" onclick="openVanityModal('scent', 'a signature scent is classic', 'Impadia by BDK')">
-                <span class="tooltip">signature scent</span>
-                <div class="perfume"></div>
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Perfume" onclick="openVanityModal('scent', 'a signature scent is classic', 'Impadia by BDK')">
+                <span class="tooltip">signature scent</span><div class="perfume"></div>
               </button>
-
-              <button class="vanity-item-btn" type="button" aria-label="Lipstick" onclick="openVanityModal('lip', 'My voice is powerful', 'Hot Chocolate Orange Jelly Lip by Lush')">
-                <span class="tooltip">lip ritual</span>
-                <div class="lipstick"></div>
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Lipstick" onclick="openVanityModal('lip', 'My voice is powerful', 'Hot Chocolate Orange Jelly Lip by Lush')">
+                <span class="tooltip">lip ritual</span><div class="lipstick"></div>
               </button>
-
-              <button class="vanity-item-btn" type="button" aria-label="Tinted SPF" onclick="openVanityModal('protection', 'I protect myself always', 'Tinted SPF by Beauty of Joseon')">
-                <span class="tooltip">protection</span>
-                <div class="elixir-vial"></div>
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Tinted SPF" onclick="openVanityModal('protection', 'I protect myself always', 'Tinted SPF by Beauty of Joseon')">
+                <span class="tooltip">protection</span><div class="elixir-vial"></div>
               </button>
-
-              <button class="vanity-item-btn" type="button" aria-label="Blush & Health" onclick="openVanityModal('health', 'vitamins are witchy', 'Love Wellness Multivitamin')">
-                <span class="tooltip">health</span>
-                <div class="compact-case"><span class="compact-puff"></span></div>
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Blush & Health" onclick="openVanityModal('health', 'vitamins are witchy', 'Love Wellness Multivitamin')">
+                <span class="tooltip">health</span><div class="compact-case"><span class="compact-puff"></span></div>
               </button>
-
-              <button class="vanity-item-btn" type="button" aria-label="Hairbrush" onclick="openVanityModal('spirit', 'My hair holds the quiet threads of my mind &amp; spirit—I brush through with intention.', 'Oribe Boar Bristle Hairbrush')">
-                <span class="tooltip">hair &amp; spirit</span>
-                <div class="brass-comb"></div>
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Hairbrush" onclick="openVanityModal('spirit', 'My hair holds the quiet threads of my mind &amp; spirit—I brush through with intention.', 'Oribe Boar Bristle Hairbrush')">
+                <span class="tooltip">hair &amp; spirit</span><div class="brass-comb"></div>
               </button>
-
-              <button class="vanity-item-btn" type="button" aria-label="Ring dish — Crystal Oracle" onclick="openCrystalModal()">
+              <button class="vanity-item-btn has-tip" type="button" aria-label="Ring Dish — Crystal Oracle" onclick="openCrystalOracle()">
                 <span class="tooltip">crystal oracle</span>
-                <div class="ring-dish">
-                  <span class="moon-ring"></span>
-                  <span class="garnet-gem"></span>
-                </div>
+                <div class="ring-dish"><span class="moon-ring"></span><span class="garnet-gem"></span></div>
               </button>
             </div>
           </div>
 
-          <!-- Pearls (Now opens Antique Bones Quote Modal) -->
-          <button class="pearls-strand" type="button" aria-label="Pearls — bones quote" onclick="openBonesModal()">
-            <svg viewBox="0 0 160 22" width="150" height="20" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="14" cy="8" r="4" fill="#f3eadb"/>
-              <circle cx="28" cy="12" r="4.2" fill="#e9decb"/>
-              <circle cx="43" cy="15" r="4.4" fill="#f7f0e4"/>
+          <!-- Separate Clickable Hanging Pearls -> Bones Quote Modal -->
+          <button class="pearls-strand has-tip" type="button" aria-label="Pearls — bones quote" onclick="openBonesModal()">
+            <span class="tooltip">memento mori</span>
+            <svg viewBox="0 0 170 24" width="170" height="24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="7" r="4" fill="#f3eadb"/>
+              <circle cx="29" cy="12" r="4.2" fill="#e9decb"/>
+              <circle cx="45" cy="15" r="4.4" fill="#f7f0e4"/>
+              <circle cx="61" cy="17.5" r="4.6" fill="#ebe0cd"/>
+              <circle cx="77" cy="19" r="4.9" fill="#faf4e8"/>
+              <circle cx="93" cy="19" r="4.9" fill="#efe4d2"/>
+              <circle cx="109" cy="17.5" r="4.6" fill="#f7f0e4"/>
+              <circle cx="125" cy="15" r="4.4" fill="#e9decb"/>
+              <circle cx="141" cy="12" r="4.2" fill="#f3eadb"/>
+              <circle cx="156" cy="7" r="4" fill="#e9decb"/>
+            </svg>
+          </button>
+
+          <!-- TWO FULL-WIDTH SIDE-BY-SIDE INTERACTIVE DRAWERS -->
           <div class="vanity-drawers">
-            <button class="drawer-front" id="left-drawer" type="button" aria-label="Open left drawer" onclick="openLeftDrawer()">
+            <button class="drawer-front has-tip" type="button" aria-label="Open left drawer" onclick="openDrawerLeft()">
+              <span class="tooltip">open left drawer</span>
               <span class="drawer-knob"></span>
-              <svg class="drawer-ghost" id="drawer-ghost" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M24 6 C13 6 8 15 8 26 L8 46 L14 41 L20 46 L24 41 L28 46 L34 41 L40 46 L40 26 C40 15 35 6 24 6 Z" fill="rgba(236, 244, 255, 0.9)" stroke="#ffffff" stroke-width="1.2"/>
-                <circle cx="19" cy="24" r="2.6" fill="#1a0912"/>
-                <circle cx="29" cy="24" r="2.6" fill="#1a0912"/>
-                <ellipse cx="24" cy="31" rx="2.2" ry="3" fill="#1a0912"/>
-              </svg>
             </button>
-            <button class="drawer-front" id="right-drawer" type="button" aria-label="Open right drawer" onclick="openFlagModal()">
+            <button class="drawer-front has-tip" type="button" aria-label="Open right drawer" onclick="openDrawerRight()">
+              <span class="tooltip">open right drawer</span>
               <span class="drawer-knob"></span>
             </button>
           </div>
         </div>
 
-        <!-- Vintage Gothic Vinyl Record Player (Turntable) -->
+        <!-- Vintage Gothic Vinyl Record Player -->
         <div class="turntable-card" id="turntable">
           <div class="platter-wrap">
-            <div class="vinyl-disc">
-              <div class="vinyl-label"><span class="vinyl-spindle"></span></div>
-            </div>
+            <div class="vinyl-disc"><div class="vinyl-label"><span class="vinyl-spindle"></span></div></div>
             <div class="tonearm"></div>
           </div>
-
           <div class="player-info">
             <div class="lcd-readout">
               <div class="lcd-track" id="track-title">LinkNB</div>
@@ -1985,12 +1286,11 @@
             </div>
           </div>
         </div>
-
         <audio id="audio-player" preload="none"></audio>
 
         <!-- Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) -->
         <div class="fainting-sofa" aria-hidden="true">
-          <svg viewBox="0 0 220 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="velvetGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#8b1430"/>
@@ -2003,31 +1303,23 @@
                 <stop offset="100%" stop-color="#5c4018"/>
               </linearGradient>
             </defs>
-            <!-- Curved High Backrest (left-side chaise) -->
-            <path d="M24 58 C20 26, 46 10, 82 14 C106 17, 118 32, 134 48 L134 62 L24 62 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.5"/>
-            <!-- Subtle Tufting Dots -->
-            <circle cx="52" cy="34" r="1.8" fill="#2b030c" opacity="0.8"/>
-            <circle cx="72" cy="30" r="1.8" fill="#2b030c" opacity="0.8"/>
-            <circle cx="92" cy="34" r="1.8" fill="#2b030c" opacity="0.8"/>
-            <circle cx="62" cy="46" r="1.8" fill="#2b030c" opacity="0.8"/>
-            <circle cx="82" cy="46" r="1.8" fill="#2b030c" opacity="0.8"/>
-            <!-- Seat Cushion & Scrolled Right Armrest -->
-            <path d="M18 58 C18 46, 36 44, 48 54 L182 54 C196 42, 208 48, 204 62 L198 72 L22 72 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.2"/>
-            <!-- Carved Dark Cabriole Legs -->
-            <path d="M36 72 C32 82, 28 84, 30 90 M66 72 L64 88 M156 72 L158 88 M186 72 C190 82, 194 84, 192 90" stroke="#1e0e0b" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M36 72 C32 82, 28 84, 30 90 M186 72 C190 82, 194 84, 192 90" stroke="url(#goldTrim)" stroke-width="0.9" stroke-linecap="round"/>
+            <path d="M26 60 C20 26, 48 10, 88 14 C114 17, 128 32, 146 50 L146 64 L26 64 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.5"/>
+            <circle cx="56" cy="34" r="1.9" fill="#2b030c"/>
+            <circle cx="78" cy="30" r="1.9" fill="#2b030c"/>
+            <circle cx="100" cy="34" r="1.9" fill="#2b030c"/>
+            <circle cx="67" cy="48" r="1.9" fill="#2b030c"/>
+            <circle cx="90" cy="48" r="1.9" fill="#2b030c"/>
+            <path d="M18 60 C18 47, 38 45, 52 56 L198 56 C214 43, 226 50, 222 64 L216 74 L24 74 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.2"/>
+            <path d="M40 74 C36 84, 30 88, 32 94 M72 74 L70 92 M170 74 L172 92 M204 74 C208 84, 214 88, 212 94" stroke="#1e0e0b" stroke-width="4.8" stroke-linecap="round"/>
           </svg>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         COLUMN 3 — RIGHT (Cinema & Ink + Library + 78-Card Tarot)
-         ====================================================================== -->
+    <!-- COLUMN 3 — RIGHT (Cinema & Ink, Full Library Shelf, Clickable 78-Card Tarot) -->
     <section class="col-right" aria-label="Cinema, Library and Tarot">
       <h2 class="col-heading">Cinema &amp; Ink</h2>
 
-      <!-- Single Framed Movie Poster Carousel -->
       <div class="carousel-wrap">
         <div class="carousel-stage">
           <button class="carousel-arrow" type="button" onclick="changeMovie(-1)" aria-label="Previous movie">‹</button>
@@ -2054,25 +1346,33 @@
           <button class="carousel-arrow" type="button" onclick="changeMovie(1)" aria-label="Next movie">›</button>
         </div>
         <div class="carousel-dots" id="carousel-dots">
-      <!-- Library Floating Walnut Shelf (Full of Vintage Books, Only 3 Clickable) -->
+          <button class="dot is-active" type="button" onclick="setMovie(0)" aria-label="Movie 1"></button>
+          <button class="dot" type="button" onclick="setMovie(1)" aria-label="Movie 2"></button>
+          <button class="dot" type="button" onclick="setMovie(2)" aria-label="Movie 3"></button>
+          <button class="dot" type="button" onclick="setMovie(3)" aria-label="Movie 4"></button>
+        </div>
+      </div>
+
+      <!-- Full Carved Walnut Library Shelf (11 books, 3 clickable) -->
       <div class="library-wrap">
         <h2 class="col-heading" style="margin-bottom:0.45rem;">Library</h2>
         <div class="bookshelf-row">
-          <div class="book-filler" style="width:16px; height:84px; background:linear-gradient(90deg,#1a1c24,#2e3342 52%,#0f1116); transform:rotate(-2deg);" aria-hidden="true"></div>
-          <div class="book-filler" style="width:14px; height:96px; background:linear-gradient(90deg,#26130f,#42221a 52%,#170b08);" aria-hidden="true"></div>
-          <div class="book-filler" style="width:18px; height:78px; background:linear-gradient(90deg,#141f18,#24382c 52%,#0b120e); transform:rotate(1deg);" aria-hidden="true"></div>
-          <button class="book-spine book-dickinson" type="button" onclick="openAuthorModal('dickinson')" aria-label="Emily Dickinson">Dickinson</button>
-          <div class="book-filler" style="width:13px; height:90px; background:linear-gradient(90deg,#2b0b12,#47121e 52%,#1a060a);" aria-hidden="true"></div>
-          <button class="book-spine book-davila" type="button" onclick="openAuthorModal('davila')" aria-label="Amparo Dávila">Dávila</button>
-          <div class="book-filler" style="width:15px; height:82px; background:linear-gradient(90deg,#1e1d20,#343238 52%,#121114); transform:rotate(-1deg);" aria-hidden="true"></div>
-          <button class="book-spine book-poe" type="button" onclick="openAuthorModal('poe')" aria-label="Edgar Allan Poe">E. A. Poe</button>
-          <div class="book-filler" style="width:14px; height:88px; background:linear-gradient(90deg,#241510,#3d241b 52%,#140b09);" aria-hidden="true"></div>
-          <div class="book-filler" style="width:17px; height:74px; background:linear-gradient(90deg,#121724,#212b42 52%,#0a0d14); transform:rotate(3deg);" aria-hidden="true"></div>
+          <div class="book-filler" style="width:18px; height:86px; background:linear-gradient(90deg,#1a1c24,#2e3342,#0f1116);"></div>
+          <div class="book-filler" style="width:16px; height:96px; background:linear-gradient(90deg,#26130f,#42221a,#170b08);"></div>
+          <div class="book-filler" style="width:14px; height:78px; background:linear-gradient(90deg,#141f18,#24382c,#0b120e);"></div>
+          <button class="book-spine book-dickinson" type="button" onclick="openBookModal('dickinson')" aria-label="Emily Dickinson">Dickinson</button>
+          <div class="book-filler" style="width:15px; height:92px; background:linear-gradient(90deg,#2b0b12,#47121e,#1a060a);"></div>
+          <button class="book-spine book-davila" type="button" onclick="openBookModal('davila')" aria-label="Amparo Dávila">Dávila</button>
+          <div class="book-filler" style="width:16px; height:84px; background:linear-gradient(90deg,#1e1d20,#343238,#121114);"></div>
+          <button class="book-spine book-poe" type="button" onclick="openBookModal('poe')" aria-label="Edgar Allan Poe">E. A. Poe</button>
+          <div class="book-filler" style="width:15px; height:90px; background:linear-gradient(90deg,#241510,#3d241b,#140b09);"></div>
+          <div class="book-filler" style="width:18px; height:76px; background:linear-gradient(90deg,#121724,#212b42,#0a0d14);"></div>
+          <div class="book-filler" style="width:16px; height:88px; background:linear-gradient(90deg,#2b151e,#4a2333,#170b10);"></div>
         </div>
         <div class="walnut-shelf" aria-hidden="true"></div>
       </div>
 
-      <!-- Fanned 78-Card Tarot Deck -->
+      <!-- Clickable Fanned 78-Card Tarot Deck -->
       <button class="tarot-spot" type="button" onclick="openTarotModal()" aria-label="Draw from the 78-card Tarot deck">
         <div class="tarot-fan">
           <div class="mini-tarot">☽</div>
@@ -2085,10 +1385,7 @@
   </main>
 
   <div class="wainscoting-base" aria-hidden="true"></div>
-
-  <footer class="site-footer">
-    Leticia Karina · after-hours vanity
-  </footer>
+  <footer class="site-footer">Leticia Karina · after-hours vanity</footer>
 
   <!-- ========================================================================
        MODALS
@@ -2115,7 +1412,7 @@
     </div>
   </div>
 
-  <!-- Blank Photo Lightbox (zero text labels) -->
+  <!-- Photo Lightbox -->
   <div class="modal-backdrop" id="photo-modal" onclick="backdropClose(event, 'photo-modal')">
     <div class="photo-lightbox-card">
       <button class="modal-close" type="button" onclick="closeModal('photo-modal')" aria-label="Close">×</button>
@@ -2123,43 +1420,78 @@
     </div>
   </div>
 
-  <!-- Tight Side-by-Side Movie Modal -->
+  <!-- Side-by-Side Movie Modal -->
   <div class="modal-backdrop" id="movie-modal" onclick="backdropClose(event, 'movie-modal')">
     <div class="modal-card movie-modal-card">
       <button class="modal-close" type="button" onclick="closeModal('movie-modal')" aria-label="Close">×</button>
-      <div class="movie-modal-poster">
-        <img id="mm-img" src="" alt="" />
+      <div class="movie-modal-poster"><img id="mm-img" src="" alt="" /></div>
+      <div>
+        <div class="modal-kicker" id="mm-year"></div>
+        <h3 class="modal-script-title" id="mm-title" style="margin-bottom:0.3rem;"></h3>
+        <div class="movie-modal-thoughts" id="mm-thoughts"></div>
+        <div class="movie-modal-nav">
+          <button class="gothic-btn" type="button" onclick="changeMovie(-1, true)">‹ Prev</button>
+          <button class="gothic-btn" type="button" onclick="changeMovie(1, true)">Next ›</button>
+        </div>
       </div>
-      <div class="movie-modal-body">
-  <!-- Spooky Ghost Toast -->
-  <div class="spooky-toast" id="spooky-toast" role="status" aria-live="polite">
-    🐾 “let’s just ignore that, spooky things happen &amp; we love that”
+    </div>
   </div>
 
-  <!-- Right Drawer Mexican Flag Modal -->
-  <div class="modal-backdrop" id="flag-modal" onclick="backdropClose(event, 'flag-modal')">
+  <!-- Library Book Tribute Modal -->
+  <div class="modal-backdrop" id="book-modal" onclick="backdropClose(event, 'book-modal')">
     <div class="modal-card">
-      <button class="modal-close" type="button" onclick="closeModal('flag-modal')" aria-label="Close">×</button>
-      <div class="modal-kicker">Secret Drawer</div>
+      <button class="modal-close" type="button" onclick="closeModal('book-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Library</div>
+      <div class="modal-script-title" id="bm-name"></div>
+      <div class="modal-quote" id="bm-text"></div>
+    </div>
+  </div>
+
+  <!-- Left Drawer Modal: Ghost + Cat Paw Push -->
+  <div class="modal-backdrop" id="drawer-left-modal" onclick="backdropClose(event, 'drawer-left-modal')">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal('drawer-left-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Left Drawer</div>
+      <div class="ghost-stage" aria-hidden="true">
+        <svg class="ghost-svg" viewBox="0 0 80 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 8 C20 8 10 24 10 46 L10 82 L22 72 L32 82 L40 72 L48 82 L58 72 L70 82 L70 46 C70 24 60 8 40 8 Z" fill="#f3f7ff" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="31" cy="40" r="4.5" fill="#180810"/>
+          <circle cx="49" cy="40" r="4.5" fill="#180810"/>
+          <ellipse cx="40" cy="52" rx="4" ry="5.5" fill="#180810"/>
+        </svg>
+        <svg class="cat-paw-push" viewBox="0 0 72 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M72 22 L32 24 C18 24 12 32 14 40 C16 48 26 50 36 48 L72 44 Z" fill="#0d090f" stroke="#2c2433" stroke-width="2"/>
+          <ellipse cx="22" cy="30" rx="4" ry="3" fill="#ffbe44" opacity="0.65"/>
+          <ellipse cx="20" cy="38" rx="4" ry="3" fill="#ffbe44" opacity="0.65"/>
+          <ellipse cx="26" cy="44" rx="4" ry="3" fill="#ffbe44" opacity="0.65"/>
+        </svg>
+      </div>
+      <div class="modal-quote">“let’s just ignore that, spooky things happen &amp; we love that”</div>
+      <button class="gothic-btn" type="button" onclick="closeModal('drawer-left-modal')">Shut Drawer</button>
+    </div>
+  </div>
+
+  <!-- Right Drawer Modal: Waving Mexican Flag -->
+  <div class="modal-backdrop" id="drawer-right-modal" onclick="backdropClose(event, 'drawer-right-modal')">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal('drawer-right-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Right Drawer</div>
       <div class="flag-stage" aria-label="Waving Mexican flag">
         <svg viewBox="0 0 240 150" width="240" height="150" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="80" height="150" fill="#006847"/>
           <rect x="80" y="0" width="80" height="150" fill="#ffffff"/>
           <rect x="160" y="0" width="80" height="150" fill="#ce1126"/>
-          <!-- Centered Eagle-on-Cactus Emblem -->
           <circle cx="120" cy="76" r="18" fill="none" stroke="#8f6b2e" stroke-width="1.6"/>
           <path d="M112 84 C112 76, 116 74, 120 74 C124 74, 128 76, 128 84" stroke="#2d6a3e" stroke-width="3" stroke-linecap="round" fill="none"/>
           <path d="M120 62 C114 66, 111 72, 115 76 C119 72, 121 72, 125 76 C129 72, 126 66, 120 62 Z" fill="#6b4423"/>
-          <path d="M114 68 L107 64 M126 68 L133 64" stroke="#6b4423" stroke-width="2" stroke-linecap="round"/>
-          <path d="M116 64 C112 63, 110 61, 112 59" stroke="#2d6a3e" stroke-width="1.4" fill="none"/>
         </svg>
       </div>
-      <div class="flag-rebel-text">F*ck ICE!</div>
-      <button class="gothic-btn" type="button" onclick="closeModal('flag-modal')">Close Drawer</button>
+      <div class="rebel-text">F*ck ICE!</div>
+      <button class="gothic-btn" type="button" onclick="closeModal('drawer-right-modal')">Close Drawer</button>
     </div>
   </div>
 
-  <!-- Hanging Pearls Antique Bones Quote Modal -->
+  <!-- Pearls -> Antique Bones Quote Modal -->
   <div class="modal-backdrop" id="bones-modal" onclick="backdropClose(event, 'bones-modal')">
     <div class="modal-card">
       <button class="modal-close" type="button" onclick="closeModal('bones-modal')" aria-label="Close">×</button>
@@ -2172,7 +1504,27 @@
     </div>
   </div>
 
-  <!-- 3D Flip Full 78-Card Tarot Modal -->
+  <!-- 12-Crystal 3D Flip Oracle Modal -->
+  <div class="modal-backdrop" id="crystal-modal" onclick="backdropClose(event, 'crystal-modal')">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal('crystal-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Crystal Oracle · 12 Stones</div>
+      <div class="flip-stage">
+        <div class="flip-card" id="crystal-flip">
+          <div class="flip-face flip-back">✦</div>
+          <div class="flip-face flip-front">
+            <div class="card-num" id="cr-meaning"></div>
+            <div class="card-sym">◇</div>
+            <div class="card-name" id="cr-name"></div>
+            <div class="card-msg" id="cr-msg"></div>
+          </div>
+        </div>
+      </div>
+      <button class="gothic-btn" type="button" onclick="drawCrystal()">Draw Another Crystal</button>
+    </div>
+  </div>
+
+  <!-- Full 78-Card Tarot Modal -->
   <div class="modal-backdrop" id="tarot-modal" onclick="backdropClose(event, 'tarot-modal')">
     <div class="modal-card">
       <button class="modal-close" type="button" onclick="closeModal('tarot-modal')" aria-label="Close">×</button>
@@ -2182,7 +1534,7 @@
           <div class="flip-face flip-back">☽</div>
           <div class="flip-face flip-front">
             <div class="card-num" id="tr-num"></div>
-            <div class="card-symbol" id="tr-sym">✦</div>
+            <div class="card-sym" id="tr-sym">✦</div>
             <div class="card-name" id="tr-name"></div>
             <div class="card-msg" id="tr-msg"></div>
           </div>
@@ -2217,7 +1569,7 @@
     });
 
     /* ========================================================================
-       2. VANITY FAVORITES, BLANK PHOTOS, CAT & CANDLE PRAYERS
+       2. VANITY ITEMS, PRAYERS, DRAWERS, BONES, PHOTOS & CAT
        ======================================================================== */
     function openVanityModal(kicker, quote, product) {
       document.getElementById('vm-kicker').textContent = kicker;
@@ -2227,33 +1579,24 @@
     }
 
     function openPhotoLightbox(src) {
-      const img = document.getElementById('photo-lightbox-img');
-      img.src = src;
+      document.getElementById('photo-lightbox-img').src = src;
       openModal('photo-modal');
     }
 
-    const catNotes = [
-      'purring in the dark',
-      'sharpening claws on moonlight',
-      'guarding the vanity',
-      'watching the dust motes'
-    ];
-    let catIdx = 0;
-    function petCat() {
-      catIdx = (catIdx + 1) % catNotes.length;
-      document.getElementById('cat-tooltip').textContent = catNotes[catIdx];
-    }
+    function openDrawerLeft() { openModal('drawer-left-modal'); }
+    function openDrawerRight() { openModal('drawer-right-modal'); }
+    function openBonesModal() { openModal('bones-modal'); }
 
     const prayers = [
       'I seal my prayers for you with a kiss',
       'welcome in the orange mist as you would the sun, the moon reflects a light that descends from up above',
       'bloodied & bruised, I still lift my hands to pray for you'
     ];
-    const romanSmall = ['I', 'II', 'III'];
+    const roman = ['I', 'II', 'III'];
     let prayerIdx = 0;
 
     function renderPrayer() {
-      document.getElementById('prayer-counter').textContent = `Prayer ${romanSmall[prayerIdx]} of III`;
+      document.getElementById('prayer-counter').textContent = `Prayer ${roman[prayerIdx]} of III`;
       document.getElementById('prayer-text').textContent = `“${prayers[prayerIdx]}”`;
     }
 
@@ -2267,36 +1610,11 @@
       renderPrayer();
     }
 
-    function openBonesModal() {
-      openModal('bones-modal');
-    }
-
-    let ghostTimer = null;
-    let toastTimer = null;
-    function openLeftDrawer() {
-      const drawer = document.getElementById('left-drawer');
-      const ghost = document.getElementById('drawer-ghost');
-      const toast = document.getElementById('spooky-toast');
-      if (ghostTimer) clearTimeout(ghostTimer);
-      if (toastTimer) clearTimeout(toastTimer);
-
-      drawer.classList.add('is-open');
-      ghost.classList.remove('is-active');
-      void ghost.offsetWidth;
-      ghost.classList.add('is-active');
-
-      ghostTimer = setTimeout(() => {
-        drawer.classList.remove('is-open');
-        ghost.classList.remove('is-active');
-        toast.classList.add('is-visible');
-        toastTimer = setTimeout(() => {
-          toast.classList.remove('is-visible');
-        }, 4200);
-      }, 1800);
-    }
-
-    function openFlagModal() {
-      openModal('flag-modal');
+    const catNotes = ['purring in the dark', 'sharpening claws on moonlight', 'guarding the vanity', 'watching the dust motes'];
+    let catIdx = 0;
+    function petCat() {
+      catIdx = (catIdx + 1) % catNotes.length;
+      document.getElementById('cat-tooltip').textContent = catNotes[catIdx];
     }
 
     /* ========================================================================
@@ -2365,30 +1683,10 @@
        4. MOVIE POSTER CAROUSEL & SIDE-BY-SIDE LIGHTBOX
        ======================================================================== */
     const movies = [
-      {
-        title: 'Bones and All',
-        year: '2022',
-        img: 'movie1.jpg',
-        thoughts: 'Hunger dressed as tenderness. A quiet, blood-warm ode to the ones who wander through the dark looking for someone who speaks the same ache.'
-      },
-      {
-        title: 'Babylon',
-        year: '2022',
-        img: 'movie2.jpg',
-        thoughts: 'Fever, champagne, and ruin. An altar to ambition where every light burns twice as bright right before the curtain falls.'
-      },
-      {
-        title: 'The Drama',
-        year: '2026',
-        img: 'movie3.jpg',
-        thoughts: 'Notes to come — waiting in the velvet dark between screening and poem.'
-      },
-      {
-        title: 'All Dogs Go to Heaven',
-        year: '1989',
-        img: 'movie4.jpg',
-        thoughts: 'Mercy with sharp edges. Even the flawed and restless carry a lantern back toward grace.'
-      }
+      { title: 'Bones and All', year: '2022', img: 'movie1.jpg', thoughts: 'Hunger dressed as tenderness. A quiet, blood-warm ode to the ones who wander through the dark looking for someone who speaks the same ache.' },
+      { title: 'Babylon', year: '2022', img: 'movie2.jpg', thoughts: 'Fever, champagne, and ruin. An altar to ambition where every light burns twice as bright right before the curtain falls.' },
+      { title: 'The Drama', year: '2026', img: 'movie3.jpg', thoughts: 'Notes to come — waiting in the velvet dark between screening and poem.' },
+      { title: 'All Dogs Go to Heaven', year: '1989', img: 'movie4.jpg', thoughts: 'Mercy with sharp edges. Even the flawed and restless carry a lantern back toward grace.' }
     ];
     let movieIdx = 0;
 
@@ -2399,9 +1697,7 @@
       if (syncModal) renderMovieModal();
     }
 
-    function changeMovie(delta, syncModal = false) {
-      setMovie(movieIdx + delta, syncModal);
-    }
+    function changeMovie(delta, syncModal = false) { setMovie(movieIdx + delta, syncModal); }
 
     function renderMovieModal() {
       const m = movies[movieIdx];
@@ -2412,12 +1708,8 @@
       document.getElementById('mm-thoughts').textContent = m.thoughts;
     }
 
-    function openMovieModal() {
-      renderMovieModal();
-      openModal('movie-modal');
-    }
+    function openMovieModal() { renderMovieModal(); openModal('movie-modal'); }
 
-    // Touch swipe for movie carousel
     (function initSwipe() {
       const vp = document.getElementById('poster-viewport');
       let startX = 0;
@@ -2429,29 +1721,20 @@
     })();
 
     /* ========================================================================
-       5. LIBRARY AUTHOR TRIBUTES
+       5. LIBRARY BOOK TRIBUTE MODAL
        ======================================================================== */
-    const authors = {
-      dickinson: {
-        name: 'Emily Dickinson',
-        text: 'Her poems prove that a locked room can hold an entire cosmos — quiet, feral, and sharp as winter glass.'
-      },
-      davila: {
-        name: 'Amparo Dávila',
-        text: 'Master of the uncanny domestic dark. Every shadow in her stories breathes, watches, and lingers after the page closes.'
-      },
-      poe: {
-        name: 'Edgar Allan Poe',
-        text: 'Velvet grief, obsession, and midnight cadence — the patron saint of writing straight from the haunted chamber.'
-      }
+    const books = {
+      dickinson: { name: 'Emily Dickinson', text: 'Her poems prove that a locked room can hold an entire cosmos — quiet, feral, and sharp as winter glass.' },
+      davila: { name: 'Amparo Dávila', text: 'Master of the uncanny domestic dark. Every shadow in her stories breathes, watches, and lingers after the page closes.' },
+      poe: { name: 'Edgar Allan Poe', text: 'Velvet grief, obsession, and midnight cadence — the patron saint of writing straight from the haunted chamber.' }
     };
 
-    function openAuthorModal(key) {
-      const a = authors[key];
-      if (!a) return;
-      document.getElementById('am-name').textContent = a.name;
-      document.getElementById('am-text').textContent = a.text;
-      openModal('author-modal');
+    function openBookModal(key) {
+      const b = books[key];
+      if (!b) return;
+      document.getElementById('bm-name').textContent = b.name;
+      document.getElementById('bm-text').textContent = b.text;
+      openModal('book-modal');
     }
 
     /* ========================================================================
@@ -2484,7 +1767,7 @@
       }, 180);
     }
 
-    function openCrystalModal() {
+    function openCrystalOracle() {
       openModal('crystal-modal');
       drawCrystal();
     }
@@ -2523,33 +1806,17 @@
       { suit: 'Swords', sym: '🜁', theme: 'truth, mind, and sharp clarity' },
       { suit: 'Pentacles', sym: '🜃', theme: 'earth, craft, and steady devotion' }
     ];
-
     const ranks = [
-      ['Ace', 'A fresh seed of'],
-      ['Two', 'A delicate balance of'],
-      ['Three', 'Growing momentum in'],
-      ['Four', 'A quiet pause to protect'],
-      ['Five', 'A passing test surrounding'],
-      ['Six', 'Gentle harmony returning to'],
-      ['Seven', 'Fierce discernment around'],
-      ['Eight', 'Devoted movement within'],
-      ['Nine', 'A threshold of resilience in'],
-      ['Ten', 'Fullness and completion in'],
-      ['Page', 'Curious new energy entering'],
-      ['Knight', 'Swift, daring pursuit of'],
-      ['Queen', 'Sovereign mastery over'],
-      ['King', 'Commanding wisdom shaping']
+      ['Ace', 'A fresh seed of'], ['Two', 'A delicate balance of'], ['Three', 'Growing momentum in'],
+      ['Four', 'A quiet pause to protect'], ['Five', 'A passing test surrounding'], ['Six', 'Gentle harmony returning to'],
+      ['Seven', 'Fierce discernment around'], ['Eight', 'Devoted movement within'], ['Nine', 'A threshold of resilience in'],
+      ['Ten', 'Fullness and completion in'], ['Page', 'Curious new energy entering'], ['Knight', 'Swift, daring pursuit of'],
+      ['Queen', 'Sovereign mastery over'], ['King', 'Commanding wisdom shaping']
     ];
-
     const fullTarotDeck = [...majorArcana];
     suits.forEach(({ suit, sym, theme }) => {
       ranks.forEach(([rank, lead]) => {
-        fullTarotDeck.push({
-          num: suit,
-          sym,
-          name: `${rank} of ${suit}`,
-          msg: `${lead} ${theme}. Trust how this reflects your present hour.`
-        });
+        fullTarotDeck.push({ num: suit, sym, name: `${rank} of ${suit}`, msg: `${lead} ${theme}. Trust how this reflects your present hour.` });
       });
     });
 
@@ -2572,7 +1839,7 @@
     }
 
     /* ========================================================================
-       8. AMBIENT CANDLELIT DUST MOTES CANVAS
+       8. AMBIENT CANDLELIT DUST MOTES
        ======================================================================== */
     (function initDust() {
       const canvas = document.getElementById('dust-canvas');
@@ -2585,17 +1852,14 @@
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
       }
-
       resize();
       window.addEventListener('resize', resize);
 
       for (let i = 0; i < 42; i++) {
         motes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
+          x: Math.random() * w, y: Math.random() * h,
           r: Math.random() * 1.6 + 0.5,
-          vx: (Math.random() - 0.5) * 0.2,
-          vy: -(Math.random() * 0.22 + 0.06),
+          vx: (Math.random() - 0.5) * 0.2, vy: -(Math.random() * 0.22 + 0.06),
           a: Math.random() * 0.45 + 0.15
         });
       }
@@ -2603,8 +1867,7 @@
       function animate() {
         ctx.clearRect(0, 0, w, h);
         for (const m of motes) {
-          m.x += m.vx;
-          m.y += m.vy;
+          m.x += m.vx; m.y += m.vy;
           if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
           if (m.x < -10) m.x = w + 10;
           if (m.x > w + 10) m.x = -10;
@@ -2615,7 +1878,6 @@
         }
         requestAnimationFrame(animate);
       }
-
       window.addEventListener('load', animate);
     })();
   </script>

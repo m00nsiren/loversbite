@@ -9,6 +9,7 @@
 :root {
 --espresso: #120906;
 --burgundy: #3f0b12;
+--oxblood: #561019;
 --bone: #e9dfd3;
 --muted: #9f8c7c;
 --amber: #c89b6e;
@@ -33,35 +34,65 @@ nav {
 display: flex;
 justify-content: space-between;
 align-items: center;
-padding: 1.6rem 3rem;
+padding: 1.4rem 3rem;
 border-bottom: 1px solid var(--line);
+flex-wrap: wrap;
+gap: 1rem;
 }
 
+/* Gothic-outlined clickable tabs */
 .brand {
 font-family: 'Bodoni Moda', serif;
-font-size: 1.05rem;
+font-size: 0.95rem;
 letter-spacing: 0.22em;
 text-transform: uppercase;
 color: var(--amber);
 text-decoration: none;
+padding: 0.5rem 1.15rem;
+border: 1px solid rgba(200, 155, 110, 0.5);
+outline: 1px solid rgba(200, 155, 110, 0.18);
+outline-offset: -4px;
+background: rgba(63, 11, 18, 0.35);
+transition: all 0.25s ease;
 }
 
-.nav-links { display: flex; gap: 2.2rem; }
+.brand:hover {
+background: var(--oxblood);
+border-color: var(--amber);
+color: var(--bone);
+}
+
+.nav-links {
+display: flex;
+gap: 0.9rem;
+flex-wrap: wrap;
+}
 
 .nav-links a {
 font-family: 'Inter', sans-serif;
-font-size: 0.72rem;
-letter-spacing: 0.22em;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
 text-transform: uppercase;
 color: var(--muted);
 text-decoration: none;
+padding: 0.48rem 0.95rem;
+border: 1px solid rgba(233, 223, 211, 0.22);
+outline: 1px solid rgba(200, 155, 110, 0.12);
+outline-offset: -3px;
+background: rgba(18, 9, 6, 0.65);
+transition: all 0.25s ease;
 }
 
-.nav-links a:hover { color: var(--bone); }
+.nav-links a:hover,
+.nav-links a.active {
+color: var(--bone);
+border-color: var(--amber);
+background: rgba(63, 11, 18, 0.55);
+}
 
 main {
 flex: 1;
-max-width: 1020px;
+max-width: 1060px;
 width: 100%;
 margin: 0 auto;
 padding: 4.5rem 3rem;
@@ -116,7 +147,6 @@ color: var(--amber);
 margin-bottom: 1rem;
 }
 
-/* Bold Gothic Cursive Name */
 h1 {
 font-family: 'UnifrakturCook', cursive;
 font-weight: 700;
@@ -128,38 +158,52 @@ margin-bottom: 1.5rem;
 }
 
 .bio-text p {
-font-size: 1.28rem;
+font-size: 1.24rem;
 line-height: 1.72;
 color: var(--bone);
-margin-bottom: 1.2rem;
+margin-bottom: 1.15rem;
 }
 
-.bio-text .note {
+.bio-text .socials {
 color: var(--muted);
 font-style: italic;
+font-size: 1.12rem;
+}
+
+.bio-text .socials a {
+color: var(--amber);
+text-decoration: none;
+border-bottom: 1px solid rgba(200, 155, 110, 0.35);
+}
+
+.bio-text .socials a:hover {
+color: var(--bone);
+border-color: var(--bone);
 }
 
 .bio-links {
 margin-top: 2.2rem;
 display: flex;
-gap: 2rem;
+gap: 1.2rem;
 flex-wrap: wrap;
 }
 
 .bio-links a {
 font-family: 'Inter', sans-serif;
-font-size: 0.72rem;
+font-size: 0.7rem;
 letter-spacing: 0.2em;
 text-transform: uppercase;
 color: var(--amber);
 text-decoration: none;
-border-bottom: 1px solid rgba(200, 155, 110, 0.35);
-padding-bottom: 0.25rem;
+padding: 0.5rem 1rem;
+border: 1px solid rgba(200, 155, 110, 0.35);
+transition: all 0.25s ease;
 }
 
 .bio-links a:hover {
 color: var(--bone);
-border-color: var(--bone);
+border-color: var(--amber);
+background: rgba(63, 11, 18, 0.45);
 }
 
 footer {
@@ -206,8 +250,9 @@ footer { flex-direction: column; gap: 0.5rem; }
 <div class="bio-text">
 <p class="eyebrow">About the Writer</p>
 <h1>Leticia Karina</h1>
-<p>Drop your bio here—a few sentences about your voice, your poetry, and whatever you want readers to know about you.</p>
-<p class="note">Add a second short line here if you want—influences, where you're based, or where your work has appeared.</p>
+<p>Leticia is a Mexican-American poet, multimedia artist &amp; filmmaker from the Bay Area. With deep admiration, she is inspired by Emily Dickinson, Amparo Dávila, Edgar Allan Poe, &amp; an inescapable hunger to embark deep within herself. In this darkness she is unafraid, &amp; impetuously embraces it as the very medium she writes with, treating poetry as a tunnel for every wave of emotion on the spectrum.</p>
+<p>Her work possesses an alchemy that confronts betrayal, the shadows others carry, &amp; her own inner darkness. Changing both herself &amp; her readers, like the moon, toward love, sovereignty, &amp; peace.</p>
+<p class="socials">Published, you can find more of her work through her socials: Instagram <a href="https://instagram.com/skilllit" target="_blank" rel="noopener noreferrer">@skilllit</a> · TikTok <a href="https://tiktok.com/@soangelprincess" target="_blank" rel="noopener noreferrer">@soangelprincess</a></p>
 
 <div class="bio-links">
 <a href="poetry.html">The Deck</a>

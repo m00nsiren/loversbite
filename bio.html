@@ -437,23 +437,23 @@
       filter: contrast(1.06) brightness(0.94);
     }
 
-    /* Intentionally spread out in different parts of the room */
+    /* Intentionally spread out in open, unobstructed upper wall spots */
     .wall-photo-1 {
       top: 10px;
-      left: 0;
+      left: -18px;
       transform: rotate(-7deg);
     }
 
     .wall-photo-2 {
-      bottom: 42px;
-      right: 4px;
-      transform: rotate(6deg);
+      top: 148px;
+      left: -10px;
+      transform: rotate(5deg);
     }
 
     .wall-photo-3 {
-      top: 18px;
-      right: 12px;
-      transform: rotate(4deg);
+      top: 14px;
+      right: -14px;
+      transform: rotate(6deg);
     }
 
     .wall-photo:hover {
@@ -573,7 +573,7 @@
     .vanity-lace-runner {
       position: relative;
       width: 100%;
-      padding: 0.72rem 0.75rem 0.82rem;
+      padding: 0.72rem 0.8rem 0.82rem;
       background-color: rgba(8, 3, 5, 0.82);
       background-image:
         repeating-linear-gradient(45deg, rgba(226, 231, 238, 0.06) 0 1px, transparent 1px 10px),
@@ -583,8 +583,185 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
+      justify-content: center;
+      gap: 1.15rem;
+    }
+
+    /* Mini Antique Standing Picture Frame (dog.jpg) on Vanity Tabletop */
+    .mini-standing-frame {
+      position: relative;
+      width: 56px;
+      height: 68px;
+      padding: 5px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(150deg, #e7c98a 0%, #8f6b2e 38%, #473212 68%, #c9a65d 100%);
+      border: 1px solid #f5e1b5;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.92), 0 0 12px rgba(231, 201, 138, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mini-standing-frame::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      right: -3px;
+      width: 14px;
+      height: 18px;
+      border-right: 2px solid #8f6b2e;
+      transform: skewX(18deg);
+      pointer-events: none;
+    }
+
+    .mini-standing-frame:hover {
+      transform: translateY(-4px) scale(1.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.95), 0 0 18px rgba(231, 201, 138, 0.55);
+    }
+
+    .mini-standing-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 4px 4px 2px 2px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #2a0d16, #0d0306);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-standing-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Interactive Vanity Drawers */
+    .vanity-drawers {
+      display: flex;
       justify-content: space-between;
-      gap: 0.7rem;
+      gap: 1.2rem;
+      margin-top: 0.7rem;
+      padding: 0 0.6rem;
+      position: relative;
+    }
+
+    .drawer-front {
+      flex: 1;
+      height: 32px;
+      background: linear-gradient(180deg, #2b130f, #140706);
+      border: 1px solid #592e25;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .drawer-front:hover {
+      border-color: var(--brass-light);
+      box-shadow: 0 0 12px rgba(231, 201, 138, 0.28);
+    }
+
+    .drawer-front.is-open {
+      transform: translateY(8px);
+      border-color: var(--brass-light);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.9), inset 0 4px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .drawer-knob {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass-dark));
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Pop-out Ghost SVG from Left Drawer */
+    .drawer-ghost {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      width: 46px;
+      height: 54px;
+      transform: translateX(-50%) translateY(20px) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 40;
+      filter: drop-shadow(0 0 14px rgba(226, 238, 255, 0.85));
+    }
+
+    .drawer-ghost.is-active {
+      animation: ghostPop 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes ghostPop {
+      0% { transform: translateX(-50%) translateY(18px) scale(0.4); opacity: 0; }
+      22% { transform: translateX(-50%) translateY(-48px) scale(1.08); opacity: 0.96; }
+      55% { transform: translateX(-50%) translateY(-58px) scale(1.02) rotate(-5deg); opacity: 0.94; }
+      82% { transform: translateX(-50%) translateY(-40px) scale(0.9) rotate(4deg); opacity: 0.82; }
+      100% { transform: translateX(-50%) translateY(16px) scale(0.35); opacity: 0; }
+    }
+
+    /* Sleek Dark-Velvet Toast for Ghost Drawer */
+    .spooky-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 120;
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(28, 7, 13, 0.97), rgba(10, 3, 6, 0.98));
+      border: 1.5px solid rgba(231, 201, 138, 0.48);
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.94), 0 0 22px rgba(184, 20, 56, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      text-align: center;
+      max-width: min(92vw, 440px);
+    }
+
+    .spooky-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Waving Mexican Flag Animation */
+    .flag-stage {
+      width: 240px;
+      height: 150px;
+      margin: 0.6rem auto 1rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid rgba(231, 201, 138, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.9);
+      transform-origin: left center;
+      animation: flagWave 2.8s ease-in-out infinite;
+    }
+
+    @keyframes flagWave {
+      0%, 100% { transform: perspective(600px) rotateY(0deg) skewY(0deg); }
+      50% { transform: perspective(600px) rotateY(-12deg) skewY(2deg); }
+    }
+
+    .flag-rebel-text {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffccd5;
+      text-shadow: 0 0 16px rgba(184, 20, 56, 0.85);
+      margin-bottom: 0.9rem;
     }
 
     /* Decorative drawer fronts under the runner */
@@ -1101,18 +1278,18 @@
       pointer-events: none;
       transition: opacity 0.35s ease;
     }
-
-    .poster-slide.is-active {
-      opacity: 1;
-      pointer-events: auto;
+    /* Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) */
+    .fainting-sofa {
+      width: 210px;
+      margin-top: 0.75rem;
+      display: flex;
+      justify-content: center;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.95));
     }
 
-    .poster-slide img {
-      position: absolute;
-      inset: 0;
+    .fainting-sofa svg {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
     }
 
@@ -1167,7 +1344,7 @@
     /* Carved Dark Walnut Floating Poetry Shelf */
     .library-wrap {
       width: 100%;
-      max-width: 266px;
+      max-width: 280px;
       text-align: center;
     }
 
@@ -1175,34 +1352,34 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      gap: 0.52rem;
-      padding: 0 0.5rem 2px;
+      gap: 0.22rem;
+      padding: 0 0.4rem 2px;
       height: 118px;
     }
 
-    .book-spine {
-      position: relative;
-      border: none;
-      cursor: pointer;
-      border-radius: 3px 3px 1px 1px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f4e4bd;
-      font-family: var(--font-serif);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform-origin: bottom center;
+    .book-filler {
+      border-radius: 2px 2px 1px 1px;
       box-shadow:
-        inset 3px 0 6px rgba(255, 255, 255, 0.14),
-        inset -4px 0 8px rgba(0, 0, 0, 0.65),
-        4px 6px 14px rgba(0, 0, 0, 0.9);
-      transition: transform 0.24s ease, filter 0.24s ease;
+        inset 2px 0 4px rgba(255, 255, 255, 0.08),
+        inset -3px 0 6px rgba(0, 0, 0, 0.65),
+        2px 4px 10px rgba(0, 0, 0, 0.85);
+      position: relative;
+      transform-origin: bottom center;
+      pointer-events: none;
     }
+
+    .book-filler::before,
+    .book-filler::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(92, 64, 24, 0.45), rgba(231, 201, 138, 0.6), rgba(92, 64, 24, 0.45));
+    }
+
+    .book-filler::before { top: 12px; }
+    .book-filler::after { bottom: 12px; }
 
     .book-spine::before,
     .book-spine::after {
@@ -1707,6 +1884,26 @@
               </div>
             </button>
 
+            <!-- Ornate Antique Mini Standing Picture Frame (dog.jpg) -->
+            <button class="mini-standing-frame" type="button" aria-label="Dog portrait frame" onclick="openPhotoLightbox('dog.jpg')">
+              <span class="tooltip">dog portrait</span>
+              <div class="mini-standing-inner">
+                <img
+                  src="dog.jpg"
+                  alt="Dog"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <svg style="display:none; width:34px; height:38px;" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 18 L8 10 L16 14 M28 18 L32 10 L24 14" stroke="#e7c98a" stroke-width="1.5" stroke-linecap="round"/>
+                  <ellipse cx="20" cy="24" rx="10" ry="9" stroke="#e7c98a" stroke-width="1.4"/>
+                  <circle cx="16.5" cy="22" r="1.3" fill="#e7c98a"/>
+                  <circle cx="23.5" cy="22" r="1.3" fill="#e7c98a"/>
+                  <ellipse cx="20" cy="26.5" rx="2.2" ry="1.5" fill="#e7c98a"/>
+                  <path d="M18 29 Q20 31.5 22 29" stroke="#e7c98a" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </button>
+
             <!-- Clickable Vanity Accessories -->
             <div class="vanity-props">
               <button class="vanity-item-btn" type="button" aria-label="Perfume" onclick="openVanityModal('scent', 'a signature scent is classic', 'Impadia by BDK')">
@@ -1744,25 +1941,25 @@
             </div>
           </div>
 
-          <!-- Pearls (Also opens Crystal Oracle) -->
-          <button class="pearls-strand" type="button" aria-label="Pearls — Crystal Oracle" onclick="openCrystalModal()">
+          <!-- Pearls (Now opens Antique Bones Quote Modal) -->
+          <button class="pearls-strand" type="button" aria-label="Pearls — bones quote" onclick="openBonesModal()">
             <svg viewBox="0 0 160 22" width="150" height="20" xmlns="http://www.w3.org/2000/svg">
               <circle cx="14" cy="8" r="4" fill="#f3eadb"/>
               <circle cx="28" cy="12" r="4.2" fill="#e9decb"/>
               <circle cx="43" cy="15" r="4.4" fill="#f7f0e4"/>
-              <circle cx="58" cy="17" r="4.5" fill="#eee4d3"/>
-              <circle cx="73" cy="18" r="4.6" fill="#faf4ea"/>
-              <circle cx="88" cy="18" r="4.6" fill="#eee4d3"/>
-              <circle cx="103" cy="17" r="4.5" fill="#f7f0e4"/>
-              <circle cx="118" cy="15" r="4.4" fill="#e9decb"/>
-              <circle cx="133" cy="12" r="4.2" fill="#f3eadb"/>
-              <circle cx="147" cy="8" r="4" fill="#e9decb"/>
-            </svg>
-          </button>
-
-          <div class="vanity-drawers" aria-hidden="true">
-            <div class="drawer-front"><span class="drawer-knob"></span></div>
-            <div class="drawer-front"><span class="drawer-knob"></span></div>
+          <div class="vanity-drawers">
+            <button class="drawer-front" id="left-drawer" type="button" aria-label="Open left drawer" onclick="openLeftDrawer()">
+              <span class="drawer-knob"></span>
+              <svg class="drawer-ghost" id="drawer-ghost" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 6 C13 6 8 15 8 26 L8 46 L14 41 L20 46 L24 41 L28 46 L34 41 L40 46 L40 26 C40 15 35 6 24 6 Z" fill="rgba(236, 244, 255, 0.9)" stroke="#ffffff" stroke-width="1.2"/>
+                <circle cx="19" cy="24" r="2.6" fill="#1a0912"/>
+                <circle cx="29" cy="24" r="2.6" fill="#1a0912"/>
+                <ellipse cx="24" cy="31" rx="2.2" ry="3" fill="#1a0912"/>
+              </svg>
+            </button>
+            <button class="drawer-front" id="right-drawer" type="button" aria-label="Open right drawer" onclick="openFlagModal()">
+              <span class="drawer-knob"></span>
+            </button>
           </div>
         </div>
 
@@ -1791,10 +1988,35 @@
 
         <audio id="audio-player" preload="none"></audio>
 
-        <!-- Velvet Stool -->
-        <div class="velvet-stool" aria-hidden="true">
-          <div class="stool-cushion"></div>
-          <div class="stool-legs"></div>
+        <!-- Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) -->
+        <div class="fainting-sofa" aria-hidden="true">
+          <svg viewBox="0 0 220 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="velvetGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8b1430"/>
+                <stop offset="55%" stop-color="#57081a"/>
+                <stop offset="100%" stop-color="#2b030c"/>
+              </linearGradient>
+              <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e7c98a"/>
+                <stop offset="55%" stop-color="#a87c37"/>
+                <stop offset="100%" stop-color="#5c4018"/>
+              </linearGradient>
+            </defs>
+            <!-- Curved High Backrest (left-side chaise) -->
+            <path d="M24 58 C20 26, 46 10, 82 14 C106 17, 118 32, 134 48 L134 62 L24 62 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.5"/>
+            <!-- Subtle Tufting Dots -->
+            <circle cx="52" cy="34" r="1.8" fill="#2b030c" opacity="0.8"/>
+            <circle cx="72" cy="30" r="1.8" fill="#2b030c" opacity="0.8"/>
+            <circle cx="92" cy="34" r="1.8" fill="#2b030c" opacity="0.8"/>
+            <circle cx="62" cy="46" r="1.8" fill="#2b030c" opacity="0.8"/>
+            <circle cx="82" cy="46" r="1.8" fill="#2b030c" opacity="0.8"/>
+            <!-- Seat Cushion & Scrolled Right Armrest -->
+            <path d="M18 58 C18 46, 36 44, 48 54 L182 54 C196 42, 208 48, 204 62 L198 72 L22 72 Z" fill="url(#velvetGrad)" stroke="url(#goldTrim)" stroke-width="2.2"/>
+            <!-- Carved Dark Cabriole Legs -->
+            <path d="M36 72 C32 82, 28 84, 30 90 M66 72 L64 88 M156 72 L158 88 M186 72 C190 82, 194 84, 192 90" stroke="#1e0e0b" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M36 72 C32 82, 28 84, 30 90 M186 72 C190 82, 194 84, 192 90" stroke="url(#goldTrim)" stroke-width="0.9" stroke-linecap="round"/>
+          </svg>
         </div>
       </div>
     </section>
@@ -1832,20 +2054,20 @@
           <button class="carousel-arrow" type="button" onclick="changeMovie(1)" aria-label="Next movie">›</button>
         </div>
         <div class="carousel-dots" id="carousel-dots">
-          <button class="dot is-active" type="button" onclick="setMovie(0)" aria-label="Bones and All"></button>
-          <button class="dot" type="button" onclick="setMovie(1)" aria-label="Babylon"></button>
-          <button class="dot" type="button" onclick="setMovie(2)" aria-label="The Drama"></button>
-          <button class="dot" type="button" onclick="setMovie(3)" aria-label="All Dogs Go to Heaven"></button>
-        </div>
-      </div>
-
-      <!-- Library Floating Walnut Shelf -->
+      <!-- Library Floating Walnut Shelf (Full of Vintage Books, Only 3 Clickable) -->
       <div class="library-wrap">
         <h2 class="col-heading" style="margin-bottom:0.45rem;">Library</h2>
         <div class="bookshelf-row">
+          <div class="book-filler" style="width:16px; height:84px; background:linear-gradient(90deg,#1a1c24,#2e3342 52%,#0f1116); transform:rotate(-2deg);" aria-hidden="true"></div>
+          <div class="book-filler" style="width:14px; height:96px; background:linear-gradient(90deg,#26130f,#42221a 52%,#170b08);" aria-hidden="true"></div>
+          <div class="book-filler" style="width:18px; height:78px; background:linear-gradient(90deg,#141f18,#24382c 52%,#0b120e); transform:rotate(1deg);" aria-hidden="true"></div>
           <button class="book-spine book-dickinson" type="button" onclick="openAuthorModal('dickinson')" aria-label="Emily Dickinson">Dickinson</button>
+          <div class="book-filler" style="width:13px; height:90px; background:linear-gradient(90deg,#2b0b12,#47121e 52%,#1a060a);" aria-hidden="true"></div>
           <button class="book-spine book-davila" type="button" onclick="openAuthorModal('davila')" aria-label="Amparo Dávila">Dávila</button>
+          <div class="book-filler" style="width:15px; height:82px; background:linear-gradient(90deg,#1e1d20,#343238 52%,#121114); transform:rotate(-1deg);" aria-hidden="true"></div>
           <button class="book-spine book-poe" type="button" onclick="openAuthorModal('poe')" aria-label="Edgar Allan Poe">E. A. Poe</button>
+          <div class="book-filler" style="width:14px; height:88px; background:linear-gradient(90deg,#241510,#3d241b 52%,#140b09);" aria-hidden="true"></div>
+          <div class="book-filler" style="width:17px; height:74px; background:linear-gradient(90deg,#121724,#212b42 52%,#0a0d14); transform:rotate(3deg);" aria-hidden="true"></div>
         </div>
         <div class="walnut-shelf" aria-hidden="true"></div>
       </div>
@@ -1909,44 +2131,44 @@
         <img id="mm-img" src="" alt="" />
       </div>
       <div class="movie-modal-body">
-        <div class="modal-kicker" id="mm-year"></div>
-        <h3 id="mm-title"></h3>
-        <div class="movie-modal-thoughts" id="mm-thoughts"></div>
-        <div class="movie-modal-nav">
-          <button class="gothic-btn" type="button" onclick="changeMovie(-1, true)">‹ Prev</button>
-          <button class="gothic-btn" type="button" onclick="changeMovie(1, true)">Next ›</button>
-        </div>
+  <!-- Spooky Ghost Toast -->
+  <div class="spooky-toast" id="spooky-toast" role="status" aria-live="polite">
+    🐾 “let’s just ignore that, spooky things happen &amp; we love that”
+  </div>
+
+  <!-- Right Drawer Mexican Flag Modal -->
+  <div class="modal-backdrop" id="flag-modal" onclick="backdropClose(event, 'flag-modal')">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal('flag-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Secret Drawer</div>
+      <div class="flag-stage" aria-label="Waving Mexican flag">
+        <svg viewBox="0 0 240 150" width="240" height="150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="80" height="150" fill="#006847"/>
+          <rect x="80" y="0" width="80" height="150" fill="#ffffff"/>
+          <rect x="160" y="0" width="80" height="150" fill="#ce1126"/>
+          <!-- Centered Eagle-on-Cactus Emblem -->
+          <circle cx="120" cy="76" r="18" fill="none" stroke="#8f6b2e" stroke-width="1.6"/>
+          <path d="M112 84 C112 76, 116 74, 120 74 C124 74, 128 76, 128 84" stroke="#2d6a3e" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M120 62 C114 66, 111 72, 115 76 C119 72, 121 72, 125 76 C129 72, 126 66, 120 62 Z" fill="#6b4423"/>
+          <path d="M114 68 L107 64 M126 68 L133 64" stroke="#6b4423" stroke-width="2" stroke-linecap="round"/>
+          <path d="M116 64 C112 63, 110 61, 112 59" stroke="#2d6a3e" stroke-width="1.4" fill="none"/>
+        </svg>
       </div>
+      <div class="flag-rebel-text">F*ck ICE!</div>
+      <button class="gothic-btn" type="button" onclick="closeModal('flag-modal')">Close Drawer</button>
     </div>
   </div>
 
-  <!-- Author Tribute Modal -->
-  <div class="modal-backdrop" id="author-modal" onclick="backdropClose(event, 'author-modal')">
+  <!-- Hanging Pearls Antique Bones Quote Modal -->
+  <div class="modal-backdrop" id="bones-modal" onclick="backdropClose(event, 'bones-modal')">
     <div class="modal-card">
-      <button class="modal-close" type="button" onclick="closeModal('author-modal')" aria-label="Close">×</button>
-      <div class="modal-kicker">Library</div>
-      <div class="modal-script-title" id="am-name"></div>
-      <div class="modal-quote" id="am-text"></div>
-    </div>
-  </div>
-
-  <!-- 3D Flip Crystal Oracle Modal -->
-  <div class="modal-backdrop" id="crystal-modal" onclick="backdropClose(event, 'crystal-modal')">
-    <div class="modal-card">
-      <button class="modal-close" type="button" onclick="closeModal('crystal-modal')" aria-label="Close">×</button>
-      <div class="modal-kicker">Crystal Oracle</div>
-      <div class="flip-stage">
-        <div class="flip-card" id="crystal-flip">
-          <div class="flip-face flip-back">✦</div>
-          <div class="flip-face flip-front">
-            <div class="card-num" id="cr-meaning"></div>
-            <div class="card-symbol">◆</div>
-            <div class="card-name" id="cr-name"></div>
-            <div class="card-msg" id="cr-msg"></div>
-          </div>
-        </div>
-      </div>
-      <button class="gothic-btn" type="button" onclick="drawCrystal()">Draw Crystal</button>
+      <button class="modal-close" type="button" onclick="closeModal('bones-modal')" aria-label="Close">×</button>
+      <div class="modal-kicker">Memento Mori</div>
+      <svg viewBox="0 0 120 68" width="110" height="62" style="margin:0.25rem auto 0.6rem; display:block;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M22 24 C16 20, 14 28, 20 32 C14 36, 16 44, 22 40 L98 40 C104 44, 106 36, 100 32 C106 28, 104 20, 98 24 Z" stroke="#e7c98a" stroke-width="2" fill="rgba(244,235,216,0.08)"/>
+        <path d="M36 14 C32 8, 40 6, 44 12 L76 52 C80 58, 72 60, 68 54 Z" stroke="#e7c98a" stroke-width="1.5" fill="rgba(244,235,216,0.06)"/>
+      </svg>
+      <div class="modal-quote">“each bone grows sore as I get older, yet my soul burns brighter the more I shine here”</div>
     </div>
   </div>
 
@@ -2043,6 +2265,38 @@
     function nextPrayer() {
       prayerIdx = (prayerIdx + 1) % prayers.length;
       renderPrayer();
+    }
+
+    function openBonesModal() {
+      openModal('bones-modal');
+    }
+
+    let ghostTimer = null;
+    let toastTimer = null;
+    function openLeftDrawer() {
+      const drawer = document.getElementById('left-drawer');
+      const ghost = document.getElementById('drawer-ghost');
+      const toast = document.getElementById('spooky-toast');
+      if (ghostTimer) clearTimeout(ghostTimer);
+      if (toastTimer) clearTimeout(toastTimer);
+
+      drawer.classList.add('is-open');
+      ghost.classList.remove('is-active');
+      void ghost.offsetWidth;
+      ghost.classList.add('is-active');
+
+      ghostTimer = setTimeout(() => {
+        drawer.classList.remove('is-open');
+        ghost.classList.remove('is-active');
+        toast.classList.add('is-visible');
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 4200);
+      }, 1800);
+    }
+
+    function openFlagModal() {
+      openModal('flag-modal');
     }
 
     /* ========================================================================

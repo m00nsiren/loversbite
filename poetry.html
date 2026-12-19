@@ -155,18 +155,18 @@ position: relative;
 width: 100%;
 height: 100%;
 transform-style: preserve-3d;
-transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+transition: transform 0.35s ease;
 cursor: pointer;
 border-radius: 12px;
+}
+
+.tarot-card:hover {
+transform: translateY(-6px);
 }
 
 .tarot-card:focus-visible {
 outline: 2px solid var(--amber);
 outline-offset: 4px;
-}
-
-.tarot-card.is-flipped {
-transform: rotateY(180deg);
 }
 
 .card-face {
@@ -186,9 +186,6 @@ flex-direction: column;
 align-items: center;
 text-align: center;
 overflow: hidden;
-}
-
-.card-front {
 background:
 radial-gradient(ellipse at 50% 18%, rgba(86, 16, 25, 0.62) 0%, transparent 62%),
 linear-gradient(180deg, rgba(34, 11, 14, 0.96) 0%, rgba(16, 7, 6, 0.98) 100%);
@@ -196,8 +193,8 @@ justify-content: space-between;
 padding: 1.9rem 1.35rem 1.65rem;
 }
 
-.card-front::before,
-.card-front::after {
+.card-face::before,
+.card-face::after {
 content: "✦";
 position: absolute;
 color: rgba(200, 155, 110, 0.6);
@@ -205,8 +202,8 @@ font-size: 0.85rem;
 line-height: 1;
 }
 
-.card-front::before { top: 0.75rem; left: 0.9rem; }
-.card-front::after { bottom: 0.75rem; right: 0.9rem; }
+.card-face::before { top: 0.75rem; left: 0.9rem; }
+.card-face::after { bottom: 0.75rem; right: 0.9rem; }
 
 .card-numeral {
 font-family: 'Bodoni Moda', serif;
@@ -253,60 +250,7 @@ text-transform: uppercase;
 color: var(--muted);
 }
 
-.card-back {
-transform: rotateY(180deg);
-background:
-radial-gradient(ellipse at 50% 0%, rgba(63, 11, 18, 0.5) 0%, transparent 65%),
-linear-gradient(180deg, rgba(22, 9, 10, 0.98) 0%, rgba(13, 6, 5, 0.99) 100%);
-padding: 1.7rem 1.35rem 1.4rem;
-justify-content: space-between;
-}
-
-.card-back-header {
-width: 100%;
-padding-bottom: 0.65rem;
-border-bottom: 1px solid rgba(200, 155, 110, 0.22);
-margin-bottom: 0.75rem;
-flex-shrink: 0;
-}
-
-.card-back-title {
-font-family: 'Bodoni Moda', serif;
-font-style: italic;
-font-size: 1.15rem;
-color: var(--amber);
-}
-
-.poem-scroll {
-flex: 1;
-width: 100%;
-overflow-y: auto;
-padding-right: 0.25rem;
-scrollbar-width: thin;
-scrollbar-color: rgba(200, 155, 110, 0.35) transparent;
-}
-
-.poem-body {
-font-family: 'Cormorant Garamond', Georgia, serif;
-font-size: 1.03rem;
-line-height: 1.56;
-color: var(--bone);
-white-space: pre-line;
-text-align: left;
-width: 100%;
-}
-
-.card-back-footer {
-margin-top: 0.75rem;
-font-family: 'Inter', sans-serif;
-font-size: 0.58rem;
-letter-spacing: 0.22em;
-text-transform: uppercase;
-color: var(--muted);
-flex-shrink: 0;
-}
-
-.tarot-slot.is-sealed .card-front {
+.tarot-slot.is-sealed .card-face {
 border-style: dashed;
 border-color: rgba(200, 155, 110, 0.32);
 background:
@@ -314,9 +258,131 @@ radial-gradient(ellipse at 50% 50%, rgba(63, 11, 18, 0.28) 0%, transparent 72%),
 rgba(18, 9, 6, 0.72);
 }
 
-.sealed-note {
+/* Expanded tarot reading overlay */
+.reading-backdrop {
+position: fixed;
+inset: 0;
+z-index: 100;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 2rem 1.25rem;
+background: rgba(8, 3, 3, 0.86);
+backdrop-filter: blur(8px);
+-webkit-backdrop-filter: blur(8px);
+overflow-y: auto;
+}
+
+.reading-backdrop.is-open {
+display: flex;
+}
+
+.reading-stage {
+perspective: 1800px;
+width: 100%;
+max-width: 540px;
+margin: auto;
+}
+
+.reading-card {
+position: relative;
+width: 100%;
+transform-style: preserve-3d;
+transform: rotateY(180deg);
+transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+border-radius: 16px;
+border: 1px solid rgba(200, 155, 110, 0.58);
+outline: 1px solid rgba(200, 155, 110, 0.22);
+outline-offset: -11px;
+background:
+radial-gradient(ellipse at 50% 0%, rgba(86, 16, 25, 0.52) 0%, transparent 62%),
+linear-gradient(180deg, rgba(28, 10, 12, 0.99) 0%, rgba(15, 6, 5, 0.99) 100%);
+box-shadow:
+0 36px 90px rgba(0, 0, 0, 0.92),
+inset 0 0 48px rgba(63, 11, 18, 0.42);
+padding: 2.6rem 2.5rem 2.2rem;
+}
+
+.reading-backdrop.is-open .reading-card {
+transform: rotateY(0deg);
+}
+
+.reading-close {
+position: absolute;
+top: 1.15rem;
+right: 1.25rem;
+width: 2.25rem;
+height: 2.25rem;
+border-radius: 999px;
+border: 1px solid rgba(200, 155, 110, 0.42);
+background: rgba(18, 9, 6, 0.85);
+color: var(--amber);
+font-family: 'Inter', sans-serif;
+font-size: 1.1rem;
+line-height: 1;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s ease;
+}
+
+.reading-close:hover {
+background: var(--oxblood);
+color: var(--bone);
+border-color: var(--amber);
+}
+
+.reading-header {
+text-align: center;
+padding-bottom: 1.25rem;
+margin-bottom: 1.65rem;
+border-bottom: 1px solid rgba(200, 155, 110, 0.25);
+}
+
+.reading-meta {
+font-family: 'Bodoni Moda', serif;
+font-size: 0.8rem;
+letter-spacing: 0.28em;
+text-transform: uppercase;
+color: var(--amber);
+margin-bottom: 0.45rem;
+}
+
+.reading-title {
+font-family: 'Bodoni Moda', serif;
 font-style: italic;
-font-size: 1.05rem;
+font-size: clamp(1.85rem, 4vw, 2.4rem);
+font-weight: 400;
+color: var(--bone);
+}
+
+.reading-body {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-size: clamp(1.22rem, 2.5vw, 1.4rem);
+line-height: 1.72;
+color: var(--bone);
+white-space: pre-line;
+text-align: left;
+}
+
+.reading-sealed {
+text-align: center;
+font-style: italic;
+font-size: 1.35rem;
+color: var(--muted);
+padding: 2.5rem 0;
+}
+
+.reading-footer {
+margin-top: 2rem;
+padding-top: 1rem;
+border-top: 1px solid rgba(200, 155, 110, 0.16);
+text-align: center;
+font-family: 'Inter', sans-serif;
+font-size: 0.65rem;
+letter-spacing: 0.24em;
+text-transform: uppercase;
 color: var(--muted);
 }
 
@@ -348,6 +414,9 @@ grid-template-columns: minmax(0, 340px);
 justify-content: center;
 gap: 2rem;
 }
+.reading-card {
+padding: 2.2rem 1.5rem 1.8rem;
+}
 }
 </style>
 </head>
@@ -367,26 +436,20 @@ gap: 2rem;
 <div class="header">
 <p class="eyebrow">Selected Works</p>
 <h1>The Deck</h1>
-<p class="deck-hint">Tap a card to turn it over</p>
+<p class="deck-hint">Tap a card to turn it over &amp; read</p>
 </div>
 
 <div class="deck">
 <div class="tarot-slot">
-<article class="tarot-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip Card I, La Herida, these open wounds">
-<div class="card-face card-front">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card I, La Herida, these open wounds">
+<div class="card-face">
 <span class="card-numeral">Card I</span>
 <div class="card-front-center">
 <span class="card-arcana">La Herida</span>
 <h2 class="card-title">these open wounds</h2>
 </div>
 <span class="flip-cue">Tap to read</span>
-</div>
-<div class="card-face card-back">
-<div class="card-back-header">
-<div class="card-back-title">these open wounds</div>
-</div>
-<div class="poem-scroll">
-<div class="poem-body">want to be better
+<template class="card-poem">want to be better
 am I bitter?
 I wish it’d stop but I can’t help but to feel sinister
 when I long to be sweet
@@ -412,80 +475,68 @@ cold &amp; lifeless
 
 blood settled
 &amp; heartbeat silenced
-there is no more time left</div>
-</div>
-<span class="card-back-footer">Tap to turn back</span>
+there is no more time left</template>
 </div>
 </article>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip Card II">
-<div class="card-face card-front">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card II">
+<div class="card-face">
 <span class="card-numeral">Card II</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana II</span>
 <h2 class="card-title">Untitled</h2>
 </div>
 <span class="flip-cue">Awaiting verse</span>
-</div>
-<div class="card-face card-back">
-<div class="card-back-header">
-<div class="card-back-title">Card II</div>
-</div>
-<div class="poem-scroll">
-<p class="sealed-note">Coming soon…</p>
-</div>
-<span class="card-back-footer">Tap to turn back</span>
+<template class="card-sealed">Coming soon…</template>
 </div>
 </article>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip Card III">
-<div class="card-face card-front">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card III">
+<div class="card-face">
 <span class="card-numeral">Card III</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana III</span>
 <h2 class="card-title">Untitled</h2>
 </div>
 <span class="flip-cue">Awaiting verse</span>
-</div>
-<div class="card-face card-back">
-<div class="card-back-header">
-<div class="card-back-title">Card III</div>
-</div>
-<div class="poem-scroll">
-<p class="sealed-note">Coming soon…</p>
-</div>
-<span class="card-back-footer">Tap to turn back</span>
+<template class="card-sealed">Coming soon…</template>
 </div>
 </article>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip Card IV">
-<div class="card-face card-front">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card IV">
+<div class="card-face">
 <span class="card-numeral">Card IV</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana IV</span>
 <h2 class="card-title">Untitled</h2>
 </div>
 <span class="flip-cue">Awaiting verse</span>
-</div>
-<div class="card-face card-back">
-<div class="card-back-header">
-<div class="card-back-title">Card IV</div>
-</div>
-<div class="poem-scroll">
-<p class="sealed-note">Coming soon…</p>
-</div>
-<span class="card-back-footer">Tap to turn back</span>
+<template class="card-sealed">Coming soon…</template>
 </div>
 </article>
 </div>
 </div>
 </main>
+
+<div class="reading-backdrop" id="readingModal" role="dialog" aria-modal="true" aria-labelledby="readingTitle">
+<div class="reading-stage">
+<div class="reading-card">
+<button type="button" class="reading-close" id="readingClose" aria-label="Close card">&times;</button>
+<div class="reading-header">
+<div class="reading-meta" id="readingMeta"></div>
+<h2 class="reading-title" id="readingTitle"></h2>
+</div>
+<div class="reading-body" id="readingBody"></div>
+<div class="reading-footer">Tap outside or &times; to return to the deck</div>
+</div>
+</div>
+</div>
 
 <div class="papel-trim"></div>
 <footer>
@@ -494,19 +545,70 @@ there is no more time left</div>
 </footer>
 
 <script>
-document.querySelectorAll('.tarot-card').forEach((card) => {
-const toggleFlip = () => {
-const flipped = card.classList.toggle('is-flipped');
-card.setAttribute('aria-pressed', String(flipped));
-};
+const modal = document.getElementById('readingModal');
+const closeBtn = document.getElementById('readingClose');
+const readingMeta = document.getElementById('readingMeta');
+const readingTitle = document.getElementById('readingTitle');
+const readingBody = document.getElementById('readingBody');
+let lastFocusedCard = null;
 
-card.addEventListener('click', toggleFlip);
+function openCard(card) {
+const numeral = card.querySelector('.card-numeral')?.textContent.trim() || '';
+const arcana = card.querySelector('.card-arcana')?.textContent.trim() || '';
+const title = card.querySelector('.card-title')?.textContent.trim() || '';
+const poemTpl = card.querySelector('template.card-poem');
+const sealedTpl = card.querySelector('template.card-sealed');
+
+lastFocusedCard = card;
+readingMeta.textContent = arcana ? `${numeral} · ${arcana}` : numeral;
+readingTitle.textContent = title;
+
+if (poemTpl) {
+readingBody.className = 'reading-body';
+readingBody.textContent = poemTpl.innerHTML
+.replace(/&amp;/g, '&')
+.trim();
+} else {
+readingBody.className = 'reading-sealed';
+readingBody.textContent = sealedTpl ? sealedTpl.textContent.trim() : 'Coming soon…';
+}
+
+modal.classList.add('is-open');
+document.body.style.overflow = 'hidden';
+closeBtn.focus();
+}
+
+function closeCard() {
+modal.classList.remove('is-open');
+document.body.style.overflow = '';
+if (lastFocusedCard) {
+lastFocusedCard.focus();
+lastFocusedCard = null;
+}
+}
+
+document.querySelectorAll('.tarot-card').forEach((card) => {
+card.addEventListener('click', () => openCard(card));
 card.addEventListener('keydown', (event) => {
 if (event.key === 'Enter' || event.key === ' ') {
 event.preventDefault();
-toggleFlip();
+openCard(card);
 }
 });
+});
+
+closeBtn.addEventListener('click', closeCard);
+
+modal.addEventListener('click', (event) => {
+if (event.target === modal) {
+closeCard();
+}
+});
+
+document.addEventListener('keydown', (event) => {
+if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+closeCard();
+}
 });
 </script>
 

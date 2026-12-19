@@ -3,329 +3,130 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>La Vampira — Leticia Karina</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<title>Leticia — Poetry &amp; Arcana</title>
+<title>La Vampira</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root {
 --espresso: #120906;
+--walnut: #1e0f0a;
 --burgundy: #3f0b12;
 --oxblood: #561019;
 --bone: #e9dfd3;
---muted: #9f8c7c;
---amber: #c89b6e;
---line: rgba(233, 223, 211, 0.14);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-background-color: var(--espresso);
-background-image:
-radial-gradient(ellipse at 20% 25%, rgba(63, 11, 18, 0.5) 0%, transparent 50%),
-radial-gradient(ellipse at 85% 80%, rgba(82, 42, 18, 0.28) 0%, transparent 50%);
-color: var(--bone);
-font-family: 'Cormorant Garamond', Georgia, serif;
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-overflow-x: hidden;
-}
-
-nav {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 1.4rem 3rem;
-border-bottom: 1px solid var(--line);
-flex-wrap: wrap;
-gap: 1rem;
-}
-
-.brand {
-font-family: 'Bodoni Moda', serif;
-font-size: 0.95rem;
-letter-spacing: 0.22em;
-text-transform: uppercase;
-color: var(--amber);
+@@ -48,6 +47,8 @@
 text-decoration: none;
-padding: 0.5rem 1.15rem;
-border: 1px solid rgba(200, 155, 110, 0.5);
-outline: 1px solid rgba(200, 155, 110, 0.18);
-outline-offset: -4px;
-background: rgba(63, 11, 18, 0.35);
-transition: all 0.25s ease;
 }
 
-.brand:hover {
-background: var(--oxblood);
-border-color: var(--amber);
-color: var(--bone);
-}
+.brand:hover { color: #c89b6e; }
 
 .nav-links {
 display: flex;
-gap: 0.9rem;
-flex-wrap: wrap;
-}
-
-.nav-links a {
-font-family: 'Inter', sans-serif;
-font-size: 0.7rem;
-letter-spacing: 0.2em;
-text-transform: uppercase;
-color: var(--muted);
-text-decoration: none;
-padding: 0.48rem 0.95rem;
-border: 1px solid rgba(233, 223, 211, 0.22);
-outline: 1px solid rgba(200, 155, 110, 0.12);
-outline-offset: -3px;
-background: rgba(18, 9, 6, 0.65);
-transition: all 0.25s ease;
+gap: 2.2rem;
+@@ -64,9 +65,7 @@
 }
 
 .nav-links a:hover,
 .nav-links a.active {
 color: var(--bone);
-border-color: var(--amber);
-background: rgba(63, 11, 18, 0.55);
 }
+.nav-links a.active { color: var(--bone); }
 
 main {
 flex: 1;
-max-width: 1060px;
+@@ -152,7 +151,6 @@
+border-color: var(--bone);
+}
+
+/* Tortoiseshell framed preview card on the right */
+.preview-card {
 width: 100%;
-margin: 0 auto;
-padding: 4rem 2rem;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-gap: 2.5rem;
-text-align: center;
-}
-
-.eyebrow {
-font-family: 'Inter', sans-serif;
-font-size: 0.7rem;
-letter-spacing: 0.28em;
-text-transform: uppercase;
-color: var(--amber);
-}
-
-h1 {
-font-family: 'UnifrakturCook', cursive;
-font-weight: 700;
-font-size: clamp(3.4rem, 8vw, 5.8rem);
-letter-spacing: 0.02em;
-line-height: 1;
-color: var(--bone);
-}
-
-.tarot-card {
-width: min(340px, 84vw);
-aspect-ratio: 2 / 3.2;
-padding: 1.5rem;
-border-radius: 14px;
-background: rgba(24, 10, 8, 0.85);
-border: 1px solid rgba(200, 155, 110, 0.55);
-outline: 1px solid rgba(200, 155, 110, 0.2);
-outline-offset: -10px;
-box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-align-items: center;
+max-width: 310px;
+@@ -162,7 +160,6 @@
+border-radius: 10px;
 text-decoration: none;
-color: var(--bone);
-transition: transform 0.3s ease, border-color 0.3s ease;
+display: block;
+/* Realistic mottled tortoiseshell */
+background-color: #160904;
+background-image:
+radial-gradient(ellipse 35% 28% at 18% 22%, rgba(168, 92, 30, 0.92), transparent 72%),
+@@ -175,9 +172,7 @@
+transition: transform 0.35s ease;
 }
 
-.tarot-card:hover {
+.preview-card:hover {
 transform: translateY(-6px);
-border-color: var(--amber);
 }
+.preview-card:hover { transform: translateY(-6px); }
 
-.tarot-label {
-font-family: 'Bodoni Moda', serif;
-font-size: 0.8rem;
-letter-spacing: 0.26em;
-text-transform: uppercase;
-color: var(--amber);
-}
-
-.tarot-art {
-flex: 1;
+.preview-inner {
 width: 100%;
-display: flex;
-align-items: center;
-justify-content: center;
-font-family: 'Bodoni Moda', serif;
-font-style: italic;
-font-size: 1.35rem;
-color: var(--muted);
-}
-
-.tarot-footer {
-font-family: 'Inter', sans-serif;
-font-size: 0.68rem;
-letter-spacing: 0.22em;
-text-transform: uppercase;
-color: var(--bone);
-}
-
-footer {
-padding: 1.6rem 3rem;
-border-top: 1px solid var(--line);
-display: flex;
-justify-content: space-between;
-font-family: 'Inter', sans-serif;
-font-size: 0.68rem;
-letter-spacing: 0.16em;
-color: var(--muted);
+@@ -202,7 +197,6 @@
 text-transform: uppercase;
 }
 
-/* Random wandering black cat */
-.wandering-cat {
-position: fixed;
-bottom: 0;
-left: -80px;
-width: 56px;
-height: 36px;
-pointer-events: none;
-z-index: 50;
-opacity: 0;
-will-change: transform, opacity;
+/* Subtle Milagro / Sacred Heart SVG */
+.milagro {
+width: 78px;
+height: 98px;
+@@ -225,7 +219,6 @@
+margin-top: 0.35rem;
 }
 
-.wandering-cat svg {
+/* Subtle papel picado hairline border above footer */
+.papel-trim {
+height: 16px;
 width: 100%;
-height: 100%;
-overflow: visible;
-}
-
-.wandering-cat .cat-tail {
-transform-origin: 36px 19px;
-animation: catTailSway 1.6s ease-in-out infinite alternate;
-}
-
-.wandering-cat .cat-leg-a {
-transform-origin: 18px 23px;
-animation: catStepA 0.45s ease-in-out infinite alternate;
-}
-
-.wandering-cat .cat-leg-b {
-transform-origin: 30px 23px;
-animation: catStepB 0.45s ease-in-out infinite alternate;
-}
-
-@keyframes catTailSway {
-0% { transform: rotate(-14deg); }
-100% { transform: rotate(16deg); }
-}
-
-@keyframes catStepA {
-0% { transform: rotate(-18deg); }
-100% { transform: rotate(18deg); }
-}
-
-@keyframes catStepB {
-0% { transform: rotate(18deg); }
-100% { transform: rotate(-18deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-.wandering-cat {
-display: none;
-}
-}
-
-@media (max-width: 720px) {
-nav, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-footer { flex-direction: column; gap: 0.5rem; }
-}
-</style>
-</head>
+@@ -259,27 +252,27 @@
 <body>
 
 <nav>
+<a href="index.html" class="brand">Leticia</a>
 <a href="bio.html" class="brand">La Vampira</a>
 <div class="nav-links">
 <a href="index.html" class="active">Home</a>
+<a href="poetry.html">Poetry</a>
 <a href="poetry.html">The Deck</a>
-<a href="shadows.html">Shadows</a>
 </div>
 </nav>
 
 <main>
 <div>
-<p class="eyebrow">Bay Area · Poetry &amp; Visuals</p>
-<h1>La Vampira</h1>
+<p class="eyebrow">Poetry · Visuals · Arcana</p>
+<h1>Versos en<br><em>sombra</em> &amp; bone.</h1>
+<h1>blood &amp;<br><em>devotion.</em></h1>
+<p class="bio">
+An archive of finished poems, dark folklore, and tarot-framed artwork. Tap through the deck to turn each card over.
+</p>
+<div class="actions">
+<a href="poetry.html" class="btn-primary">Enter the Poetry Deck</a>
+<a href="#" class="link-subtle">Substack</a>
+<a href="poetry.html" class="btn-primary">Enter the Deck</a>
+<a href="https://substack.com/@m00nsiren" target="_blank" rel="noopener noreferrer" class="link-subtle">Substack</a>
+</div>
 </div>
 
-<a href="poetry.html" class="tarot-card">
-<span class="tarot-label">Arcana I</span>
-<div class="tarot-art">Enter The Deck</div>
-<span class="tarot-footer">these open wounds</span>
-</a>
-</main>
+<a href="poetry.html" class="preview-card" aria-label="Open Poetry Deck">
+<a href="poetry.html" class="preview-card" aria-label="Open The Deck">
+<div class="preview-inner">
+<div class="preview-numeral">Archive I</div>
+<svg class="milagro" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+@@ -291,7 +284,7 @@
+<circle cx="40" cy="46" r="3" fill="#c89b6e"/>
+</svg>
+<div>
+<div class="preview-title">The Poetry Deck</div>
+<div class="preview-title">The Deck</div>
+<div class="preview-sub">Tap to enter</div>
+</div>
+</div>
+@@ -300,9 +293,9 @@
 
+<div class="papel-trim"></div>
 <footer>
+<span>&copy; 2026 Leticia</span>
 <span>&copy; 2026 LETICIA</span>
 <span>m00nsiren.github.io</span>
 </footer>
-
-<div class="wandering-cat" id="wanderingCat" aria-hidden="true">
-<svg viewBox="0 0 56 36" fill="none">
-<path class="cat-tail" d="M36 19 Q48 10 50 3" stroke="#c89b6e" stroke-width="2.2" stroke-linecap="round" />
-<line class="cat-leg-b" x1="30" y1="23" x2="30" y2="33" stroke="#c89b6e" stroke-width="2.2" stroke-linecap="round" />
-<line class="cat-leg-a" x1="33" y1="23" x2="33" y2="33" stroke="#120906" stroke-width="3" stroke-linecap="round" />
-<line class="cat-leg-a" x1="18" y1="23" x2="18" y2="33" stroke="#c89b6e" stroke-width="2.2" stroke-linecap="round" />
-<line class="cat-leg-b" x1="21" y1="23" x2="21" y2="33" stroke="#120906" stroke-width="3" stroke-linecap="round" />
-<ellipse cx="26" cy="20" rx="12" ry="6.5" fill="#120906" stroke="#c89b6e" stroke-width="1.2" />
-<circle cx="14" cy="14" r="6" fill="#120906" stroke="#c89b6e" stroke-width="1.2" />
-<path d="M9.5 11 L8 4.5 L13.5 9 Z" fill="#120906" stroke="#c89b6e" stroke-width="1.1" stroke-linejoin="round" />
-<path d="M14.5 9 L18 4.5 L18.5 11 Z" fill="#120906" stroke="#c89b6e" stroke-width="1.1" stroke-linejoin="round" />
-<circle cx="11.8" cy="13.8" r="1.15" fill="#c89b6e" />
-<circle cx="15.8" cy="13.8" r="1.15" fill="#c89b6e" />
-</svg>
-</div>
-
-<script>
-(function () {
-const cat = document.getElementById('wanderingCat');
-if (!cat || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-function walkOnce() {
-const goingRight = Math.random() > 0.5;
-const bottomOffset = Math.floor(Math.random() * 14) + 4;
-const duration = Math.floor(Math.random() * 5000) + 7000;
-const startX = goingRight ? -80 : window.innerWidth + 80;
-const endX = goingRight ? window.innerWidth + 80 : -80;
-const flip = goingRight ? 1 : -1;
-
-cat.style.bottom = bottomOffset + 'px';
-cat.style.opacity = '0.9';
-
-const anim = cat.animate(
-[
-{ transform: `translateX(${startX}px) scaleX(${flip})` },
-{ transform: `translateX(${endX}px) scaleX(${flip})` }
-],
-{ duration: duration, easing: 'linear', fill: 'forwards' }
-);
-
-anim.onfinish = () => {
-cat.style.opacity = '0';
-const nextDelay = Math.floor(Math.random() * 20000) + 15000;
-setTimeout(walkOnce, nextDelay);
-};
-}
-
-const firstDelay = Math.floor(Math.random() * 5000) + 3000;
-setTimeout(walkOnce, firstDelay);
-})();
-</script>
 
 </body>
 </html>

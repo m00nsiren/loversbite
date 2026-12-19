@@ -242,6 +242,14 @@ border-bottom: 1px solid rgba(200, 155, 110, 0.25);
 width: 100%;
 }
 
+.card-coming-soon {
+font-family: 'Cormorant Garamond', Georgia, serif;
+font-style: italic;
+font-size: 1.18rem;
+color: var(--muted);
+margin-top: 0.2rem;
+}
+
 .flip-cue {
 font-family: 'Inter', sans-serif;
 font-size: 0.62rem;
@@ -481,42 +489,42 @@ there is no more time left</template>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card II">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card II, Coming soon">
 <div class="card-face">
 <span class="card-numeral">Card II</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana II</span>
-<h2 class="card-title">Untitled</h2>
+<p class="card-coming-soon">Coming soon…</p>
 </div>
-<span class="flip-cue">Awaiting verse</span>
+<span class="flip-cue">Sealed</span>
 <template class="card-sealed">Coming soon…</template>
 </div>
 </article>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card III">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card III, Coming soon">
 <div class="card-face">
 <span class="card-numeral">Card III</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana III</span>
-<h2 class="card-title">Untitled</h2>
+<p class="card-coming-soon">Coming soon…</p>
 </div>
-<span class="flip-cue">Awaiting verse</span>
+<span class="flip-cue">Sealed</span>
 <template class="card-sealed">Coming soon…</template>
 </div>
 </article>
 </div>
 
 <div class="tarot-slot is-sealed">
-<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card IV">
+<article class="tarot-card" role="button" tabindex="0" aria-label="Open Card IV, Coming soon">
 <div class="card-face">
 <span class="card-numeral">Card IV</span>
 <div class="card-front-center">
 <span class="card-arcana">Arcana IV</span>
-<h2 class="card-title">Untitled</h2>
+<p class="card-coming-soon">Coming soon…</p>
 </div>
-<span class="flip-cue">Awaiting verse</span>
+<span class="flip-cue">Sealed</span>
 <template class="card-sealed">Coming soon…</template>
 </div>
 </article>
@@ -561,14 +569,15 @@ const sealedTpl = card.querySelector('template.card-sealed');
 
 lastFocusedCard = card;
 readingMeta.textContent = arcana ? `${numeral} · ${arcana}` : numeral;
-readingTitle.textContent = title;
 
 if (poemTpl) {
+readingTitle.textContent = title;
 readingBody.className = 'reading-body';
 readingBody.textContent = poemTpl.innerHTML
 .replace(/&amp;/g, '&')
 .trim();
 } else {
+readingTitle.textContent = numeral;
 readingBody.className = 'reading-sealed';
 readingBody.textContent = sealedTpl ? sealedTpl.textContent.trim() : 'Coming soon…';
 }

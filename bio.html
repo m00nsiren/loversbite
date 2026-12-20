@@ -808,15 +808,13 @@
     .ctrl-btn.primary { background: linear-gradient(145deg, #751026, #30040e); border-color: var(--brass-light); padding: 0.32rem 0.92rem; }
 
     /* Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) */
-    .f/* Change whatever width/max-width is currently on the sofa SVG or wrapper */
-.fainting-sofa,
-.sofa-svg {
-  width: 340px;       /* was probably ~160px–200px; try 320px–380px to taste */
-  max-width: 85%;
-  height: auto;
-  display: block;
-  margin: 18px auto 0;
-}
+    .fainting-sofa,
+    .sofa-svg {
+      width: 340px;
+      max-width: 85%;
+      height: auto;
+      display: block;
+      margin: 18px auto 0;
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.95));
     }
 
@@ -1296,7 +1294,7 @@
 
         <!-- Ornate Victorian Red Velvet Fainting Sofa (Chaise Longue) -->
         <div class="fainting-sofa" aria-hidden="true">
-          <svg viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="sofa-svg" viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="velvetGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#8b1430"/>
